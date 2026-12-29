@@ -1,0 +1,10 @@
+{
+  "parent": { "name": "AI training", "slug": "ai-training" },
+  "children": [
+    { "name": "RLHF", "slug": "rlhf" },
+    { "name": "SFT", "slug": "sft" },
+    { "name": "RL environments", "slug": "rl-environments" },
+    { "name": "Physical AI", "slug": "physical-ai" },
+    { "name": "Audio AI", "slug": "audio-ai" }
+  ]
+}

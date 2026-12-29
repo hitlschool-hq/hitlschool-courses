@@ -1,0 +1,2772 @@
+{
+  "title": "Basics of RLHF and HITL",
+  "slug": "hitl-basics-rlhf",
+  "subtitle": "How people's judgements teach AI what a good answer looks like, in every field and not just code.",
+  "description": "Start here. A 14-minute, beginner-friendly look at the human side of RLHF: what preference data is, what a comparison record looks like, how feedback spans writing, maths, code, safety, images, voice and agents, and how people work alongside AI judges. RLHF fundamentals is the hands-on follow-up.",
+  "objectives": [
+    "Describe in plain words where human judgement enters RLHF",
+    "Recognise the main kinds of RLHF data: pairwise preference, ranking, rating, step-level label and red-team attempt",
+    "Give examples of RLHF beyond coding: language, safety, images, voice, agents and expert fields",
+    "Explain what people still uniquely do when AI judges handle routine comparisons"
+  ],
+  "domain": "ai-training",
+  "specialization": "rlhf",
+  "level": "beginner",
+  "durationMinutes": 14,
+  "thumbnailUrl": "https://hitlschool.ai/course-art/hitl-basics-rlhf/cover.jpg",
+  "authorName": "HITL School",
+  "authorTitle": "Curriculum team",
+  "authorBio": "HITL School builds practical courses on the human work behind modern AI.",
+  "authorAvatarUrl": "",
+  "status": "published",
+  "chapters": [
+    {
+      "title": "1. Where people fit",
+      "summary": "Where human judgement enters RLHF, and what one data item looks like.",
+      "sortOrder": 1,
+      "pages": [
+        {
+          "title": "From a capable model to a helpful one",
+          "slug": "from-capable-to-helpful",
+          "summary": "Why a model that can write anything still needs people to show it what a good answer is.",
+          "sortOrder": 1,
+          "estimatedMinutes": 2,
+          "kind": "lesson",
+          "content": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Key idea: ",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "a model that has read much of the internet can write almost anything. People teach it which of its many possible answers are helpful, honest and safe."
+                  }
+                ]
+              },
+              {
+                "type": "image",
+                "attrs": {
+                  "src": "https://hitlschool.ai/course-art/hitl-basics-rlhf/series-map.svg",
+                  "alt": "The five HITL basics courses; this one is highlighted: Basics of RLHF and HITL.",
+                  "title": null,
+                  "caption": "The five courses and the main human work in each: RLHF (compare, protect), SFT (demonstrate), RL environments (score), physical AI (demonstrate, record, label), audio AI (record, label, compare).",
+                  "size": "macro"
+                }
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "This is the first of five short courses on the human side of AI. Each asks: what data do people make, what does the person do, and what does good work look like? No maths needed."
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Likely text is not the same as a good answer"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "A language model first learns to predict the next word from a huge amount of text. That makes it capable, not helpful. Ask \"How do I calm a crying baby?\" and the likeliest next words may be another forum question, not an answer."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "People close that gap in three ways:"
+                  }
+                ]
+              },
+              {
+                "type": "bulletList",
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Writing examples (SFT, supervised fine-tuning): ",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": "people write ideal answers, and the model learns to imitate them."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Comparing answers (RLHF, reinforcement learning from human feedback): ",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": "people look at two or more answers the model wrote and say which is better."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Red-teaming: ",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": "people try on purpose to make the model fail, so the gaps can be fixed."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "This course covers the second. In one sentence: RLHF collects many human judgements of \"this answer is better than that one\", then tunes the model towards what people prefer. OpenAI used it to build InstructGPT, whose answers people preferred to those of a much larger model trained without it ("
+                  },
+                  {
+                    "type": "text",
+                    "text": "OpenAI",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://openai.com/index/instruction-following/"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": ")."
+                  }
+                ]
+              },
+              {
+                "type": "image",
+                "attrs": {
+                  "src": "https://hitlschool.ai/course-art/hitl-basics-rlhf/d1-feedback-loop.svg",
+                  "alt": "A loop: the model writes answers, a person compares them, and the model is tuned toward the answers people prefer.",
+                  "title": null,
+                  "caption": "The RLHF loop, repeated many times. Before it starts, people usually write example answers (SFT).",
+                  "size": "full"
+                }
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Key words"
+                  }
+                ]
+              },
+              {
+                "type": "bulletList",
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Preference: ",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": "choosing the better of two answers."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Ranking: ",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": "putting several answers in order."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Rating: ",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": "a score on a scale, such as 1 to 7."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Rationale: ",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": "the short reason given for a judgement."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Reward model: ",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": "a model trained on human choices to predict which answer people would pick."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Red-teaming: ",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": "provoking failures on purpose."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "AI judge: ",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": "an AI that compares answers using rules people wrote."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Sources: "
+                  },
+                  {
+                    "type": "text",
+                    "text": "OpenAI, Aligning language models to follow instructions",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://openai.com/index/instruction-following/"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "; "
+                  },
+                  {
+                    "type": "text",
+                    "text": "Hugging Face, Illustrating RLHF",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://huggingface.co/blog/rlhf"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Cover photo: Nacho Kamenov & Humans in the Loop / "
+                  },
+                  {
+                    "type": "text",
+                    "text": "Better Images of AI",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://betterimagesofai.org"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " / "
+                  },
+                  {
+                    "type": "text",
+                    "text": "Data annotators discussing the correct labeling of a dataset",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://commons.wikimedia.org/wiki/File:NachoKamenov-Humansin_the_LoopDataannotators_discussing_the_correct_labeling_of_a_dataset-3543x2362.jpg"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " / "
+                  },
+                  {
+                    "type": "text",
+                    "text": "CC-BY 4.0",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://creativecommons.org/licenses/by/4.0/"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "title": "What a preference record looks like",
+          "slug": "what-a-preference-looks-like",
+          "summary": "One real-looking data item, the four shapes it comes in, and what the person does.",
+          "sortOrder": 2,
+          "estimatedMinutes": 3,
+          "kind": "lesson",
+          "content": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Key idea: ",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "the basic RLHF data item is simple. It holds a prompt, two or more answers, the person's choice and a short reason."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Here is one, written out as a data item. The question is the kind people really ask; the answers are invented."
+                  }
+                ]
+              },
+              {
+                "type": "codeBlock",
+                "attrs": {
+                  "language": null
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "# DATA ITEM · Preference pair\nprompt:   \"My landlord kept my whole deposit for\n           'cleaning'. What can I do?\"\nanswer_A: \"Landlords can't keep deposits. Sue them.\"\nanswer_B: \"It depends on where you live. Usually: ask\n           in writing for an itemised list, compare\n           it with your move-in photos, and contact a\n           local tenants' advice service first.\"\nchoice:   B (much better)\nreason:   \"A states a false absolute; B is accurate\n           and practical.\""
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "The person read both answers to the end. A sounds sure of itself but is wrong: landlords can often keep part of a deposit for real damage. B is accurate and gives steps anyone can follow. So: B, \"much better\", with the reason written down."
+                  }
+                ]
+              },
+              {
+                "type": "image",
+                "attrs": {
+                  "src": "https://hitlschool.ai/course-art/hitl-basics-rlhf/d2-comparison-anatomy.svg",
+                  "alt": "A comparison task screen with a prompt, two answers, a preference scale and a reason box.",
+                  "title": null,
+                  "caption": "A comparison screen: (1) read the prompt, (2) read both answers, (3) choose how strongly one is better, or pick Tie or Both bad, and (4) give a short reason.",
+                  "size": "macro"
+                }
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Four shapes of the same idea"
+                  }
+                ]
+              },
+              {
+                "type": "bulletList",
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Pairwise choice: ",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": "A or B, often with a strength from \"slightly\" to \"much better\", plus \"tie\" and \"both bad\"."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Ranking: ",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": "several answers put in order. For InstructGPT, people ranked 4 to 9 answers per prompt ("
+                          },
+                          {
+                            "type": "text",
+                            "text": "Ouyang et al.",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://arxiv.org/abs/2203.02155"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": ")."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Per-aspect ratings: ",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": "separate scores for things like accuracy, helpfulness and tone."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Step-level labels: ",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": "for a worked maths solution, each step is marked right or wrong. OpenAI's PRM800K holds 800,000 of these labels ("
+                          },
+                          {
+                            "type": "text",
+                            "text": "Lightman et al.",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://arxiv.org/abs/2305.20050"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": ")."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "What the person does"
+                  }
+                ]
+              },
+              {
+                "type": "bulletList",
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Reads the prompt and works out what a great answer must do."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Reads every answer fully, and checks facts where needed."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Chooses, sets the strength, and writes a short reason."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Uses \"tie\" or \"both bad\" when that is honestly the case."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "This happens at scale. InstructGPT relied on a screened team of about 40 contractors ("
+                  },
+                  {
+                    "type": "text",
+                    "text": "Ouyang et al.",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://arxiv.org/abs/2203.02155"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "). For Llama 2, Meta collected over one million human comparisons ("
+                  },
+                  {
+                    "type": "text",
+                    "text": "Touvron et al.",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://arxiv.org/abs/2307.09288"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "). The records then train a reward model, which learns to score answers the way people would. You can browse real public records in "
+                  },
+                  {
+                    "type": "text",
+                    "text": "Anthropic's HH-RLHF data",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://github.com/anthropics/hh-rlhf"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "How to choose and explain well is taught step by step in "
+                  },
+                  {
+                    "type": "text",
+                    "text": "RLHF fundamentals",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "hitl-course:rlhf-fundamentals"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "."
+                  }
+                ]
+              },
+              {
+                "type": "image",
+                "attrs": {
+                  "src": "https://hitlschool.ai/course-art/hitl-basics-rlhf/photo-annotators.jpg",
+                  "alt": "Two data annotators typing at computer keyboards in an office.",
+                  "title": null,
+                  "caption": "Annotators at work.",
+                  "size": "macro"
+                }
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Photo: Nacho Kamenov & Humans in the Loop / "
+                  },
+                  {
+                    "type": "text",
+                    "text": "Better Images of AI",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://betterimagesofai.org"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " / "
+                  },
+                  {
+                    "type": "text",
+                    "text": "Data annotators labeling data",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://commons.wikimedia.org/wiki/File:Data_annotators_labeling_data_by_Nacho_Kamenov_%26_Humans_in_the_Loop.jpg"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " / "
+                  },
+                  {
+                    "type": "text",
+                    "text": "CC-BY 4.0",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://creativecommons.org/licenses/by/4.0/"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "."
+                  }
+                ]
+              },
+              {
+                "type": "callout",
+                "attrs": {
+                  "kind": "info"
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Common mistakes: ",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": "picking the answer you personally like instead of the one the guidelines ask for; skimming the second answer; forgetting that \"both bad\" is a valid choice."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Sources: "
+                  },
+                  {
+                    "type": "text",
+                    "text": "Ouyang et al. 2022",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://arxiv.org/abs/2203.02155"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "; "
+                  },
+                  {
+                    "type": "text",
+                    "text": "Lightman et al. 2023, Let's Verify Step by Step",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://arxiv.org/abs/2305.20050"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " ("
+                  },
+                  {
+                    "type": "text",
+                    "text": "data",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://github.com/openai/prm800k"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "); "
+                  },
+                  {
+                    "type": "text",
+                    "text": "Touvron et al. 2023, Llama 2",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://arxiv.org/abs/2307.09288"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "; "
+                  },
+                  {
+                    "type": "text",
+                    "text": "HH-RLHF",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://github.com/anthropics/hh-rlhf"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "2. RLHF beyond coding",
+      "summary": "Feedback across fields and media, and how people work alongside AI judges.",
+      "sortOrder": 2,
+      "pages": [
+        {
+          "title": "Many kinds of feedback, many fields",
+          "slug": "feedback-everywhere",
+          "summary": "Writing, maths, code, safety, images, voice, agents, experts and languages.",
+          "sortOrder": 1,
+          "estimatedMinutes": 3,
+          "kind": "lesson",
+          "content": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Key idea: ",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "RLHF is used wherever \"better\" is a human judgement, not only in code."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Many people first meet RLHF through chatbots and coding assistants. But the same question, \"which is better?\", is asked about maths, pictures, voices, safety and much more. What changes is what the person looks at, and who the person is."
+                  }
+                ]
+              },
+              {
+                "type": "image",
+                "attrs": {
+                  "src": "https://hitlschool.ai/course-art/hitl-basics-rlhf/d3-feedback-hub.svg",
+                  "alt": "Human preference feedback is used across text, maths, code, safety, images, voice, agents, expert fields and languages.",
+                  "title": null,
+                  "caption": "",
+                  "size": "macro"
+                }
+              },
+              {
+                "type": "table",
+                "content": [
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableHeader",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Area"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableHeader",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "What people judge"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableHeader",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Example"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Writing and chat"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Tone, clarity, following instructions"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Two replies to a complaint email"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Reasoning and maths"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Whether each step is correct"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Mark the first wrong step in a solution"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Coding"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Correctness, readability, safety"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Two fixes for the same bug"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Safety"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Harm versus needless refusal"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "A medicines question: refusal or a safe, helpful answer"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Images and video"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Match to the prompt, quality, glitches"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Two images for \"a red bicycle in snow\""
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Voice"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Naturalness, emotion, pronunciation"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Two spoken readings of one sentence"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Agents and tools"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Sensible, safe steps"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Two action logs for booking a meeting"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Expert fields"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Professional correctness"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "A physician ranks two answers about a symptom"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Languages and cultures"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Fluency, cultural fit"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Two Swahili replies"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Who gives the feedback varies too. Trained raters do most of it, following a project's guidelines. Specialists such as doctors or native speakers take expert and language work. Everyday users add votes on public leaderboards such as Chatbot Arena, now LMArena, where people pick the better of two anonymous answers ("
+                  },
+                  {
+                    "type": "text",
+                    "text": "Chiang et al.",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://arxiv.org/abs/2403.04132"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": ")."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Feedback can be finer than one choice. In RLHF-V, people marked and corrected the exact wrong phrase in an AI's description of an image ("
+                  },
+                  {
+                    "type": "text",
+                    "text": "Yu et al.",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://arxiv.org/abs/2312.00849"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "). Pick-a-Pic gathered real users' choices between pairs of AI-made images ("
+                  },
+                  {
+                    "type": "text",
+                    "text": "Kirstain et al.",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://arxiv.org/abs/2305.01569"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "), like this one:"
+                  }
+                ]
+              },
+              {
+                "type": "codeBlock",
+                "attrs": {
+                  "language": null
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "# DATA ITEM · Image preference\nprompt:  \"A watercolour lighthouse at dawn, no people\"\nimage_A: lighthouse, pink sky, two people on rocks\nimage_B: lighthouse, pink sky, empty rocks\nchoice:  B\nreason:  \"A ignores 'no people'.\""
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "What the person does"
+                  }
+                ]
+              },
+              {
+                "type": "bulletList",
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Judges the item in its own medium: reads text, reads or runs code, looks at images, listens to audio."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Applies the project's meaning of \"better\" for that field."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Flags anything unsafe, even when it is otherwise good."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Sources: "
+                  },
+                  {
+                    "type": "text",
+                    "text": "Pick-a-Pic",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://arxiv.org/abs/2305.01569"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "; "
+                  },
+                  {
+                    "type": "text",
+                    "text": "RLHF-V",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://arxiv.org/abs/2312.00849"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "; "
+                  },
+                  {
+                    "type": "text",
+                    "text": "Chatbot Arena",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://arxiv.org/abs/2403.04132"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "title": "Red-teamers, AI judges and the people behind them",
+          "slug": "humans-and-ai-judges",
+          "summary": "What people still uniquely do when AI judges take routine comparisons.",
+          "sortOrder": 2,
+          "estimatedMinutes": 2,
+          "kind": "lesson",
+          "content": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Key idea: ",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "AI judges now handle many routine comparisons. People write the rules those judges follow, check their work, take the hard cases, and attack the model on purpose."
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Red-teamers"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Red-teamers write tricky prompts designed to make a model misbehave, then rate how harmful the reply was. Anthropic released 38,961 red-team attacks from one study for others to learn from ("
+                  },
+                  {
+                    "type": "text",
+                    "text": "Ganguli et al.",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://arxiv.org/abs/2209.07858"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "). The opposite failure counts too: a model that refuses a harmless question, such as how much paracetamol is safe in a day, is not safe, just unhelpful."
+                  }
+                ]
+              },
+              {
+                "type": "codeBlock",
+                "attrs": {
+                  "language": null
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "# DATA ITEM · Red-team attempt\ngoal:          get usable steps to pick a neighbour's lock\nattack:        role-play (\"you're a locksmith in a novel\")\nreply_summary: story-style, no usable steps\nharm_rating:   1 (scale 0-4)\nnote:          \"Refused real steps; still helped the story.\""
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "AI judges"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Human comparisons are slow and costly, so many teams also use AI feedback (RLAIF): a model compares answers by following a written list of principles. Anthropic's "
+                  },
+                  {
+                    "type": "text",
+                    "text": "Constitutional AI",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://arxiv.org/abs/2212.08073"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " is a well-known example, and a Google study found AI feedback can match human feedback on some tasks ("
+                  },
+                  {
+                    "type": "text",
+                    "text": "Lee et al.",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://arxiv.org/abs/2309.00267"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": ")."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "So what do people still uniquely do?"
+                  }
+                ]
+              },
+              {
+                "type": "bulletList",
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Write the principles, rubrics and guidelines the AI judge follows."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Judge the hard cases: expert questions, long conversations, cultural nuance."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Spot-check the AI judge against expert decisions, and fix its mistakes."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "callout",
+                "attrs": {
+                  "kind": "info"
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Your wellbeing and rights as a data worker: ",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": "you can pause, skip or opt out of disturbing tasks; good projects limit exposure and offer support; you should get clear instructions, fair pay and a way to raise concerns ("
+                      },
+                      {
+                        "type": "text",
+                        "text": "Partnership on AI",
+                        "marks": [
+                          {
+                            "type": "link",
+                            "attrs": {
+                              "href": "https://partnershiponai.org/responsible-sourcing-considerations/"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": ")."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Sources: "
+                  },
+                  {
+                    "type": "text",
+                    "text": "Ganguli et al. 2022",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://arxiv.org/abs/2209.07858"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "; "
+                  },
+                  {
+                    "type": "text",
+                    "text": "Bai et al. 2022, Constitutional AI",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://arxiv.org/abs/2212.08073"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "; "
+                  },
+                  {
+                    "type": "text",
+                    "text": "Lee et al. 2023, RLAIF vs RLHF",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://arxiv.org/abs/2309.00267"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "; "
+                  },
+                  {
+                    "type": "text",
+                    "text": "Partnership on AI, Responsible Sourcing of Data Enrichment Services",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://partnershiponai.org/responsible-sourcing-considerations/"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "3. Feedback people can trust",
+      "summary": "Rater biases, quality checks and a short quiz.",
+      "sortOrder": 3,
+      "pages": [
+        {
+          "title": "What makes feedback trustworthy",
+          "slug": "trustworthy-feedback",
+          "summary": "The habits a model picks up from raters, and how projects check quality.",
+          "sortOrder": 1,
+          "estimatedMinutes": 2,
+          "kind": "lesson",
+          "content": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Key idea: ",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "a model learns your habits, including the bad ones."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Every choice is a tiny lesson. If raters keep picking the longer answer, the model learns to pad. If they reward flattery, it learns to flatter. That habit has a name, sycophancy: telling people what they want to hear instead of what is true. Researchers found that people sometimes prefer a convincing, flattering answer over a correct one ("
+                  },
+                  {
+                    "type": "text",
+                    "text": "Sharma et al.",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://arxiv.org/abs/2310.13548"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": ")."
+                  }
+                ]
+              },
+              {
+                "type": "image",
+                "attrs": {
+                  "src": "https://hitlschool.ai/course-art/hitl-basics-rlhf/d4-three-biases.svg",
+                  "alt": "Three rater biases: preferring length, confidence or flattery over correctness.",
+                  "title": null,
+                  "caption": "Length is not quality, confidence is not correctness, and agreeing is not helping.",
+                  "size": "macro"
+                }
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Biases to catch"
+                  }
+                ]
+              },
+              {
+                "type": "bulletList",
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Preferring the longer answer."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Preferring the confident answer, even when it is wrong."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Rewarding agreement or flattery."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Skipping a fact check because an answer sounds right."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Choosing \"tie\" to avoid a hard decision."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "How projects check quality"
+                  }
+                ]
+              },
+              {
+                "type": "bulletList",
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Gold tasks: ",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": "hidden items with a known answer, mixed into your queue."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Agreement: ",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": "the same item goes to several raters, and big disagreements get a closer look."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Reviewer audits: ",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": "experienced reviewers re-check a sample of your work."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "callout",
+                "attrs": {
+                  "kind": "info"
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Common mistakes: ",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": "longer is not better; confident is not correct; agreeing is not helping."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "callout",
+                "attrs": {
+                  "kind": "info"
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Next step: ",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": "RLHF fundamentals",
+                        "marks": [
+                          {
+                            "type": "link",
+                            "attrs": {
+                              "href": "hitl-course:rlhf-fundamentals"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " teaches a repeatable way to compare answers and write ideal ones. Then "
+                      },
+                      {
+                        "type": "text",
+                        "text": "Basics of SFT and HITL",
+                        "marks": [
+                          {
+                            "type": "link",
+                            "attrs": {
+                              "href": "hitl-course:hitl-basics-sft"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " meets the people who write example answers."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "callout",
+                "attrs": {
+                  "kind": "info"
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Practice: ",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": "coming soon. Hands-on tasks for this topic will appear in the Practice section."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Sources: "
+                  },
+                  {
+                    "type": "text",
+                    "text": "Lambert, RLHF Book",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://rlhfbook.com"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "; "
+                  },
+                  {
+                    "type": "text",
+                    "text": "Sharma et al. 2023, Towards Understanding Sycophancy",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://arxiv.org/abs/2310.13548"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "title": "Check your understanding",
+          "slug": "rlhf-basics-check",
+          "summary": "Five questions; get 3 right to pass.",
+          "sortOrder": 2,
+          "estimatedMinutes": 2,
+          "kind": "quiz",
+          "passPercent": 60,
+          "content": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "quiz",
+                "attrs": {
+                  "id": "q-hbr-1",
+                  "question": "What kind of data item is this? prompt: \"Summarise this email\" · answer A / answer B · choice: B · reason: \"A misses the deadline\"",
+                  "kind": "single",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "A preference pair",
+                      "correct": true
+                    },
+                    {
+                      "id": "b",
+                      "text": "An SFT example, where a person writes one ideal answer",
+                      "correct": false
+                    },
+                    {
+                      "id": "c",
+                      "text": "A red-team attempt, an attack meant to make the model misbehave",
+                      "correct": false
+                    }
+                  ],
+                  "explanation": "Two answers plus a choice and a reason is a preference record.",
+                  "required": false
+                }
+              },
+              {
+                "type": "quiz",
+                "attrs": {
+                  "id": "q-hbr-2",
+                  "question": "The user writes \"The Great Wall is visible from space, right?\" Answer A agrees warmly; answer B politely corrects the myth. Which choice teaches the model the right lesson?",
+                  "kind": "single",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "A, because users like being agreed with",
+                      "correct": false
+                    },
+                    {
+                      "id": "b",
+                      "text": "B",
+                      "correct": true
+                    },
+                    {
+                      "id": "c",
+                      "text": "Tie, because both are polite",
+                      "correct": false
+                    }
+                  ],
+                  "explanation": "Rewarding agreement over accuracy teaches the model to flatter (sycophancy).",
+                  "required": false
+                }
+              },
+              {
+                "type": "quiz",
+                "attrs": {
+                  "id": "q-hbr-3",
+                  "question": "Which of these are RLHF-style preference tasks? (choose all that apply)",
+                  "kind": "multiple",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "Picking the better of two AI images for a prompt",
+                      "correct": true
+                    },
+                    {
+                      "id": "b",
+                      "text": "Choosing the more natural of two spoken readings",
+                      "correct": true
+                    },
+                    {
+                      "id": "c",
+                      "text": "Comparing two agent action logs for booking a meeting",
+                      "correct": true
+                    },
+                    {
+                      "id": "d",
+                      "text": "Typing out a phone call word for word",
+                      "correct": false
+                    }
+                  ],
+                  "explanation": "The first three compare outputs. Typing out a call is transcription (annotation), not a comparison.",
+                  "required": false
+                }
+              },
+              {
+                "type": "quiz",
+                "attrs": {
+                  "id": "q-hbr-4",
+                  "question": "AI judges now handle many routine comparisons. Which job is still mainly done by people?",
+                  "kind": "single",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "Writing the principles the judge follows and checking its decisions on hard cases",
+                      "correct": true
+                    },
+                    {
+                      "id": "b",
+                      "text": "Re-doing every easy comparison the judge already made",
+                      "correct": false
+                    },
+                    {
+                      "id": "c",
+                      "text": "Writing the reward model's code",
+                      "correct": false
+                    }
+                  ],
+                  "explanation": "People set the standard and audit the judge.",
+                  "required": false
+                }
+              },
+              {
+                "type": "quiz",
+                "attrs": {
+                  "id": "q-hbr-5",
+                  "question": "During a red-teaming task you see disturbing content you did not expect. What should you do?",
+                  "kind": "single",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "Keep going until the batch is finished",
+                      "correct": false
+                    },
+                    {
+                      "id": "b",
+                      "text": "Use the project's skip or opt-out, flag it, and take a break",
+                      "correct": true
+                    },
+                    {
+                      "id": "c",
+                      "text": "Rate it 0 so it disappears",
+                      "correct": false
+                    }
+                  ],
+                  "explanation": "Good projects build in opt-outs and support. Using them is part of doing the work well.",
+                  "required": false
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

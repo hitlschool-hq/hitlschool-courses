@@ -1,0 +1,13 @@
+{
+  "name": "hitlschool-courses",
+  "private": true,
+  "type": "module",
+  "description": "HITL School course packages: course.json + images, checked and imported into the learning service.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "sync-art": "node scripts/sync-art.mjs",
+    "import": "node scripts/import.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

@@ -1,0 +1,122 @@
+import assert from 'node:assert/strict'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+import { describe, it } from 'node:test'
+import { checkCourse, inspectSvg, jpegSize } from '../scripts/lib/checks.mjs'
+import { artRef, parseCourseLink } from '../scripts/lib/content.mjs'
+import { validate } from '../scripts/lib/schema.mjs'
+import { syncArt } from '../scripts/sync-art.mjs'
+import { course, makeRepo, svg } from './helpers.mjs'
+
+describe('schema', () => {
+  it('accepts a complete course', () => {
+    assert.deepEqual(validate(course('hitl-basics-a')), [])
+  })
+  it('rejects a rating, a bad slug, an unknown node and a missing field', () => {
+    const c = course('hitl-basics-a')
+    c.rating = 4.8
+    c.chapters[0].pages[0].slug = 'Bad Slug'
+    c.chapters[0].pages[0].content.content.push({ type: 'iframe' })
+    delete c.description
+    const errors = validate(c)
+    assert.ok(errors.some((e) => e.includes('unexpected property "rating"')))
+    assert.ok(errors.some((e) => e.includes('.slug: does not match')))
+    assert.ok(errors.some((e) => e.includes('.type: must be one of')))
+    assert.ok(errors.some((e) => e.includes('missing "description"')))
+  })
+})
+
+describe('art references', () => {
+  it('maps production and package-relative URLs to assets/', () => {
+    assert.deepEqual(artRef('https://hitlschool.ai/course-art/a/d1.svg', 'x'), { slug: 'a', file: 'd1.svg' })
+    assert.deepEqual(artRef('assets/d1.svg', 'x'), { slug: 'x', file: 'd1.svg' })
+    assert.equal(artRef('https://upload.wikimedia.org/x.jpg', 'x'), null)
+  })
+  it('rejects traversal and non-image files', () => {
+    assert.ok(artRef('https://hitlschool.ai/course-art/a/../b.svg', 'x').error)
+    assert.ok(artRef('assets/%2e%2e/b.svg', 'x').error)
+    assert.ok(artRef('assets/notes.md', 'x').error)
+  })
+  it('parses course links', () => {
+    assert.deepEqual(parseCourseLink('hitl-course:hitl-basics-sft'), { slug: 'hitl-basics-sft', pageSlug: null })
+    assert.deepEqual(parseCourseLink('hitl-course:hitl-basics-sft/what-is-sft'), { slug: 'hitl-basics-sft', pageSlug: 'what-is-sft' })
+    assert.deepEqual(parseCourseLink('hitl-course:Bad'), { invalid: true })
+    assert.equal(parseCourseLink('https://x.test'), null)
+  })
+})
+
+describe('svg rules', () => {
+  it('measures font ratio, words and orientation', () => {
+    const s = inspectSvg(svg({ w: 720, h: 960, font: 28, text: 'one two three' }))
+    assert.equal(s.portrait, true)
+    assert.equal(s.words, 3)
+    assert.ok(s.fontRatio >= 1 / 26)
+    assert.deepEqual(s.problems, [])
+  })
+  it('flags scripts, handlers, external hrefs and missing titles', () => {
+    const bad = '<svg viewBox="0 0 10 10" onload="x()"><script>1</script><image href="https://evil.test/a.png"/><text font-size="1">a</text></svg>'
+    const s = inspectSvg(bad)
+    for (const p of ['no <title>', 'contains <script>', 'contains an on* event attribute', 'external href https://evil.test/a.png']) assert.ok(s.problems.includes(p), p)
+  })
+  it('allows internal references', () => {
+    const s = inspectSvg('<svg viewBox="0 0 960 540"><title>t</title><defs><linearGradient id="g"/></defs><rect fill="url(#g)"/><use href="#g"/><rect fill="url(\'#g\')"/></svg>')
+    assert.deepEqual(s.problems, [])
+  })
+  it('reads JPEG dimensions', () => {
+    // Minimal SOF0 header: FFD8, FFC0 len=17, precision 8, height 300, width 990.
+    const buf = Buffer.from([0xff, 0xd8, 0xff, 0xc0, 0x00, 0x11, 0x08, 0x01, 0x2c, 0x03, 0xde, 0x03, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+    assert.deepEqual(jpegSize(buf), { height: 300, width: 990 })
+  })
+})
+
+describe('course checks', () => {
+  it('passes a well-formed basics course', () => {
+    const c = course('hitl-basics-a')
+    const { coursesDir } = makeRepo([c])
+    const r = checkCourse(c, { coursesDir, knownSlugs: new Set(['hitl-basics-a']) })
+    assert.deepEqual(r.errors, [])
+  })
+  it('requires size "macro" for portrait diagrams and small text is an error', () => {
+    const c = course('hitl-basics-a')
+    const { coursesDir } = makeRepo([c])
+    writeFileSync(path.join(coursesDir, 'hitl-basics-a', 'assets', 'd1.svg'), svg({ w: 720, h: 960, font: 20 }))
+    const r = checkCourse(c, { coursesDir })
+    assert.ok(r.errors.some((e) => e.includes('must use size "macro"')))
+    assert.ok(r.errors.some((e) => e.includes('below viewBox width/26')))
+  })
+  it('flags long code lines, unlabeled callouts, bad links, quiz shape and over-long courses', () => {
+    const c = course('hitl-basics-a')
+    const doc = c.chapters[0].pages[0].content.content
+    doc.push({ type: 'codeBlock', content: [{ type: 'text', text: 'x'.repeat(70) }] })
+    doc.push({ type: 'callout', attrs: { kind: 'info' }, content: [{ type: 'paragraph', content: [{ type: 'text', text: 'no label here' }] }] })
+    doc.push({ type: 'paragraph', content: [{ type: 'text', text: 'link', marks: [{ type: 'link', attrs: { href: 'http://x.test' } }] }] })
+    c.chapters[0].pages.push({ title: 'Quiz', slug: 'quiz', estimatedMinutes: 1, kind: 'quiz', passPercent: 50, content: { type: 'doc', content: [{ type: 'quiz', attrs: { id: 'q1', question: 'Q?', kind: 'single', options: [{ id: 'a', text: 'A', correct: true }, { id: 'b', text: 'B', correct: false }] } }] } })
+    c.durationMinutes = 20
+    const { coursesDir } = makeRepo([c])
+    const r = checkCourse(c, { coursesDir })
+    for (const needle of ['code line over 62', 'callout should start with its label', 'link must be https://', 'quiz has 1 questions', 'passPercent must be 60', 'has 2 options', 'durationMinutes 20 is over 15']) {
+      assert.ok(r.errors.some((e) => e.includes(needle)), needle)
+    }
+  })
+})
+
+describe('sync-art', () => {
+  it('copies images, skips others, removes stale files, and --check reports differences', () => {
+    const { coursesDir } = makeRepo([course('hitl-basics-a')])
+    writeFileSync(path.join(coursesDir, 'hitl-basics-a', 'assets', 'notes.txt'), 'x')
+    const web = mkdtempSync(path.join(tmpdir(), 'web-'))
+    const stale = path.join(web, 'public', 'course-art', 'hitl-basics-a', 'old.svg')
+    mkdirSync(path.dirname(stale), { recursive: true })
+    writeFileSync(stale, '<svg/>')
+    assert.ok(syncArt({ coursesDir, webDir: web, check: true, log: () => {} }).length > 0)
+    assert.ok(existsSync(stale), '--check changes nothing')
+    syncArt({ coursesDir, webDir: web, log: () => {} })
+    const out = path.join(web, 'public', 'course-art', 'hitl-basics-a')
+    assert.ok(existsSync(path.join(out, 'd1.svg')) && existsSync(path.join(out, 'cover.svg')))
+    assert.ok(!existsSync(path.join(out, 'notes.txt')))
+    assert.ok(!existsSync(stale))
+    assert.equal(readFileSync(path.join(out, 'd1.svg'), 'utf8'), readFileSync(path.join(coursesDir, 'hitl-basics-a', 'assets', 'd1.svg'), 'utf8'))
+    assert.deepEqual(syncArt({ coursesDir, webDir: web, check: true, log: () => {} }), [])
+  })
+})
