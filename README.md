@@ -77,6 +77,10 @@ most 1600 px wide and followed by a credit line), data cards (lines of 62 charac
    Defaults for `--env local`: API `http://127.0.0.1:4100/admin-api/learning`, images from
    `http://127.0.0.1:4150`. Use `--only hitl-basics-rlhf,hitl-basics-sft` to import some courses only.
 
+   Locally, learning's dev seed refreshes `rlhf-fundamentals` every time learning restarts (same wording as
+   here). The next import then reports it as "changed on the server": re-run with `--force`, or leave it out
+   with `--only`.
+
 ## Importing in production
 
 Order matters: the images must be live before the import (the importer checks every image and refuses to
