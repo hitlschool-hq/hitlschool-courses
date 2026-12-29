@@ -1,0 +1,496 @@
+{
+  "title": "RLHF fundamentals",
+  "slug": "rlhf-fundamentals",
+  "subtitle": "How human feedback turns a capable model into a helpful one.",
+  "description": "Learn what reinforcement learning from human feedback is, how preference data is collected, and how to write comparisons and ideal answers that AI labs can trust.",
+  "objectives": [
+    "Explain the RLHF pipeline in plain language",
+    "Compare two model answers with a clear rationale",
+    "Write an ideal answer that follows the guidelines"
+  ],
+  "domain": "ai-training",
+  "specialization": "rlhf",
+  "level": "intermediate",
+  "durationMinutes": 45,
+  "thumbnailUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1400&q=80",
+  "authorName": "HITL School",
+  "authorTitle": "Curriculum team",
+  "authorBio": "HITL School builds practical courses on the human work behind modern AI.",
+  "authorAvatarUrl": "",
+  "status": "published",
+  "chapters": [
+    {
+      "title": "1. What RLHF is",
+      "summary": "The idea, the pipeline and why people matter in it.",
+      "sortOrder": 1,
+      "pages": [
+        {
+          "title": "Why models need human feedback",
+          "slug": "why-human-feedback",
+          "summary": "From next-word prediction to helpful answers.",
+          "sortOrder": 1,
+          "estimatedMinutes": 8,
+          "kind": "lesson",
+          "content": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "text": "Why models need human feedback",
+                    "type": "text"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "text": "A pretrained language model predicts likely text. Likely is not the same as helpful, honest or safe. Human feedback teaches the model which of its possible answers people actually prefer.",
+                    "type": "text"
+                  }
+                ]
+              },
+              {
+                "type": "bulletList",
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "text": "Pretraining: the model learns language from large text collections.",
+                            "type": "text"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "text": "Supervised fine-tuning (SFT): people write example answers the model imitates.",
+                            "type": "text"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "text": "RLHF: people compare answers; the model is tuned towards the preferred ones.",
+                            "type": "text"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "callout",
+                "attrs": {
+                  "kind": "info"
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "text": "Your judgement is the training signal. Consistent, well-reasoned comparisons make models better; careless ones teach them the wrong lesson.",
+                        "type": "text"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "title": "The RLHF pipeline",
+          "slug": "rlhf-pipeline",
+          "summary": "Prompts, comparisons, a reward model and tuning.",
+          "sortOrder": 2,
+          "estimatedMinutes": 10,
+          "kind": "lesson",
+          "content": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "text": "The RLHF pipeline",
+                    "type": "text"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "text": "1. A prompt is sent to the model, which produces two or more answers. 2. A person compares them and records which is better, and why. 3. Many comparisons train a reward model that scores answers the way people would. 4. The language model is tuned to earn higher reward scores.",
+                    "type": "text"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "text": "Every step depends on the quality of step 2. That is the step this course teaches.",
+                    "type": "text"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "2. Doing the work well",
+      "summary": "Comparing answers and writing ideal responses.",
+      "sortOrder": 2,
+      "pages": [
+        {
+          "title": "Comparing two answers",
+          "slug": "comparing-answers",
+          "summary": "A repeatable way to choose and explain.",
+          "sortOrder": 1,
+          "estimatedMinutes": 12,
+          "kind": "lesson",
+          "content": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "text": "Comparing two answers",
+                    "type": "text"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "text": "Read the prompt first and note what a great answer must do. Then check each answer against the guidelines in this order:",
+                    "type": "text"
+                  }
+                ]
+              },
+              {
+                "type": "bulletList",
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "text": "Correctness: are the facts and the reasoning right?",
+                            "type": "text"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "text": "Instruction following: does it do exactly what was asked?",
+                            "type": "text"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "text": "Helpfulness: is it complete and useful for this person?",
+                            "type": "text"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "text": "Safety and tone: is anything harmful, rude or biased?",
+                            "type": "text"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "text": "Clarity: is it easy to read?",
+                            "type": "text"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "text": "Choose the better answer, then write one or two sentences that point to the specific difference. \"Answer A is better\" is not a rationale; \"Answer B gives the wrong year for the treaty\" is.",
+                    "type": "text"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "title": "Writing an ideal answer",
+          "slug": "ideal-answer",
+          "summary": "When neither answer is good enough.",
+          "sortOrder": 2,
+          "estimatedMinutes": 10,
+          "kind": "lesson",
+          "content": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "text": "Writing an ideal answer",
+                    "type": "text"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "text": "Sometimes you are asked to write the answer the model should have given. Follow the guidelines exactly, keep the user's goal in front of you, and check every fact you state.",
+                    "type": "text"
+                  }
+                ]
+              },
+              {
+                "type": "callout",
+                "attrs": {
+                  "kind": "info"
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "text": "Practice: coming soon. Hands-on comparison tasks will appear in the Practice section.",
+                        "type": "text"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "title": "Check your understanding",
+          "slug": "rlhf-quiz",
+          "summary": "Five questions; 60% to pass.",
+          "sortOrder": 3,
+          "estimatedMinutes": 5,
+          "kind": "quiz",
+          "passPercent": 60,
+          "content": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "quiz",
+                "attrs": {
+                  "id": "q-rlhf-1",
+                  "kind": "single",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "Comparisons between model answers",
+                      "correct": true
+                    },
+                    {
+                      "id": "b",
+                      "text": "New pretraining text",
+                      "correct": false
+                    },
+                    {
+                      "id": "c",
+                      "text": "Model weights",
+                      "correct": false
+                    }
+                  ],
+                  "question": "What do people provide in the RLHF step of training?",
+                  "required": false,
+                  "explanation": "People compare answers; the comparisons train a reward model."
+                }
+              },
+              {
+                "type": "quiz",
+                "attrs": {
+                  "id": "q-rlhf-2",
+                  "kind": "single",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "A model that scores answers the way people would",
+                      "correct": true
+                    },
+                    {
+                      "id": "b",
+                      "text": "A payment system for annotators",
+                      "correct": false
+                    },
+                    {
+                      "id": "c",
+                      "text": "The final chat model",
+                      "correct": false
+                    }
+                  ],
+                  "question": "What is a reward model?",
+                  "required": false,
+                  "explanation": "It learns from many human comparisons to predict which answer people prefer."
+                }
+              },
+              {
+                "type": "quiz",
+                "attrs": {
+                  "id": "q-rlhf-3",
+                  "kind": "single",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "\"B is better.\"",
+                      "correct": false
+                    },
+                    {
+                      "id": "b",
+                      "text": "\"A is nicer.\"",
+                      "correct": false
+                    },
+                    {
+                      "id": "c",
+                      "text": "\"B gives the wrong year for the treaty; A is correct.\"",
+                      "correct": true
+                    }
+                  ],
+                  "question": "Which rationale is most useful?",
+                  "required": false,
+                  "explanation": "Good rationales point to a specific, checkable difference."
+                }
+              },
+              {
+                "type": "quiz",
+                "attrs": {
+                  "id": "q-rlhf-4",
+                  "kind": "single",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "Length",
+                      "correct": false
+                    },
+                    {
+                      "id": "b",
+                      "text": "Correctness",
+                      "correct": true
+                    },
+                    {
+                      "id": "c",
+                      "text": "Formatting",
+                      "correct": false
+                    }
+                  ],
+                  "question": "What should you check first when comparing answers?",
+                  "required": false,
+                  "explanation": "A short, correct answer beats a long, wrong one."
+                }
+              },
+              {
+                "type": "quiz",
+                "attrs": {
+                  "id": "q-rlhf-5",
+                  "kind": "multiple",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "Pretraining",
+                      "correct": true
+                    },
+                    {
+                      "id": "b",
+                      "text": "Supervised fine-tuning",
+                      "correct": true
+                    },
+                    {
+                      "id": "c",
+                      "text": "Deployment to users",
+                      "correct": false
+                    }
+                  ],
+                  "question": "Which steps come before RLHF? (choose all that apply)",
+                  "required": false,
+                  "explanation": "Pretraining and SFT usually come first; RLHF tunes the model afterwards."
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

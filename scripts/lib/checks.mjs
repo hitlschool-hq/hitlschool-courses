@@ -1,0 +1,225 @@
+// Offline content checks for a course package (run by scripts/check.mjs before any import).
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import path from 'node:path'
+import { artRef, assetPath, courseLinks, eachPageDoc, walk } from './content.mjs'
+
+export const READING = { wordsPerMinute: 180, perImage: 0.3, perDataCard: 0.5, perQuestion: 0.4, maxMinutes: 15 }
+export const SVG = { minFontRatio: 1 / 26, maxWords: 25, maxBytes: 60 * 1024 }
+export const CODE_LINE_MAX = 62
+const STRICT = (slug) => slug.startsWith('hitl-basics-') // the five basics courses follow every rule strictly
+
+const words = (text) => (String(text).match(/[\p{L}\p{N}][\p{L}\p{N}'’.,%-]*/gu) ?? []).length
+
+function textOf(node, { skipCode = true } = {}) {
+  const parts = []
+  walk(node, (n) => { if (n.type === 'text' && typeof n.text === 'string') parts.push(n.text) })
+  if (skipCode && node.type === 'codeBlock') return ''
+  return parts.join(' ')
+}
+
+/** Words of prose in a page (code blocks / data cards excluded; they are counted separately). */
+export function proseWords(doc) {
+  let count = 0
+  const visit = (node) => {
+    if (!node || typeof node !== 'object') return
+    if (node.type === 'codeBlock' || node.type === 'quiz') return
+    if (node.type === 'text') count += words(node.text)
+    if (node.type === 'image' && node.attrs?.caption) count += words(node.attrs.caption)
+    for (const child of node.content ?? []) visit(child)
+  }
+  visit(doc)
+  return count
+}
+
+// ---------------------------------------------------------------- SVG
+
+export function inspectSvg(source) {
+  const problems = []
+  const viewBox = source.match(/<svg\b[^>]*\bviewBox\s*=\s*["']\s*([-\d.]+)[\s,]+([-\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)\s*["']/i)
+  const width = viewBox ? Number(viewBox[3]) : null
+  const height = viewBox ? Number(viewBox[4]) : null
+  if (!viewBox) problems.push('no viewBox on <svg>')
+  if (!/<title\b[^>]*>[^<]+<\/title>/i.test(source)) problems.push('no <title>')
+  if (/<script\b/i.test(source)) problems.push('contains <script>')
+  if (/<foreignObject\b/i.test(source)) problems.push('contains <foreignObject>')
+  if (/\son[a-z]+\s*=/i.test(source)) problems.push('contains an on* event attribute')
+  if (/<!ENTITY|<!DOCTYPE/i.test(source)) problems.push('contains a DOCTYPE/ENTITY')
+  for (const m of source.matchAll(/\b(?:xlink:)?href\s*=\s*["']([^"']*)["']/gi)) {
+    if (!m[1].startsWith('#')) problems.push(`external href ${m[1].slice(0, 60)}`)
+  }
+  if (/url\(\s*["']?\s*(?![#"'\s])/i.test(source)) problems.push('external url() reference')
+  if (/@import/i.test(source)) problems.push('contains @import')
+
+  const sizes = []
+  for (const m of source.matchAll(/font-size\s*=\s*["']\s*([\d.]+)(?:px)?\s*["']/gi)) sizes.push(Number(m[1]))
+  for (const m of source.matchAll(/font-size\s*:\s*([\d.]+)(?:px)?/gi)) sizes.push(Number(m[1]))
+  const minFont = sizes.length ? Math.min(...sizes) : null
+  const hasText = /<text\b/i.test(source)
+  if (hasText && !sizes.length) problems.push('text without an explicit font-size')
+
+  const texts = [...source.matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/gi)].map((m) => m[1].replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').trim())
+  const wordList = texts.join(' ')
+  return {
+    width,
+    height,
+    portrait: Boolean(width && height && height > width),
+    minFont,
+    fontRatio: minFont && width ? minFont / width : null,
+    words: words(wordList),
+    text: wordList.replace(/\s+/g, ' ').trim(),
+    problems,
+  }
+}
+
+// ---------------------------------------------------------------- JPEG size (SOF marker)
+
+export function jpegSize(buffer) {
+  if (buffer[0] !== 0xff || buffer[1] !== 0xd8) return null
+  let i = 2
+  while (i < buffer.length) {
+    if (buffer[i] !== 0xff) { i += 1; continue }
+    const marker = buffer[i + 1]
+    const len = buffer.readUInt16BE(i + 2)
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+      return { height: buffer.readUInt16BE(i + 5), width: buffer.readUInt16BE(i + 7) }
+    }
+    i += 2 + len
+  }
+  return null
+}
+
+// ---------------------------------------------------------------- the per-course check
+
+/**
+ * @returns {{ errors: string[], warnings: string[], info: object }}
+ */
+export function checkCourse(course, { coursesDir, knownSlugs = new Set(), learningValidate = null }) {
+  const errors = []
+  const warnings = []
+  const strict = STRICT(course.slug)
+  const flag = (msg) => (strict ? errors : warnings).push(msg)
+  const info = { minutes: 0, pages: [], minFontRatio: null, maxDiagramWords: 0, diagrams: [], links: [] }
+  const usedAssets = new Set()
+
+  // Cover.
+  const cover = artRef(course.thumbnailUrl, course.slug)
+  if (cover?.error) errors.push(`cover: ${cover.error}`)
+  else if (cover) {
+    usedAssets.add(cover.file)
+    if (cover.slug !== course.slug) errors.push(`cover must be under /course-art/${course.slug}/`)
+    if (!existsSync(assetPath(coursesDir, cover))) errors.push(`cover: missing courses/${cover.slug}/assets/${cover.file}`)
+  } else if (strict) errors.push('cover must be a course-art file in assets/')
+  if ('rating' in course) errors.push('rating must not be set (public ratings come from reviews)')
+
+  let sumEstimated = 0
+  let totalFormula = 0
+  eachPageDoc(course, (doc, page) => {
+    const label = `page ${page.slug}`
+    const isQuiz = page.kind === 'quiz'
+    let images = 0
+    let cards = 0
+    let questions = 0
+
+    // Walk with sibling context (photo attribution follows the image).
+    const visitChildren = (node) => {
+      const kids = node.content ?? []
+      kids.forEach((child, i) => {
+        if (child.type === 'image') {
+          images += 1
+          const src = child.attrs?.src
+          if (!String(child.attrs?.alt ?? '').trim()) errors.push(`${label}: image without alt text`)
+          const ref = artRef(src, course.slug)
+          if (ref?.error) errors.push(`${label}: ${ref.error}`)
+          else if (!ref) { if (!/^https:\/\//.test(String(src))) errors.push(`${label}: image src must be course art or https: ${src}`) ; else flag(`${label}: external image ${src}`) }
+          else {
+            usedAssets.add(ref.file)
+            if (ref.slug !== course.slug) errors.push(`${label}: image must be under /course-art/${course.slug}/ (got ${ref.slug})`)
+            const file = assetPath(coursesDir, ref)
+            if (!existsSync(file)) errors.push(`${label}: missing courses/${ref.slug}/assets/${ref.file}`)
+            else if (ref.file.toLowerCase().endsWith('.svg')) {
+              const svg = inspectSvg(readFileSync(file, 'utf8'))
+              const bytes = statSync(file).size
+              for (const p of svg.problems) errors.push(`${ref.file}: ${p}`)
+              if (bytes > SVG.maxBytes) errors.push(`${ref.file}: ${Math.round(bytes / 1024)} KB (max ${SVG.maxBytes / 1024} KB)`)
+              if (svg.fontRatio !== null && svg.fontRatio < SVG.minFontRatio - 1e-9) flag(`${ref.file}: smallest font ${svg.minFont} is below viewBox width/26 (${(svg.width / 26).toFixed(1)})`)
+              if (svg.words > SVG.maxWords) flag(`${ref.file}: ${svg.words} words (max ${SVG.maxWords})`)
+              if (svg.portrait && child.attrs?.size !== 'macro') flag(`${label}: portrait diagram ${ref.file} must use size "macro"`)
+              if (/series-map/.test(ref.file) && child.attrs?.size !== 'macro') flag(`${label}: series map must use size "macro"`)
+              if (svg.fontRatio !== null) info.minFontRatio = Math.min(info.minFontRatio ?? 1, svg.fontRatio)
+              info.maxDiagramWords = Math.max(info.maxDiagramWords, svg.words)
+              info.diagrams.push({ page: page.slug, file: ref.file, viewBox: `${svg.width}x${svg.height}`, size: child.attrs?.size ?? 'full', fontRatio: svg.fontRatio, words: svg.words, text: svg.text })
+            } else {
+              const dims = /\.jpe?g$/i.test(ref.file) ? jpegSize(readFileSync(file)) : null
+              if (dims && dims.width > 1600) flag(`${ref.file}: ${dims.width}px wide (resize to at most 1600)`)
+              const next = kids[i + 1]
+              const credit = next?.type === 'paragraph' ? textOf(next) : ''
+              if (!/(CC[ -]BY|CC0|public domain|licen[cs]e)/i.test(credit)) flag(`${label}: photo ${ref.file} must be followed by an attribution paragraph (author, licence, source)`)
+            }
+          }
+        }
+        if (child.type === 'codeBlock') {
+          cards += 1
+          const text = (child.content ?? []).map((t) => t.text ?? '').join('')
+          for (const line of text.split('\n')) if (line.length > CODE_LINE_MAX) flag(`${label}: code line over ${CODE_LINE_MAX} characters: "${line.slice(0, 40)}…"`)
+        }
+        if (child.type === 'callout') {
+          const first = textOf(child).trim()
+          if (!/^[A-Z][\p{L} '’-]{1,60}:/u.test(first)) flag(`${label}: callout should start with its label, e.g. "Common mistakes:" (the site titles every callout "Note")`)
+        }
+        if (child.type === 'quiz') {
+          questions += 1
+          const options = child.attrs?.options ?? []
+          if (options.length < 3) flag(`${label}: question ${child.attrs?.id} has ${options.length} options (min 3)`)
+          if (!options.some((o) => o.correct)) errors.push(`${label}: question ${child.attrs?.id} has no correct option`)
+        }
+        if (child.type === 'text') {
+          for (const mark of child.marks ?? []) {
+            if (mark.type !== 'link') continue
+            const href = String(mark.attrs?.href ?? '')
+            if (!href.startsWith('hitl-course:') && !href.startsWith('https://')) errors.push(`${label}: link must be https:// or hitl-course: (${href.slice(0, 60)})`)
+          }
+        }
+        visitChildren(child)
+      })
+    }
+    visitChildren(doc)
+
+    if (isQuiz) {
+      if (strict && questions !== 5) errors.push(`${label}: quiz has ${questions} questions (expected 5)`)
+      if (strict && page.passPercent !== 60) errors.push(`${label}: passPercent must be 60`)
+    }
+    const prose = isQuiz ? 0 : proseWords(doc)
+    const formula = prose / READING.wordsPerMinute + READING.perImage * images + READING.perDataCard * cards + READING.perQuestion * questions
+    totalFormula += formula
+    sumEstimated += page.estimatedMinutes ?? 0
+    const est = page.estimatedMinutes ?? 0
+    if (Math.abs(est - formula) > 1.01) flag(`${label}: estimatedMinutes ${est} but the reading formula gives ${formula.toFixed(1)}`)
+    info.pages.push({ slug: page.slug, words: prose, images, cards, questions, formula: Number(formula.toFixed(2)), estimatedMinutes: est })
+  })
+  info.minutes = Number(totalFormula.toFixed(2))
+  if (sumEstimated !== course.durationMinutes) flag(`durationMinutes ${course.durationMinutes} differs from the sum of page minutes ${sumEstimated}`)
+  if (strict && course.durationMinutes > READING.maxMinutes) errors.push(`durationMinutes ${course.durationMinutes} is over ${READING.maxMinutes}`)
+  if (strict && totalFormula > READING.maxMinutes + 1e-9) errors.push(`reading formula gives ${totalFormula.toFixed(1)} minutes (max ${READING.maxMinutes})`)
+
+  // Links between courses (N6): list them; a target outside this repo may still exist in an environment.
+  for (const link of courseLinks(course)) {
+    info.links.push(link)
+    if (link.invalid) errors.push(`page ${link.page}: malformed course link ${link.href}`)
+    else if (!knownSlugs.has(link.slug)) warnings.push(`page ${link.page}: ${link.href} points at a course not in this repo (unlinked if missing at import)`)
+  }
+
+  // Unused assets.
+  const assetsDir = path.join(coursesDir, course.slug, 'assets')
+  if (existsSync(assetsDir)) {
+    for (const name of readdirSync(assetsDir)) if (!name.startsWith('.') && !usedAssets.has(name)) warnings.push(`assets/${name} is not used by course.json`)
+  }
+  if (strict && !existsSync(path.join(coursesDir, course.slug, 'CREDITS.md'))) errors.push('CREDITS.md is missing')
+
+  // Same rules as the server, when the learning checkout is next to this repo.
+  if (learningValidate) {
+    const asProd = JSON.parse(JSON.stringify(course).replaceAll('"assets/', `"https://hitlschool.ai/course-art/${course.slug}/`))
+    const result = learningValidate(asProd, { publish: true })
+    for (const e of result.errors ?? []) errors.push(`learning validator: ${e}`)
+  }
+  return { errors, warnings, info }
+}

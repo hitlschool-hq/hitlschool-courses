@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1080" width="720" height="1080" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" role="img">
+<title>SFT data passes from prompt writers and AI drafts to editors, experts and reviewers, who can send work back.</title>
+<rect width="720" height="1080" fill="#FFFFFF"/>
+<rect x="32" y="58" width="468" height="124" rx="12" fill="#F0FDFA" stroke="#0F766E" stroke-width="4"/>
+<g stroke="#C2410C" stroke-width="3" fill="#FFF7ED"><circle cx="88" cy="94.8" r="16.8"/><path d="M56.5 162.0 V143.10000000000002 a31.5 25.200000000000003 0 0 1 63.0 0 V162.0 Z"/></g>
+<text x="142" y="132.0" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start">Prompt writer</text>
+<path d="M266.0 186 V210" stroke="#0F766E" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M255.0 208 L266.0 222 L277.0 208 Z" fill="#0F766E"/>
+<rect x="32" y="226" width="468" height="124" rx="12" fill="#F0FDFA" stroke="#0F766E" stroke-width="4"/>
+<g stroke="#C2410C" stroke-width="3" fill="#FFF7ED"><circle cx="88" cy="262.8" r="16.8"/><path d="M56.5 330.0 V311.1 a31.5 25.200000000000003 0 0 1 63.0 0 V330.0 Z"/></g>
+<text x="132" y="300.0" font-size="34" font-weight="700" fill="#334155" text-anchor="start">+</text>
+<g transform="translate(152,267.0) scale(1.3)" fill="none" stroke="#334155" stroke-width="2.31" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="18" height="18" rx="3"/><rect x="12" y="12" width="8" height="8" rx="1"/><path d="M12 7 V2 M20 7 V2 M12 25 V30 M20 25 V30 M7 12 H2 M7 20 H2 M25 12 H30 M25 20 H30"/></g>
+<text x="204" y="300.0" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start">Writer or AI draft</text>
+<path d="M266.0 354 V378" stroke="#0F766E" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M255.0 376 L266.0 390 L277.0 376 Z" fill="#0F766E"/>
+<rect x="32" y="394" width="468" height="124" rx="12" fill="#F0FDFA" stroke="#0F766E" stroke-width="4"/>
+<g stroke="#C2410C" stroke-width="3" fill="#FFF7ED"><circle cx="88" cy="430.8" r="16.8"/><path d="M56.5 498.0 V479.1 a31.5 25.200000000000003 0 0 1 63.0 0 V498.0 Z"/></g>
+<text x="142" y="468.0" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start">Editor</text>
+<path d="M266.0 522 V546" stroke="#0F766E" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M255.0 544 L266.0 558 L277.0 544 Z" fill="#0F766E"/>
+<rect x="32" y="562" width="468" height="124" rx="12" fill="#F0FDFA" stroke="#0F766E" stroke-width="4"/>
+<g stroke="#C2410C" stroke-width="3" fill="#FFF7ED"><circle cx="88" cy="598.8" r="16.8"/><path d="M56.5 666.0 V647.1 a31.5 25.200000000000003 0 0 1 63.0 0 V666.0 Z"/></g>
+<text x="142" y="636.0" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start">Expert check</text>
+<path d="M266.0 690 V714" stroke="#0F766E" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M255.0 712 L266.0 726 L277.0 712 Z" fill="#0F766E"/>
+<rect x="32" y="730" width="468" height="124" rx="12" fill="#F0FDFA" stroke="#0F766E" stroke-width="4"/>
+<g stroke="#C2410C" stroke-width="3" fill="#FFF7ED"><circle cx="88" cy="766.8" r="16.8"/><path d="M56.5 834.0 V815.1 a31.5 25.200000000000003 0 0 1 63.0 0 V834.0 Z"/></g>
+<text x="142" y="804.0" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start">Reviewer</text>
+<path d="M266.0 858 V882" stroke="#0F766E" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M255.0 880 L266.0 894 L277.0 880 Z" fill="#0F766E"/>
+<rect x="32" y="898" width="468" height="124" rx="12" fill="#0F766E" stroke="#0F766E" stroke-width="4"/>
+<text x="266.0" y="972.0" font-size="34" font-weight="700" fill="#FFFFFF" text-anchor="middle">✓ Accepted</text>
+<path d="M504 792.0 H550 V456.0 H518" stroke="#BE123C" stroke-width="5" fill="none" stroke-linejoin="round" stroke-dasharray="14 9"/>
+<path d="M520 443.0 L504 456.0 L520 469.0 Z" fill="#BE123C"/>
+<g transform="translate(602,532.0) scale(1.6)" fill="none" stroke="#BE123C" stroke-width="1.88" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2 L28 7 V15 C28 23 22 28 16 30 C10 28 4 23 4 15 V7 Z"/></g>
+<text x="642" y="628.0" font-size="32" font-weight="700" fill="#BE123C" text-anchor="middle">Send</text>
+<text x="642" y="668.0" font-size="32" font-weight="700" fill="#BE123C" text-anchor="middle">back</text>
+</svg>
