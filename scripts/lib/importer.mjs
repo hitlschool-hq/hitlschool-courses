@@ -288,7 +288,7 @@ export async function runImport(o) {
   }
   if (o.archiveOthers) {
     if (report.errors.length) report.errors.push('--archive-others skipped: nothing is archived while the import has errors')
-    else await archiveOthers(o, { courseRows, active, report })
+    else await archiveOthers(o, { courseRows, active, archivedSlugs, report })
   }
   return report
 }
@@ -331,11 +331,12 @@ async function importSpecialisations(o, { specs, publicIds, state, report }) {
  * Archive (never delete) every published course and specialisation this repository does not publish, so learners
  * see only what it publishes. Drafts are left alone (learners cannot see them).
  */
-async function archiveOthers(o, { courseRows, active, report }) {
+async function archiveOthers(o, { courseRows, active, archivedSlugs, report }) {
   const keepCourses = o.keepCourses ?? new Set(active.map((p) => p.slug))
   const keepSpecs = o.keepSpecialisations ?? new Set((o.specialisations ?? []).map((s) => s.slug))
   const targets = [
-    ...courseRows.filter((row) => row.status === 'published' && !keepCourses.has(row.slug))
+    // Packages marked archived in this repo were handled in step 5 (listed once, also in a dry run).
+    ...courseRows.filter((row) => row.status === 'published' && !keepCourses.has(row.slug) && !archivedSlugs.has(row.slug))
       .map((row) => ({ kind: 'course', slug: row.slug || '(no slug)', title: row.title ?? '', publicId: row.publicId ?? row.id, path: 'courses' })),
     ...(await listSpecialisations(o.api)).filter((row) => row.status === 'published' && !keepSpecs.has(row.slug))
       .map((row) => ({ kind: 'specialisation', slug: row.slug, title: row.name ?? '', publicId: row.publicId ?? row.id, path: 'specialisations' })),

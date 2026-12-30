@@ -114,10 +114,11 @@ describe('archived course packages ("status": "archived")', () => {
     assert.equal(srv.courses.length, 0)
   })
 
-  it('dry run plans the archive and writes nothing', async () => {
+  it('dry run plans the archive and writes nothing (listed once, also with --archive-others)', async () => {
     const { srv, run } = setup({ courses: [archivedCourse('old-course')], specs: [], server: { courses: [serverCourse('crs_old', 'old-course')] } })
-    const report = await run({ dryRun: true })
+    const report = await run({ dryRun: true, archiveOthers: true })
     assert.equal(report.courses[0].action, 'would be archived (archived in this repo)')
+    assert.deepEqual(report.archived, [])
     assert.equal(srv.writes, 0)
   })
 
