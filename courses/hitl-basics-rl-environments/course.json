@@ -442,26 +442,7 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Example task"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableHeader",
-                        "attrs": {
-                          "colspan": 1,
-                          "rowspan": 1,
-                          "colwidth": null
-                        },
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "Graded by"
+                                "text": "Example task and its grader"
                               }
                             ]
                           }
@@ -507,23 +488,22 @@
                                 "text": "Fix a bug in a real-looking code project"
                               }
                             ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "attrs": {
-                          "colspan": 1,
-                          "rowspan": 1,
-                          "colwidth": null
-                        },
-                        "content": [
+                          },
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Verifier: the tests pass"
+                                "text": "Graded by:",
+                                "marks": [
+                                  {
+                                    "type": "bold"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "text",
+                                "text": " a verifier (the tests pass)"
                               }
                             ]
                           }
@@ -569,23 +549,22 @@
                                 "text": "Solve a problem with one right answer"
                               }
                             ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "attrs": {
-                          "colspan": 1,
-                          "rowspan": 1,
-                          "colwidth": null
-                        },
-                        "content": [
+                          },
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Verifier: exact match"
+                                "text": "Graded by:",
+                                "marks": [
+                                  {
+                                    "type": "bold"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "text",
+                                "text": " a verifier (exact match)"
                               }
                             ]
                           }
@@ -631,23 +610,22 @@
                                 "text": "Change a booking for a simulated customer, following a policy"
                               }
                             ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "attrs": {
-                          "colspan": 1,
-                          "rowspan": 1,
-                          "colwidth": null
-                        },
-                        "content": [
+                          },
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Final database state, plus a rubric"
+                                "text": "Graded by:",
+                                "marks": [
+                                  {
+                                    "type": "bold"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "text",
+                                "text": " the final database state, plus a rubric"
                               }
                             ]
                           }
@@ -693,23 +671,22 @@
                                 "text": "Fill in a spreadsheet in a mock office app"
                               }
                             ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "attrs": {
-                          "colspan": 1,
-                          "rowspan": 1,
-                          "colwidth": null
-                        },
-                        "content": [
+                          },
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "A check of the final file"
+                                "text": "Graded by:",
+                                "marks": [
+                                  {
+                                    "type": "bold"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "text",
+                                "text": " a check of the final file"
                               }
                             ]
                           }
@@ -755,23 +732,22 @@
                                 "text": "Review a contract against a client's preferred terms"
                               }
                             ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "attrs": {
-                          "colspan": 1,
-                          "rowspan": 1,
-                          "colwidth": null
-                        },
-                        "content": [
+                          },
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Lawyer-written rubric"
+                                "text": "Graded by:",
+                                "marks": [
+                                  {
+                                    "type": "bold"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "text",
+                                "text": " a lawyer-written rubric"
                               }
                             ]
                           }
@@ -817,23 +793,22 @@
                                 "text": "Reply safely to a worried patient"
                               }
                             ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "attrs": {
-                          "colspan": 1,
-                          "rowspan": 1,
-                          "colwidth": null
-                        },
-                        "content": [
+                          },
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Physician-written rubric"
+                                "text": "Graded by:",
+                                "marks": [
+                                  {
+                                    "type": "bold"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "text",
+                                "text": " a physician-written rubric"
                               }
                             ]
                           }
@@ -879,23 +854,22 @@
                                 "text": "Compute free cash flow and write a short memo"
                               }
                             ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "attrs": {
-                          "colspan": 1,
-                          "rowspan": 1,
-                          "colwidth": null
-                        },
-                        "content": [
+                          },
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Verifier for the number, rubric for the memo"
+                                "text": "Graded by:",
+                                "marks": [
+                                  {
+                                    "type": "bold"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "text",
+                                "text": " a verifier for the number, a rubric for the memo"
                               }
                             ]
                           }
@@ -941,23 +915,22 @@
                                 "text": "Solve a puzzle level"
                               }
                             ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "attrs": {
-                          "colspan": 1,
-                          "rowspan": 1,
-                          "colwidth": null
-                        },
-                        "content": [
+                          },
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "The game score"
+                                "text": "Graded by:",
+                                "marks": [
+                                  {
+                                    "type": "bold"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "text",
+                                "text": " the game score"
                               }
                             ]
                           }
