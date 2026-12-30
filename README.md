@@ -53,6 +53,7 @@ Needs Node 22 or newer. No `npm install`: the scripts have no dependencies.
   The last page, **Learning materials** (slug `learning-materials`), holds 5–8 curated links, each with one
   line on why it is useful. Its very last paragraph may be one "You might also like: …" line; that is the only
   place a `hitl-course:` link is allowed.
+- **Tables have at most 2 columns** (domains, weak vs strong), so they fit a phone without scrolling.
 - **Titles never start with a number** (any course): the player numbers chapters itself.
 - 15 minutes or less. Keep `authorName` / `authorTitle` as they are until the instructor is named.
 

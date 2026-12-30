@@ -127,6 +127,7 @@ export function standAloneRules(course, { strict = STRICT(course.slug) } = {}) {
     walk(page.content, (node) => {
       if (node.type === 'image' && RASTER.test(String(node.attrs?.src ?? ''))) errors.push(`${label}: photos are not allowed; use an original SVG (${node.attrs.src})`)
       if (node.type === 'text' && SEQUENCE_WORDS.test(node.text ?? '')) errors.push(`${label}: wording suggests a course sequence: "${node.text.match(SEQUENCE_WORDS)[0]}"`)
+      if (node.type === 'table' && (node.content ?? []).some((row) => (row.content ?? []).length > 2)) errors.push(`${label}: tables have at most 2 columns, so they fit a phone without scrolling`)
       if (node.type === 'paragraph' && /^\s*Sources?:/i.test(textOf(node))) errors.push(`${label}: no "Sources:" lists in lessons (put further reading on ${MATERIALS.title})`)
     })
     if (page.kind === 'quiz') walk(page.content, (node) => {
