@@ -95,6 +95,9 @@ const RASTER = /\.(jpe?g|png|webp|gif)(\?|$)/i
 // Wording that makes the basics courses read as a sequence (the owner wants each course to stand alone).
 const SEQUENCE_WORDS = /\b(you are here|next step|first of (the )?five|five (short )?courses|this series|the series|previous course|you'?ve finished)\b/i
 
+// Mentions of the (hidden) Practice section, not the ordinary words "practice world" or "good practice".
+const PRACTICE_WORDS = /\bPractice(?: section)?:|\bPractice section\b|\bcoming soon\b|\bpractis?e on HITL School\b/i
+
 const linkHrefs = (node) => {
   const out = []
   walk(node, (n) => { for (const m of n.marks ?? []) if (m.type === 'link') out.push(String(m.attrs?.href ?? '')) })
@@ -113,6 +116,10 @@ export function standAloneRules(course, { strict = STRICT(course.slug) } = {}) {
     if (numbered.test(chapter.title ?? '')) errors.push(`chapter title starts with a number: "${chapter.title}" (the player numbers chapters)`)
     for (const page of chapter.pages ?? []) if (numbered.test(page.title ?? '')) errors.push(`page title starts with a number: "${page.title}"`)
   }
+  // The Practice section is hidden for now (owner, 2026-12-30): no course may promise or mention it.
+  eachPageDoc(course, (doc, page) => walk(doc, (node) => {
+    if (node.type === 'text' && PRACTICE_WORDS.test(node.text ?? '')) errors.push(`page ${page.slug}: do not mention the Practice section ("${node.text.match(PRACTICE_WORDS)[0]}")`)
+  }))
   if (!strict) return errors
 
   if (RASTER.test(String(course.thumbnailUrl ?? ''))) errors.push('cover must be an original illustration (SVG), not a photo')

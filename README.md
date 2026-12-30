@@ -20,8 +20,8 @@ scripts/import.mjs           create-or-update each course by slug, then publish
 ```
 
 Courses: `hitl-basics-rlhf`, `hitl-basics-sft`, `hitl-basics-rl-environments`, `hitl-basics-physical-ai`,
-`hitl-basics-audio-ai` (each 15 minutes or less), and `rlhf-fundamentals` (exported from the dev seed, with the
-"Practice: coming soon" wording; Practice is not promised to unlock).
+`hitl-basics-audio-ai` (each 15 minutes or less), and `rlhf-fundamentals` (exported from the dev seed;
+it does not mention the Practice section).
 
 Needs Node 22 or newer. No `npm install`: the scripts have no dependencies.
 
@@ -53,6 +53,7 @@ Needs Node 22 or newer. No `npm install`: the scripts have no dependencies.
   The last page, **Learning materials** (slug `learning-materials`), holds 5–8 curated links, each with one
   line on why it is useful. Its very last paragraph may be one "You might also like: …" line; that is the only
   place a `hitl-course:` link is allowed.
+- **No mention of the Practice section** (any course; it is hidden for now): no "Practice: coming soon" notes.
 - **Tables have at most 2 columns** (domains, weak vs strong), so they fit a phone without scrolling.
 - **Titles never start with a number** (any course): the player numbers chapters itself.
 - 15 minutes or less. Keep `authorName` / `authorTitle` as they are until the instructor is named.
