@@ -2,7 +2,7 @@
 
 ## Images
 
-Every image in this course is an original illustration made for HITL School (own work): no photographs, no real people, and no other organisation's logos or branding.
+Every image and video in this course is an original illustration or animation made for HITL School (own work): no photographs, no real people, and no other organisation's logos or branding.
 
 | File | What |
 |---|---|
@@ -11,6 +11,9 @@ Every image in this course is an original illustration made for HITL School (own
 | `d2-five-ways.svg` | Original diagram |
 | `d3-episode-timeline.svg` | Original diagram |
 | `d4-same-pedestrian.svg` | Original diagram |
+| `v1-box-tracking.mp4`, `.webm`, `-poster.png`, `.vtt` | Original animation (drawn as SVG frames, rendered for HITL School): a box tracked across frames, keyframes, interpolation, partly hidden; captions |
+| `v2-mask-propagation.mp4`, `.webm`, `-poster.png`, `.vtt` | Original animation: painting, refining and propagating a segmentation mask; captions |
+| `v3-episode-events.mp4`, `.webm`, `-poster.png`, `.vtt` | Original animation: marking grasp, regrasp and outcome on a robot episode timeline; captions |
 
 ## Learning materials (the course's only outbound links, on its last page)
 

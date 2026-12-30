@@ -15,6 +15,11 @@ const { values } = parseArgs({ options: { only: { type: 'string' }, words: { typ
 const coursesDir = values['courses-dir'] ? path.resolve(values['courses-dir']) : COURSES_DIR
 const only = values.only ? values.only.split(',') : []
 
+// course.json is checked as production sees it (art on https://hitlschool.ai/course-art/), so the validator's web origin
+// must be that origin too (it decides which course-art video URLs are accepted).
+process.env.WEB_PUBLIC_URL ??= 'https://hitlschool.ai'
+process.env.GATEWAY_PUBLIC_URL ??= 'https://hitlschool.ai'
+
 async function learningValidator(name = 'courseValidators.js', exported = 'validateCourseContentInput') {
   const file = path.join(REPO_ROOT, '..', 'hitl-learning', 'src', 'core', 'validators', name)
   if (!existsSync(file)) return null
@@ -44,7 +49,8 @@ for (const pkg of packages) {
   console.log(`\n${r.errors.length ? '✗' : '✓'} ${pkg.slug}: formula ${i.minutes} min, durationMinutes ${pkg.course.durationMinutes}, ` +
     `min font ratio ${i.minFontRatio ? `1/${(1 / i.minFontRatio).toFixed(1)}` : 'n/a'}, max diagram words ${i.maxDiagramWords}, ` +
     `${i.diagrams.length} diagram(s), ${i.links.length} course link(s)`)
-  for (const p of i.pages) console.log(`    ${p.slug}: ${p.words} words, ${p.images} img, ${p.cards} card, ${p.questions} q → ${p.formula} (est ${p.estimatedMinutes})`)
+  for (const p of i.pages) console.log(`    ${p.slug}: ${p.words} words, ${p.images} img, ${p.cards} card, ${p.questions} q${p.videos ? `, ${p.videos} video` : ''} → ${p.formula} (est ${p.estimatedMinutes})`)
+  for (const v of i.videos) console.log(`    video ${v.file} (page ${v.page}): ${v.seconds ?? '?'} s`)
   for (const l of i.links) console.log(`    link ${l.href} (page ${l.page})`)
   if (values.words) for (const d of i.diagrams) console.log(`    [${d.page}] ${d.file} ${d.viewBox} ${d.size}: ${d.words} words: ${d.text}`)
   for (const l of i.links) if (archivedSlugs.has(l.slug)) r.errors.push(`page ${l.page}: ${l.href} points at an archived course`)

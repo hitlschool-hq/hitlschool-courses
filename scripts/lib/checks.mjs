@@ -1,9 +1,11 @@
 // Offline content checks for a course package (run by scripts/check.mjs before any import).
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import path from 'node:path'
-import { artRef, assetPath, courseLinks, eachPageDoc, walk } from './content.mjs'
+import { VIDEO_FILE_ATTRS, artRef, assetPath, courseLinks, eachPageDoc, walk } from './content.mjs'
+import { VIDEO, isWebm, mp4Info, parseVtt } from './video.mjs'
 
-export const READING = { wordsPerMinute: 180, perImage: 0.3, perDataCard: 0.5, perQuestion: 0.4, maxMinutes: 15 }
+// Videos count as their running time (from the MP4 header); a YouTube video counts its durationSeconds, else 1 minute.
+export const READING = { wordsPerMinute: 180, perImage: 0.3, perDataCard: 0.5, perQuestion: 0.4, perUnknownVideo: 1, maxMinutes: 15 }
 export const SVG = { minFontRatio: 1 / 26, maxWords: 25, maxBytes: 60 * 1024 }
 export const CODE_LINE_MAX = 62
 const STRICT = (slug) => slug.startsWith('hitl-basics-') // the five basics courses follow every rule strictly
@@ -156,6 +158,75 @@ export function standAloneRules(course, { strict = STRICT(course.slug) } = {}) {
   return errors
 }
 
+// ---------------------------------------------------------------- lesson videos
+
+const VIDEO_TEXT = { title: 200, description: 1000, caption: 300, transcript: 20000 }
+
+/**
+ * Checks one `video` / `youtube` node against the files in assets/. Returns its running time in seconds (null if
+ * unknown) and the asset files it uses. Course videos are course art only: MP4 (H.264) at most 4 MB, an optional
+ * WebM, a poster, and a WebVTT captions file whose cues stay inside the video; plus a title and a transcript.
+ */
+export function checkVideoNode(node, { course, coursesDir, label, strict, errors, flag }) {
+  const attrs = node.attrs ?? {}
+  const used = []
+  for (const [field, max] of Object.entries(VIDEO_TEXT)) if (String(attrs[field] ?? '').length > max) errors.push(`${label}: video ${field} is over ${max} characters`)
+  if (!String(attrs.title ?? '').trim()) errors.push(`${label}: video without a title`)
+  if (!String(attrs.transcript ?? '').trim()) errors.push(`${label}: video without a transcript`)
+  if (node.type === 'youtube') {
+    if (strict) errors.push(`${label}: the basics courses use original videos only (no YouTube)`)
+    const ok = /^https:\/\/(?:www\.)?(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube-nocookie\.com\/embed\/)[A-Za-z0-9_-]{11}/.test(String(attrs.src ?? ''))
+    if (!ok) errors.push(`${label}: invalid YouTube URL ${String(attrs.src ?? '').slice(0, 60)}`)
+    return { seconds: Number(attrs.durationSeconds) > 0 ? Number(attrs.durationSeconds) : null, used }
+  }
+  if (strict && !String(attrs.description ?? '').trim()) flag(`${label}: video without a description (what it shows, for screen readers)`)
+  if (!attrs.poster) flag(`${label}: video without a poster image`)
+  if (!attrs.captions) errors.push(`${label}: video without captions (a .vtt file in assets/)`)
+  if (attrs.captionsLang && !/^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})?$/.test(attrs.captionsLang)) errors.push(`${label}: invalid captionsLang ${attrs.captionsLang}`)
+  let seconds = null
+  let captions = null
+  for (const [attr, kind] of Object.entries(VIDEO_FILE_ATTRS)) {
+    const src = attrs[attr]
+    if (!src) continue
+    const ref = artRef(src, course.slug, kind)
+    if (!ref) { errors.push(`${label}: video ${attr} must be course art in assets/ (${String(src).slice(0, 60)})`); continue }
+    if (ref.error) { errors.push(`${label}: ${ref.error}`); continue }
+    if (ref.slug !== course.slug) errors.push(`${label}: video ${attr} must be under /course-art/${course.slug}/`)
+    const file = assetPath(coursesDir, ref)
+    if (!existsSync(file)) { errors.push(`${label}: missing courses/${ref.slug}/assets/${ref.file}`); continue }
+    used.push(ref.file)
+    const buffer = readFileSync(file)
+    if (kind === 'video') {
+      if (buffer.length > VIDEO.maxBytes) errors.push(`${ref.file}: ${(buffer.length / 1048576).toFixed(1)} MB (max ${VIDEO.maxBytes / 1048576} MB)`)
+      if (ref.file.toLowerCase().endsWith('.mp4')) {
+        if (attr !== 'src') errors.push(`${label}: video ${attr} must be the WebM file (the MP4 goes in src)`)
+        const info = mp4Info(buffer)
+        if (!info) errors.push(`${ref.file}: not an MP4 file`)
+        else {
+          if (!info.codecs.has('avc1')) errors.push(`${ref.file}: video must be H.264 (avc1), found ${[...info.codecs].join(', ') || 'no codec'}`)
+          seconds = info.duration
+          if (seconds && seconds > VIDEO.maxSeconds) flag(`${ref.file}: ${seconds.toFixed(0)} s long (keep course videos under ${VIDEO.maxSeconds} s)`)
+        }
+      } else {
+        if (attr !== 'srcWebm') errors.push(`${label}: video src must be the MP4 (H.264) file; put the WebM in srcWebm`)
+        if (!isWebm(buffer)) errors.push(`${ref.file}: not a WebM file`)
+      }
+    }
+    if (kind === 'captions') {
+      if (buffer.length > VIDEO.maxCaptionBytes) errors.push(`${ref.file}: captions over ${VIDEO.maxCaptionBytes / 1024} KB`)
+      captions = parseVtt(buffer.toString('utf8'))
+      for (const e of captions.errors) errors.push(`${ref.file}: ${e}`)
+    }
+  }
+  if (attrs.src && !String(attrs.src).split('?')[0].toLowerCase().endsWith('.mp4')) errors.push(`${label}: video src must be an .mp4 (H.264) file`)
+  if (seconds && captions?.cues.length) {
+    const end = Math.max(...captions.cues.map((c) => c.end))
+    if (end > seconds + 0.5) errors.push(`${label}: captions run to ${end.toFixed(1)} s but the video is ${seconds.toFixed(1)} s`)
+  }
+  if (seconds && attrs.durationSeconds && Math.abs(Number(attrs.durationSeconds) - seconds) > 1) errors.push(`${label}: durationSeconds ${attrs.durationSeconds} but the MP4 is ${seconds.toFixed(1)} s`)
+  return { seconds, used }
+}
+
 // ---------------------------------------------------------------- the per-course check
 
 /**
@@ -166,7 +237,7 @@ export function checkCourse(course, { coursesDir, knownSlugs = new Set(), learni
   const warnings = []
   const strict = STRICT(course.slug)
   const flag = (msg) => (strict ? errors : warnings).push(msg)
-  const info = { minutes: 0, pages: [], minFontRatio: null, maxDiagramWords: 0, diagrams: [], links: [] }
+  const info = { minutes: 0, pages: [], minFontRatio: null, maxDiagramWords: 0, diagrams: [], links: [], videos: [] }
   const usedAssets = new Set()
 
   // Cover.
@@ -187,6 +258,8 @@ export function checkCourse(course, { coursesDir, knownSlugs = new Set(), learni
     let images = 0
     let cards = 0
     let questions = 0
+    let videos = 0
+    let videoMinutes = 0
 
     // Walk with sibling context (photo attribution follows the image).
     const visitChildren = (node) => {
@@ -225,6 +298,13 @@ export function checkCourse(course, { coursesDir, knownSlugs = new Set(), learni
             }
           }
         }
+        if (child.type === 'video' || child.type === 'youtube') {
+          videos += 1
+          const { seconds, used } = checkVideoNode(child, { course, coursesDir, label, strict, errors, flag })
+          for (const f of used) usedAssets.add(f)
+          videoMinutes += seconds ? seconds / 60 : READING.perUnknownVideo
+          info.videos.push({ page: page.slug, file: String(child.attrs?.src ?? '').split('/').pop().split('?')[0], seconds: seconds ? Number(seconds.toFixed(1)) : null })
+        }
         if (child.type === 'codeBlock') {
           cards += 1
           const text = (child.content ?? []).map((t) => t.text ?? '').join('')
@@ -257,12 +337,12 @@ export function checkCourse(course, { coursesDir, knownSlugs = new Set(), learni
       if (strict && page.passPercent !== 60) errors.push(`${label}: passPercent must be 60`)
     }
     const prose = isQuiz ? 0 : proseWords(doc)
-    const formula = prose / READING.wordsPerMinute + READING.perImage * images + READING.perDataCard * cards + READING.perQuestion * questions
+    const formula = prose / READING.wordsPerMinute + READING.perImage * images + READING.perDataCard * cards + READING.perQuestion * questions + videoMinutes
     totalFormula += formula
     sumEstimated += page.estimatedMinutes ?? 0
     const est = page.estimatedMinutes ?? 0
     if (Math.abs(est - formula) > 1.01) flag(`${label}: estimatedMinutes ${est} but the reading formula gives ${formula.toFixed(1)}`)
-    info.pages.push({ slug: page.slug, words: prose, images, cards, questions, formula: Number(formula.toFixed(2)), estimatedMinutes: est })
+    info.pages.push({ slug: page.slug, words: prose, images, cards, questions, videos, formula: Number(formula.toFixed(2)), estimatedMinutes: est })
   })
   info.minutes = Number(totalFormula.toFixed(2))
   if (sumEstimated !== course.durationMinutes) flag(`durationMinutes ${course.durationMinutes} differs from the sum of page minutes ${sumEstimated}`)

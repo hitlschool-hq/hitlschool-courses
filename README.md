@@ -57,6 +57,13 @@ Needs Node 22 or newer. No `npm install`: the scripts have no dependencies.
   `https://hitlschool.ai/course-art/<slug>/<file>`, and the file lives in `courses/<slug>/assets/<file>`.
   The importer swaps the address for the environment you import into and adds `?v=<hash>` so a changed file
   gets a new URL.
+- Videos: a `video` node whose `src` (H.264 MP4), `srcWebm`, `poster` (PNG/SVG) and `captions` (WebVTT `.vtt`) are
+  course-art files in `assets/`, written with the production address like images. `title`, `transcript` and (in the
+  basics courses) `description` are required; YouTube is not allowed in the basics courses. `check.mjs` checks the
+  MP4 is H.264 and at most 4 MB, the WebM is WebM, the captions parse and end within the video, and counts each
+  video's running time in the reading formula. `sync-art` copies `.mp4`, `.webm` and `.vtt` too; the importer
+  HEAD-checks them (`video/mp4`, `video/webm`, `text/vtt`). The physical AI videos are original animations drawn as
+  SVG frames and encoded with ffmpeg (no footage, no people, no branding).
 - Links to another course: a link mark with `href: "hitl-course:<slug>"` or `"hitl-course:<slug>/<page slug>"`.
   The importer turns it into that environment's `/app/courses/<id>[/<page>]`. If the course does not exist
   there, the link is removed and the text kept; with `"dropIfMissing": true` in the link's attrs the whole

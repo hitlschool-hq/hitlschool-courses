@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Copy each course's assets/ images into hitl-web/public/course-art/<slug>/ (served as static files), and each
+// Copy each course's assets/ art (images, videos, captions) into hitl-web/public/course-art/<slug>/ (served as static files), and each
 // specialisation's into hitl-web/public/course-art/specialisations/<slug>/.
 //
 //   node scripts/sync-art.mjs [--web ../hitl-web] [--only slug,slug] [--check]
@@ -10,7 +10,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync,
 import path from 'node:path'
 import { parseArgs } from 'node:util'
 import { fileURLToPath } from 'node:url'
-import { IMAGE_EXTENSIONS } from './lib/content.mjs'
+import { ART_EXTENSIONS } from './lib/content.mjs'
 import { COURSES_DIR, REPO_ROOT, listSlugs } from './lib/packages.mjs'
 import { ART_FOLDER, SPECIALISATIONS_DIR, listSpecialisationSlugs } from './lib/specialisations.mjs'
 
@@ -20,7 +20,7 @@ function files(dir, base = dir) {
     const full = path.join(dir, name)
     if (name.startsWith('.')) return []
     if (statSync(full).isDirectory()) return files(full, base)
-    return IMAGE_EXTENSIONS.has(path.extname(name).toLowerCase()) ? [path.relative(base, full)] : []
+    return ART_EXTENSIONS.has(path.extname(name).toLowerCase()) ? [path.relative(base, full)] : []
   })
 }
 
