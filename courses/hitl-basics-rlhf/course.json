@@ -2179,32 +2179,6 @@
                     ]
                   }
                 ]
-              },
-              {
-                "type": "callout",
-                "attrs": {
-                  "kind": "info"
-                },
-                "content": [
-                  {
-                    "type": "paragraph",
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "Practice:",
-                        "marks": [
-                          {
-                            "type": "bold"
-                          }
-                        ]
-                      },
-                      {
-                        "type": "text",
-                        "text": " coming soon. Hands-on tasks for this topic will appear in the Practice section."
-                      }
-                    ]
-                  }
-                ]
               }
             ]
           }

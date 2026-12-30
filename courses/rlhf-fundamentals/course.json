@@ -320,23 +320,6 @@
                     "type": "text"
                   }
                 ]
-              },
-              {
-                "type": "callout",
-                "attrs": {
-                  "kind": "info"
-                },
-                "content": [
-                  {
-                    "type": "paragraph",
-                    "content": [
-                      {
-                        "text": "Practice: coming soon. Hands-on comparison tasks will appear in the Practice section.",
-                        "type": "text"
-                      }
-                    ]
-                  }
-                ]
               }
             ]
           }

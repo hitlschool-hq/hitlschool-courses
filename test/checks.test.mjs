@@ -119,12 +119,13 @@ describe('stand-alone course rules', () => {
     doc.push({ type: 'image', attrs: { src: 'https://hitlschool.ai/course-art/hitl-basics-a/photo.jpg', alt: 'x' } })
     doc.push(para('This is the first of five short courses.'))
     doc.push(para('Sources: somewhere'))
+    doc.push(para('Practice: coming soon. Hands-on tasks will appear in the Practice section.'))
     doc.push(para('a link', 'https://example.org'))
     doc.push(para('Next course', 'hitl-course:hitl-basics-b'))
     const cell = (t) => ({ type: 'tableCell', content: [para(t)] })
     doc.push({ type: 'table', content: [{ type: 'tableRow', content: [cell('a'), cell('b'), cell('c')] }] })
     const errors = standAloneRules(c)
-    for (const needle of ['cover must be an original illustration', 'photos are not allowed', 'suggests a course sequence', 'no "Sources:" lists', 'no links inside lessons (https://example.org)', 'no links inside lessons (hitl-course:hitl-basics-b)', 'at most 2 columns']) {
+    for (const needle of ['cover must be an original illustration', 'photos are not allowed', 'suggests a course sequence', 'no "Sources:" lists', 'no links inside lessons (https://example.org)', 'no links inside lessons (hitl-course:hitl-basics-b)', 'at most 2 columns', 'do not mention the Practice section']) {
       assert.ok(errors.some((e) => e.includes(needle)), needle)
     }
   })
