@@ -88,6 +88,66 @@ export function jpegSize(buffer) {
   return null
 }
 
+// ---------------------------------------------------------------- stand-alone course rules (revision v2)
+
+export const MATERIALS = { slug: 'learning-materials', title: 'Learning materials', minLinks: 5, maxLinks: 8 }
+const RASTER = /\.(jpe?g|png|webp|gif)(\?|$)/i
+// Wording that makes the basics courses read as a sequence (the owner wants each course to stand alone).
+const SEQUENCE_WORDS = /\b(you are here|next step|first of (the )?five|five (short )?courses|this series|the series|previous course|you'?ve finished)\b/i
+
+const linkHrefs = (node) => {
+  const out = []
+  walk(node, (n) => { for (const m of n.marks ?? []) if (m.type === 'link') out.push(String(m.attrs?.href ?? '')) })
+  return out
+}
+
+/**
+ * Rules from the owner's revision (2026-12-30): titles never start with a number (the player numbers them);
+ * in the basics courses no photos, no series wording, no inline links or "Sources:" lists, and a final
+ * "Learning materials" page that holds the only outbound links plus at most one "You might also like" line.
+ */
+export function standAloneRules(course, { strict = STRICT(course.slug) } = {}) {
+  const errors = []
+  const numbered = /^\s*\d+[.):]?\s/
+  for (const chapter of course.chapters ?? []) {
+    if (numbered.test(chapter.title ?? '')) errors.push(`chapter title starts with a number: "${chapter.title}" (the player numbers chapters)`)
+    for (const page of chapter.pages ?? []) if (numbered.test(page.title ?? '')) errors.push(`page title starts with a number: "${page.title}"`)
+  }
+  if (!strict) return errors
+
+  if (RASTER.test(String(course.thumbnailUrl ?? ''))) errors.push('cover must be an original illustration (SVG), not a photo')
+  const pages = (course.chapters ?? []).flatMap((c) => c.pages ?? [])
+  const last = pages[pages.length - 1]
+  if (!last || last.slug !== MATERIALS.slug || last.title !== MATERIALS.title || last.kind === 'quiz') {
+    errors.push(`the last page must be the "${MATERIALS.title}" lesson (slug ${MATERIALS.slug})`)
+  }
+  for (const page of pages) {
+    const label = `page ${page.slug}`
+    const isMaterials = page === last && page.slug === MATERIALS.slug
+    walk(page.content, (node) => {
+      if (node.type === 'image' && RASTER.test(String(node.attrs?.src ?? ''))) errors.push(`${label}: photos are not allowed; use an original SVG (${node.attrs.src})`)
+      if (node.type === 'text' && SEQUENCE_WORDS.test(node.text ?? '')) errors.push(`${label}: wording suggests a course sequence: "${node.text.match(SEQUENCE_WORDS)[0]}"`)
+      if (node.type === 'paragraph' && /^\s*Sources?:/i.test(textOf(node))) errors.push(`${label}: no "Sources:" lists in lessons (put further reading on ${MATERIALS.title})`)
+    })
+    if (page.kind === 'quiz') walk(page.content, (node) => {
+      if (node.type === 'quiz' && SEQUENCE_WORDS.test(JSON.stringify(node.attrs))) errors.push(`${label}: quiz wording suggests a course sequence`)
+    })
+    const doc = page.content?.content ?? []
+    if (!isMaterials) {
+      for (const href of linkHrefs(page.content)) errors.push(`${label}: no links inside lessons (${href.slice(0, 60)}); outbound links belong on ${MATERIALS.title}`)
+      continue
+    }
+    const outbound = linkHrefs(page.content).filter((h) => h.startsWith('https://'))
+    if (outbound.length < MATERIALS.minLinks || outbound.length > MATERIALS.maxLinks) errors.push(`${label}: ${outbound.length} links (want ${MATERIALS.minLinks}-${MATERIALS.maxLinks})`)
+    const courseLinkBlocks = doc.filter((n) => linkHrefs(n).some((h) => h.startsWith('hitl-course:')))
+    if (courseLinkBlocks.length > 1) errors.push(`${label}: at most one "You might also like" line may link another course`)
+    for (const block of courseLinkBlocks) {
+      if (block !== doc[doc.length - 1] || !/^\s*You might also like/i.test(textOf(block))) errors.push(`${label}: a course link is only allowed in the closing "You might also like" line`)
+    }
+  }
+  return errors
+}
+
 // ---------------------------------------------------------------- the per-course check
 
 /**
@@ -200,6 +260,8 @@ export function checkCourse(course, { coursesDir, knownSlugs = new Set(), learni
   if (sumEstimated !== course.durationMinutes) flag(`durationMinutes ${course.durationMinutes} differs from the sum of page minutes ${sumEstimated}`)
   if (strict && course.durationMinutes > READING.maxMinutes) errors.push(`durationMinutes ${course.durationMinutes} is over ${READING.maxMinutes}`)
   if (strict && totalFormula > READING.maxMinutes + 1e-9) errors.push(`reading formula gives ${totalFormula.toFixed(1)} minutes (max ${READING.maxMinutes})`)
+
+  for (const e of standAloneRules(course, { strict })) errors.push(e)
 
   // Links between courses (N6): list them; a target outside this repo may still exist in an environment.
   for (const link of courseLinks(course)) {

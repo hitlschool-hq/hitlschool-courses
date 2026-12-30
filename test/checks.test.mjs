@@ -3,11 +3,11 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { describe, it } from 'node:test'
-import { checkCourse, inspectSvg, jpegSize } from '../scripts/lib/checks.mjs'
+import { checkCourse, inspectSvg, jpegSize, standAloneRules } from '../scripts/lib/checks.mjs'
 import { artRef, parseCourseLink } from '../scripts/lib/content.mjs'
 import { validate } from '../scripts/lib/schema.mjs'
 import { syncArt } from '../scripts/sync-art.mjs'
-import { course, makeRepo, svg } from './helpers.mjs'
+import { course, makeRepo, materialsPage, svg } from './helpers.mjs'
 
 describe('schema', () => {
   it('accepts a complete course', () => {
@@ -98,6 +98,47 @@ describe('course checks', () => {
     for (const needle of ['code line over 62', 'callout should start with its label', 'link must be https://', 'quiz has 1 questions', 'passPercent must be 60', 'has 2 options', 'durationMinutes 20 is over 15']) {
       assert.ok(r.errors.some((e) => e.includes(needle)), needle)
     }
+  })
+})
+
+describe('stand-alone course rules', () => {
+  const para = (text, href) => ({ type: 'paragraph', content: [{ type: 'text', text, ...(href ? { marks: [{ type: 'link', attrs: { href } }] } : {}) }] })
+  it('passes the fixture and flags numbered titles in any course', () => {
+    assert.deepEqual(standAloneRules(course('hitl-basics-a')), [])
+    const c = course('rlhf-fundamentals')
+    c.chapters[0].title = '1. What RLHF is'
+    c.chapters[0].pages[0].title = '2) Second'
+    const errors = standAloneRules(c)
+    assert.ok(errors.some((e) => e.includes('chapter title starts with a number')))
+    assert.ok(errors.some((e) => e.includes('page title starts with a number')))
+  })
+  it('flags photos, series wording, Sources lists and links inside lessons', () => {
+    const c = course('hitl-basics-a')
+    c.thumbnailUrl = 'https://hitlschool.ai/course-art/hitl-basics-a/cover.jpg'
+    const doc = c.chapters[0].pages[0].content.content
+    doc.push({ type: 'image', attrs: { src: 'https://hitlschool.ai/course-art/hitl-basics-a/photo.jpg', alt: 'x' } })
+    doc.push(para('This is the first of five short courses.'))
+    doc.push(para('Sources: somewhere'))
+    doc.push(para('a link', 'https://example.org'))
+    doc.push(para('Next course', 'hitl-course:hitl-basics-b'))
+    const errors = standAloneRules(c)
+    for (const needle of ['cover must be an original illustration', 'photos are not allowed', 'suggests a course sequence', 'no "Sources:" lists', 'no links inside lessons (https://example.org)', 'no links inside lessons (hitl-course:hitl-basics-b)']) {
+      assert.ok(errors.some((e) => e.includes(needle)), needle)
+    }
+  })
+  it('requires the Learning materials page last, with 5-8 links and one closing course link', () => {
+    const c = course('hitl-basics-a')
+    c.chapters[0].pages.reverse()
+    assert.ok(standAloneRules(c).some((e) => e.includes('last page must be')))
+    const d = course('hitl-basics-a')
+    d.chapters[0].pages[1] = materialsPage({ links: 3 })
+    assert.ok(standAloneRules(d).some((e) => e.includes('3 links (want 5-8)')))
+    const ok = course('hitl-basics-a')
+    ok.chapters[0].pages[1] = materialsPage({ alsoLike: { text: 'You might also like: RLHF fundamentals.', href: 'hitl-course:rlhf-fundamentals' } })
+    assert.deepEqual(standAloneRules(ok), [])
+    const bad = course('hitl-basics-a')
+    bad.chapters[0].pages[1] = materialsPage({ alsoLike: { text: 'Continue with RLHF fundamentals.', href: 'hitl-course:rlhf-fundamentals' } })
+    assert.ok(standAloneRules(bad).some((e) => e.includes('closing "You might also like" line')))
   })
 })
 

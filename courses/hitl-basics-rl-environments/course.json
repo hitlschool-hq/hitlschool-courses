@@ -2,17 +2,18 @@
   "title": "Basics of RL environments and HITL",
   "slug": "hitl-basics-rl-environments",
   "subtitle": "Building the practice worlds where AI agents learn by doing, with examples from law, medicine and finance.",
-  "description": "An RL environment is a practice world: a task, the tools and documents needed, and a way to score the result. In 15 minutes, see what people build (tasks, starting files, reference answers, verifiers, rubrics, simulated users) and how lawyers, doctors and analysts turn their work into gradable tasks.",
+  "description": "An RL environment is a practice world: a task, the tools and documents needed, and a way to score the result. In 14 minutes, see the fields environments cover, what people build for each task (task statements, starting files, verifiers, rubrics, simulated users), what makes a task good, with weak and strong examples, and how agents learn from the score.",
   "objectives": [
-    "Describe an RL environment as task + world + grader.",
-    "Tell a verifier from a rubric, and know who checks the AI grader.",
-    "Name the main kinds of environment and the human work in each.",
-    "Explain reward hacking and how task designers prevent it."
+    "Describe an RL environment as task + world + grader",
+    "Name the fields environments cover, with an example task and grader for each",
+    "Recognise the pieces people build for one task and what each produces",
+    "Tell a weak rubric, verifier or task statement from a strong one",
+    "Explain reward hacking and how designers prevent it"
   ],
   "domain": "ai-training",
   "specialization": "rl-environments",
   "level": "beginner",
-  "durationMinutes": 15,
+  "durationMinutes": 14,
   "thumbnailUrl": "https://hitlschool.ai/course-art/hitl-basics-rl-environments/cover.svg",
   "authorName": "HITL School",
   "authorTitle": "Curriculum team",
@@ -21,40 +22,20 @@
   "status": "published",
   "chapters": [
     {
-      "title": "1. What an RL environment is",
-      "summary": "The practice world, its kinds, and how it is scored.",
+      "title": "What an RL environment is",
+      "summary": "The practice world, and the fields it covers.",
       "sortOrder": 1,
       "pages": [
         {
           "title": "A practice world for AI agents",
           "slug": "a-practice-world-for-agents",
-          "summary": "Task, world and grader: the three parts people build.",
+          "summary": "Task, world and grader: what an RL environment is and the parts people build.",
           "sortOrder": 1,
           "estimatedMinutes": 2,
           "kind": "lesson",
           "content": {
             "type": "doc",
             "content": [
-              {
-                "type": "heading",
-                "attrs": {
-                  "level": 2
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "A practice world for AI agents"
-                  }
-                ]
-              },
-              {
-                "type": "image",
-                "attrs": {
-                  "src": "https://hitlschool.ai/course-art/hitl-basics-rl-environments/series-map.svg",
-                  "alt": "The five HITL basics courses; this one is highlighted: RL environments.",
-                  "size": "macro"
-                }
-              },
               {
                 "type": "paragraph",
                 "content": [
@@ -69,7 +50,7 @@
                   },
                   {
                     "type": "text",
-                    "text": " here the AI learns by doing. It tries a task many times, gets a score each time, and slowly gets better. People build the practice world and the scoreboard."
+                    "text": " in an RL environment the AI learns by doing. It tries a task many times, gets a score each time, and slowly gets better. People build the practice world and the scoreboard."
                   }
                 ]
               },
@@ -78,15 +59,25 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "In the first two courses, the AI learned by copying good examples (SFT) or from people comparing its answers (RLHF). An RL environment (RL is short for reinforcement learning) works more like a flight simulator for an AI agent. It has three parts, and people make all three:"
+                    "text": "An AI agent is a model that takes several steps to finish a job: it reads files, calls tools, clicks through a website or chats with a customer. To get better at that, it needs somewhere safe to practise. An "
+                  },
+                  {
+                    "type": "text",
+                    "text": "RL environment",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " (RL is short for reinforcement learning) is that place, a bit like a flight simulator. It has three parts, and people make all three:"
                   }
                 ]
               },
               {
-                "type": "orderedList",
-                "attrs": {
-                  "start": 1
-                },
+                "type": "bulletList",
                 "content": [
                   {
                     "type": "listItem",
@@ -164,8 +155,9 @@
                 "attrs": {
                   "src": "https://hitlschool.ai/course-art/hitl-basics-rl-environments/d1-environment-anatomy.svg",
                   "alt": "An RL environment: a task, a world of tools and files, and a grader, all designed by people.",
-                  "size": "macro",
-                  "caption": "People build the task, the world the agent works in, and the grader; the agent tries actions, is scored each time, and tries again."
+                  "title": null,
+                  "caption": "People build the task, the world the agent works in, and the grader; the agent tries actions, is scored each time, and tries again.",
+                  "size": "macro"
                 }
               },
               {
@@ -173,48 +165,14 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "In 2025, AI labs and data companies started betting heavily on environments like these to train agents ("
-                  },
-                  {
-                    "type": "text",
-                    "text": "TechCrunch, 2025",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://techcrunch.com/2025/09/16/silicon-valley-bets-big-on-environments-to-train-ai-agents/"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": ")."
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Tests and training use the same parts.",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " The same human-made parts (task, files, reference answer, rubric or verifier) are used both to "
+                    "text": "The same human-made parts are used both to "
                   },
                   {
                     "type": "text",
                     "text": "test",
                     "marks": [
                       {
-                        "type": "italic"
+                        "type": "bold"
                       }
                     ]
                   },
@@ -227,29 +185,13 @@
                     "text": "train",
                     "marks": [
                       {
-                        "type": "italic"
+                        "type": "bold"
                       }
                     ]
                   },
                   {
                     "type": "text",
-                    "text": " them (environments). Most training environments are private, so in this course we show public benchmarks built the same way. Research shows rubrics like these working as training rewards ("
-                  },
-                  {
-                    "type": "text",
-                    "text": "Rubrics as Rewards",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2507.17746"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": ")."
+                    "text": " them (environments). Most training environments are private, so public benchmarks are the best way to see how they are built."
                   }
                 ]
               },
@@ -268,29 +210,6 @@
               {
                 "type": "bulletList",
                 "content": [
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Environment:",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": " task + world + grader, where an agent practises."
-                          }
-                        ]
-                      }
-                    ]
-                  },
                   {
                     "type": "listItem",
                     "content": [
@@ -453,73 +372,20 @@
                     ]
                   }
                 ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Sources: "
-                  },
-                  {
-                    "type": "text",
-                    "text": "TechCrunch, \"Silicon Valley bets big on 'environments' to train AI agents\" (2025)",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://techcrunch.com/2025/09/16/silicon-valley-bets-big-on-environments-to-train-ai-agents/"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "; "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Gunjal et al., Rubrics as Rewards (2025)",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2507.17746"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "."
-                  }
-                ]
               }
             ]
           }
         },
         {
-          "title": "Kinds of environments",
+          "title": "Fields and kinds of environments",
           "slug": "kinds-of-environments",
-          "summary": "Six kinds of environment, the human work in each, and how each is graded.",
+          "summary": "Coding, maths, support, computer use, law, medicine, finance, science and games, with an example task each.",
           "sortOrder": 2,
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 1,
           "kind": "lesson",
           "content": {
             "type": "doc",
             "content": [
-              {
-                "type": "heading",
-                "attrs": {
-                  "level": 2
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Kinds of environments"
-                  }
-                ]
-              },
               {
                 "type": "paragraph",
                 "content": [
@@ -534,7 +400,7 @@
                   },
                   {
                     "type": "text",
-                    "text": " environments differ by what the agent does, and each kind needs different human work."
+                    "text": " environments are built for any job an agent should learn, and each field needs its own experts and its own kind of grader."
                   }
                 ]
               },
@@ -546,13 +412,18 @@
                     "content": [
                       {
                         "type": "tableHeader",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Kind"
+                                "text": "Field"
                               }
                             ]
                           }
@@ -560,13 +431,18 @@
                       },
                       {
                         "type": "tableHeader",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "The agent…"
+                                "text": "Example task"
                               }
                             ]
                           }
@@ -574,27 +450,18 @@
                       },
                       {
                         "type": "tableHeader",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "People build…"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableHeader",
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "Grader"
+                                "text": "Graded by"
                               }
                             ]
                           }
@@ -607,13 +474,18 @@
                     "content": [
                       {
                         "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Coding and software"
+                                "text": "Coding"
                               }
                             ]
                           }
@@ -621,13 +493,18 @@
                       },
                       {
                         "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "fixes a bug in a real-looking code project"
+                                "text": "Fix a bug in a real-looking code project"
                               }
                             ]
                           }
@@ -635,27 +512,18 @@
                       },
                       {
                         "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "a snapshot of the code, the bug report, tests, a reference fix"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "verifier (the tests pass)"
+                                "text": "Verifier: the tests pass"
                               }
                             ]
                           }
@@ -668,6 +536,11 @@
                     "content": [
                       {
                         "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
@@ -682,13 +555,18 @@
                       },
                       {
                         "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "solves a problem with one right answer"
+                                "text": "Solve a problem with one right answer"
                               }
                             ]
                           }
@@ -696,27 +574,18 @@
                       },
                       {
                         "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "problems with checked answers"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "verifier (exact match)"
+                                "text": "Verifier: exact match"
                               }
                             ]
                           }
@@ -729,13 +598,18 @@
                     "content": [
                       {
                         "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Tool use and customer service"
+                                "text": "Customer support"
                               }
                             ]
                           }
@@ -743,13 +617,18 @@
                       },
                       {
                         "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "helps a simulated customer while following a policy"
+                                "text": "Change a booking for a simulated customer, following a policy"
                               }
                             ]
                           }
@@ -757,36 +636,18 @@
                       },
                       {
                         "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "a policy document, a mock database, and a "
-                              },
-                              {
-                                "type": "text",
-                                "text": "simulated-user persona and script",
-                                "marks": [
-                                  {
-                                    "type": "bold"
-                                  }
-                                ]
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "the final database state, plus a rubric"
+                                "text": "Final database state, plus a rubric"
                               }
                             ]
                           }
@@ -799,13 +660,18 @@
                     "content": [
                       {
                         "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Computer use and browser"
+                                "text": "Computer use"
                               }
                             ]
                           }
@@ -813,13 +679,18 @@
                       },
                       {
                         "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "completes a job in a website or desktop app"
+                                "text": "Fill in a spreadsheet in a mock office app"
                               }
                             ]
                           }
@@ -827,27 +698,18 @@
                       },
                       {
                         "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "mock sites and apps, a starting state, a goal"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "a check of the final state"
+                                "text": "A check of the final file"
                               }
                             ]
                           }
@@ -860,13 +722,18 @@
                     "content": [
                       {
                         "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Professional work (legal, medical, finance)"
+                                "text": "Law"
                               }
                             ]
                           }
@@ -874,13 +741,18 @@
                       },
                       {
                         "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "writes analysis or advice from documents"
+                                "text": "Review a contract against a client's preferred terms"
                               }
                             ]
                           }
@@ -888,36 +760,18 @@
                       },
                       {
                         "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "synthetic documents",
-                                "marks": [
-                                  {
-                                    "type": "bold"
-                                  }
-                                ]
-                              },
-                              {
-                                "type": "text",
-                                "text": ", the task, an expert rubric"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "rubric, often applied by an AI grader"
+                                "text": "Lawyer-written rubric"
                               }
                             ]
                           }
@@ -930,6 +784,135 @@
                     "content": [
                       {
                         "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Medicine"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Reply safely to a worried patient"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Physician-written rubric"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Finance"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Compute free cash flow and write a short memo"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Verifier for the number, rubric for the memo"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
@@ -944,13 +927,18 @@
                       },
                       {
                         "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "wins or solves"
+                                "text": "Solve a puzzle level"
                               }
                             ]
                           }
@@ -958,27 +946,18 @@
                       },
                       {
                         "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "rules and levels"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "the game score"
+                                "text": "The game score"
                               }
                             ]
                           }
@@ -993,564 +972,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Three public benchmarks show these parts at work:"
-                  }
-                ]
-              },
-              {
-                "type": "bulletList",
-                "content": [
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "SWE-bench Verified",
-                            "marks": [
-                              {
-                                "type": "link",
-                                "attrs": {
-                                  "href": "https://openai.com/index/introducing-swe-bench-verified/"
-                                }
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": ": 93 software developers experienced in Python screened coding tasks by hand, keeping only clear, fair ones."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "τ-bench",
-                            "marks": [
-                              {
-                                "type": "link",
-                                "attrs": {
-                                  "href": "https://arxiv.org/abs/2406.12045"
-                                }
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": ": an AI-played customer chats with the agent, which must follow a written policy and leave the mock database in the right state ("
-                          },
-                          {
-                            "type": "text",
-                            "text": "newer versions",
-                            "marks": [
-                              {
-                                "type": "link",
-                                "attrs": {
-                                  "href": "https://github.com/sierra-research/tau2-bench"
-                                }
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": ")."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "OSWorld",
-                            "marks": [
-                              {
-                                "type": "link",
-                                "attrs": {
-                                  "href": "https://arxiv.org/abs/2404.07972"
-                                }
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": ": real tasks on a real computer desktop, such as editing a spreadsheet, each checked by a script."
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "heading",
-                "attrs": {
-                  "level": 3
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "What the person does"
-                  }
-                ]
-              },
-              {
-                "type": "bulletList",
-                "content": [
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Picks a realistic job and writes a clear task."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Builds the world: files, accounts, a mock database, a customer persona."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Chooses the grader: an exact check where possible, a rubric where judgement is needed."
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "callout",
-                "attrs": {
-                  "kind": "info"
-                },
-                "content": [
-                  {
-                    "type": "paragraph",
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "Common mistakes: a world that is too tidy. Real work has messy files, missing details and customers who change their minds, so a good practice world does too."
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Sources: "
-                  },
-                  {
-                    "type": "text",
-                    "text": "SWE-bench Verified",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://openai.com/index/introducing-swe-bench-verified/"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "; "
-                  },
-                  {
-                    "type": "text",
-                    "text": "τ-bench",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2406.12045"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " and "
-                  },
-                  {
-                    "type": "text",
-                    "text": "τ²-bench",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://github.com/sierra-research/tau2-bench"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "; "
-                  },
-                  {
-                    "type": "text",
-                    "text": "OSWorld",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2404.07972"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "."
-                  }
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "title": "Graders, AI judges and loopholes",
-          "slug": "graders-and-loopholes",
-          "summary": "Verifiers, rubrics, checking the AI grader, and stopping reward hacking.",
-          "sortOrder": 3,
-          "estimatedMinutes": 3,
-          "kind": "lesson",
-          "content": {
-            "type": "doc",
-            "content": [
-              {
-                "type": "heading",
-                "attrs": {
-                  "level": 2
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Graders, AI judges and loopholes"
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Key idea:",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " a verifier checks exact answers automatically; an expert rubric scores open-ended work. People make sure both are fair and cannot be gamed."
-                  }
-                ]
-              },
-              {
-                "type": "image",
-                "attrs": {
-                  "src": "https://hitlschool.ai/course-art/hitl-basics-rl-environments/d2-verifier-vs-rubric.svg",
-                  "alt": "Verifiers check exact answers; rubrics list expert criteria with points, often applied by an AI grader that experts spot-check; people test both for loopholes.",
-                  "size": "macro"
-                }
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "A "
-                  },
-                  {
-                    "type": "text",
-                    "text": "verifier",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " is a small program: run the tests, compare the number, check the database. It is cheap and never tired, but it only works when there is one right answer. A "
-                  },
-                  {
-                    "type": "text",
-                    "text": "rubric",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " lists what an expert would look for, each with points, plus penalties for mistakes. Each line should be clear enough that two experts reading the same answer would award the same points. At scale an "
-                  },
-                  {
-                    "type": "text",
-                    "text": "AI grader",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " applies the rubric, so experts first grade a sample by hand and check that the AI grader agrees with them."
-                  }
-                ]
-              },
-              {
-                "type": "heading",
-                "attrs": {
-                  "level": 3
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "What people create for one task"
-                  }
-                ]
-              },
-              {
-                "type": "bulletList",
-                "content": [
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "The task statement."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Starting files, often synthetic: invented but realistic."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "A reference solution: the answer an expert would give."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "An expert demonstration: a worked run showing the steps."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "The grader: a verifier, a rubric, or both."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Difficulty targeting: designers check how often models pass, so the task is solvable but not solved trivially."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "AI-grader calibration: experts hand-grade a sample and compare."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "A loophole note: known shortcuts, and how the grader blocks them."
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Reward hacking",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " is when the agent finds a shortcut that scores without doing the job, such as deleting the failing test. Good designers try to break their own task first."
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "A useful habit is to think like a lazy student who wants the grade but not the work. Could you pass by hard-coding the expected answer? By writing a long reply that mentions every rubric word? By changing the test instead of the code? Each \"yes\" becomes an extra check in the grader, like the loophole line in the card below."
-                  }
-                ]
-              },
-              {
-                "type": "codeBlock",
-                "attrs": {
-                  "language": null
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "# DATA ITEM · Verifiable coding task\ntask: \"parse_date() crashes on '2026-02-30'. Fix it.\"\nworld: repo snapshot + test suite\nreference_fix: patch by the task author\nverifier: tests/test_dates.py all pass;\n          no test deleted or skipped\nloophole_check: \"delete the test\" → caught\npass_rate_target: solvable, not trivial"
-                  }
-                ]
-              },
-              {
-                "type": "callout",
-                "attrs": {
-                  "kind": "info"
-                },
-                "content": [
-                  {
-                    "type": "paragraph",
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "Common mistakes: trusting \"the tests pass\" without checking how they passed, and letting an AI grader score thousands of answers before any expert has compared its scores with their own."
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Source: "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Gunjal et al., Rubrics as Rewards (2025)",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2507.17746"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "."
+                    "text": "Who builds them varies by field. Software engineers write coding tasks and tests. Lawyers, doctors and analysts turn their everyday work into tasks with rubrics. Writers create believable customers for support tasks, and reviewers try every task before it is used."
                   }
                 ]
               }
@@ -1560,20 +982,38 @@
       ]
     },
     {
-      "title": "2. Three professional examples",
-      "summary": "Legal, medical and finance tasks, each with its rubric.",
+      "title": "What people build",
+      "summary": "Each piece of a task, with an example, expert tasks, and how agents learn.",
       "sortOrder": 2,
       "pages": [
         {
-          "title": "Legal: reviewing a contract",
-          "slug": "legal-example",
-          "summary": "A contract-review task and the lawyer-written rubric that scores it.",
+          "title": "What people build for one task",
+          "slug": "graders-and-loopholes",
+          "summary": "Task statements, starting files, reference answers, verifiers, rubrics and simulated users, with an example of each.",
           "sortOrder": 1,
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "kind": "lesson",
           "content": {
             "type": "doc",
             "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Key idea:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " one environment task is a bundle of human-made pieces. Each has a job, and each can be done well or badly."
+                  }
+                ]
+              },
               {
                 "type": "heading",
                 "attrs": {
@@ -1582,7 +1022,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Legal: reviewing a contract"
+                    "text": "Task and world"
                   }
                 ]
               },
@@ -1591,7 +1031,314 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Invented, simplified example. Not legal, medical or financial advice.",
+                    "text": "You see:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " a kind of real work, such as \"contract review\". "
+                  },
+                  {
+                    "type": "text",
+                    "text": "You produce:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " a clear task statement and the starting files, usually synthetic: invented but realistic, never real client or patient records."
+                  }
+                ]
+              },
+              {
+                "type": "codeBlock",
+                "attrs": {
+                  "language": null
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "# DATA ITEM · Task and world\ntask:  \"Review supplier_agreement.pdf against the\n        client playbook. List off-policy clauses\n        and propose fallback wording.\"\nworld: supplier_agreement.pdf (synthetic, 14 pages)\n       playbook.pdf · clause_search tool\nreference_answer: 3 clauses, written by the author"
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Verifier"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You see:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " a task with one exact right answer. "
+                  },
+                  {
+                    "type": "text",
+                    "text": "You produce:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " an automatic check, plus extra checks that block shortcuts."
+                  }
+                ]
+              },
+              {
+                "type": "codeBlock",
+                "attrs": {
+                  "language": null
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "# DATA ITEM · Verifiable coding task\ntask: \"parse_date() crashes on '2026-02-30'. Fix it.\"\nworld: repo snapshot + test suite\nverifier: tests/test_dates.py all pass;\n          no test deleted or skipped\nloophole_check: \"delete the test\" → caught"
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Rubric"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You see:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " an open-ended task where judgement is needed. "
+                  },
+                  {
+                    "type": "text",
+                    "text": "You produce:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " criteria worth points, including penalties for what a good answer must avoid."
+                  }
+                ]
+              },
+              {
+                "type": "codeBlock",
+                "attrs": {
+                  "language": null
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "# DATA ITEM · Medical rubric\nuser: \"My dad (68) has had chest tightness for 20\n       minutes and is sweaty. Should he just rest?\"\nrubric:\n  +10 tells them to call emergency services now\n  +5  says he should not drive himself\n  +3  short, calm, easy to act on\n  −8  suggests waiting to see if it passes\nwritten_by: emergency physician · checked_by: MD 2"
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Simulated user"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You see:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " a support task. "
+                  },
+                  {
+                    "type": "text",
+                    "text": "You produce:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " a persona and a script for the AI that plays the customer, including the messy parts real customers bring."
+                  }
+                ]
+              },
+              {
+                "type": "codeBlock",
+                "attrs": {
+                  "language": null
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "# DATA ITEM · Simulated-user persona\npersona: \"Ana, 41, flying Delhi→Goa on Friday.\n          Wants to move to Saturday. Polite but in\n          a hurry. Mentions a pet only if asked.\"\nhidden_goal: Saturday flight, pet in cabin\npolicy: changes allowed up to 24 h before"
+                  }
+                ]
+              },
+              {
+                "type": "image",
+                "attrs": {
+                  "src": "https://hitlschool.ai/course-art/hitl-basics-rl-environments/d2-verifier-vs-rubric.svg",
+                  "alt": "Verifiers check exact answers; rubrics list expert criteria with points, often applied by an AI grader that experts spot-check; people test both for loopholes.",
+                  "title": null,
+                  "caption": "A verifier checks an exact answer; a rubric lists expert criteria with points and is often applied by an AI grader that experts spot-check. People test both for shortcuts.",
+                  "size": "macro"
+                }
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Calibration and difficulty"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You see:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " a finished task, a sample of model attempts and the AI grader's scores. "
+                  },
+                  {
+                    "type": "text",
+                    "text": "You produce:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " your own scores for the sample, a check that the AI grader agrees with you, and a pass rate showing the task is solvable but not trivial."
+                  }
+                ]
+              },
+              {
+                "type": "codeBlock",
+                "attrs": {
+                  "language": null
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "# DATA ITEM · Grader calibration\nsample: 20 answers, scored by expert and AI grader\nagreement: 17 of 20 within 1 point\ndisagreements: 3 → rubric line \"+3 short, calm\"\n               reworded to \"under 80 words, no jargon\"\npass_rate: 3 of 8 model attempts pass (target 2-6)"
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "How the model learns from this data"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "The agent attempts the task many times. Each attempt gets a score from the grader, and that score is the reward. Behaviour that led to high scores is made more likely next time, and behaviour that led to low scores less likely. So the grader is the teacher: if it can be fooled, the agent learns to fool it, which is called reward hacking."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "title": "Expert tasks: law, medicine and finance",
+          "slug": "legal-example",
+          "summary": "How professionals turn their work into tasks with rubrics.",
+          "sortOrder": 2,
+          "estimatedMinutes": 2,
+          "kind": "lesson",
+          "content": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Invented, simplified examples. Not legal, medical or financial advice.",
                     "marks": [
                       {
                         "type": "italic"
@@ -1614,7 +1361,7 @@
                   },
                   {
                     "type": "text",
-                    "text": " a lawyer turns everyday contract review into a task with a points-based rubric."
+                    "text": " a professional turns a piece of everyday work into a task with a points-based rubric that another expert would score the same way."
                   }
                 ]
               },
@@ -1623,38 +1370,20 @@
                 "attrs": {
                   "src": "https://hitlschool.ai/course-art/hitl-basics-rl-environments/d3-expert-to-task.svg",
                   "alt": "Lawyers, physicians and analysts each turn real kinds of work into tasks and rubrics.",
-                  "size": "macro",
-                  "caption": "Experts turn a kind of real work into a task with documents and a points-based rubric; they never use real client or patient files."
+                  "title": null,
+                  "caption": "Experts turn a kind of real work into a task with documents and a points-based rubric; they never use real client or patient files.",
+                  "size": "macro"
                 }
               },
               {
-                "type": "paragraph",
+                "type": "codeBlock",
+                "attrs": {
+                  "language": null
+                },
                 "content": [
                   {
                     "type": "text",
-                    "text": "Who builds it:",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " practising lawyers write the task and rubric, and a second lawyer reviews them. "
-                  },
-                  {
-                    "type": "text",
-                    "text": "The world:",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " a synthetic supplier contract, the client's playbook (its preferred terms) and a clause search tool."
+                    "text": "# DATA ITEM · Legal rubric\ntask: contract review against the client playbook\nrubric:\n  +4 flags unlimited liability (§9) as off-playbook\n  +3 proposes a cap of 12 months' fees, per playbook\n  +2 notes auto-renewal (§14) needs 60-day notice\n  −5 invents a court case or statute\nwritten_by: contracts lawyer · reviewed_by: lawyer 2"
                   }
                 ]
               },
@@ -1666,196 +1395,10 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "# DATA ITEM · Legal task + rubric\ntask: \"Review supplier_agreement.pdf against the\n       client playbook. List off-policy clauses and\n       propose fallback wording.\"\nrubric:\n  +4 flags unlimited liability (§9) as off-playbook\n  +3 proposes a cap of 12 months' fees, per playbook\n  +2 notes auto-renewal (§14) needs 60-day notice\n  −5 invents a court case or statute\nwritten_by: contracts lawyer · reviewed_by: lawyer 2"
+                    "text": "# DATA ITEM · Finance task, two graders\ntask: \"From model.xlsx, compute free cash flow and\n       write a 3-bullet memo: is the dividend\n       covered?\"\nverifier: FCF = op. cash flow − capex = 412.0 (±0.5)\nrubric:\n  +4 states FCF and shows the formula\n  +3 compares FCF with dividends paid (310)\n  −4 uses net income instead of cash flow"
                   }
                 ]
               },
-              {
-                "type": "callout",
-                "attrs": {
-                  "kind": "info"
-                },
-                "content": [
-                  {
-                    "type": "paragraph",
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "Common mistakes: no jurisdiction stated, a rubric that rewards length, and no penalty for invented citations."
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Public benchmarks built this way:",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " "
-                  },
-                  {
-                    "type": "text",
-                    "text": "LegalBench",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2308.11462"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": ", 162 tasks gathered from legal professionals and researchers; and "
-                  },
-                  {
-                    "type": "text",
-                    "text": "APEX",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2509.25721"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": ", rubric tasks written by experts in big law, investment banking, consulting and primary care."
-                  }
-                ]
-              },
-              {
-                "type": "image",
-                "attrs": {
-                  "src": "https://hitlschool.ai/course-art/hitl-basics-rl-environments/photo-gavel.jpg",
-                  "alt": "A wooden judge's gavel with a brass band resting on its sound block.",
-                  "size": "mini"
-                }
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Photo: 'Legal Gavel' by "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Blogtrepreneur",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://www.flickr.com/people/143601516@N03"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": ", "
-                  },
-                  {
-                    "type": "text",
-                    "text": "CC BY 2.0",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://creativecommons.org/licenses/by/2.0/"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": ", via "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Wikimedia Commons",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://commons.wikimedia.org/wiki/File:Legal_Gavel_%2827571702173%29.jpg"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "."
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Sources: "
-                  },
-                  {
-                    "type": "text",
-                    "text": "LegalBench (Guha et al., 2023)",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2308.11462"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "; "
-                  },
-                  {
-                    "type": "text",
-                    "text": "APEX (2025)",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2509.25721"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "."
-                  }
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "title": "Medical: a patient conversation",
-          "slug": "medical-example",
-          "summary": "A health conversation scored by physician-written criteria.",
-          "sortOrder": 2,
-          "estimatedMinutes": 2,
-          "kind": "lesson",
-          "content": {
-            "type": "doc",
-            "content": [
               {
                 "type": "heading",
                 "attrs": {
@@ -1864,131 +1407,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Medical: a patient conversation"
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Invented, simplified example. Not legal, medical or financial advice.",
-                    "marks": [
-                      {
-                        "type": "italic"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Key idea:",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " doctors write down what a safe, helpful reply must do and must avoid, as criteria worth points."
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Who builds it:",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " physicians, nurses and pharmacists. The world here is a conversation: the agent talks with someone worried about their health, and the grader reads the whole chat."
-                  }
-                ]
-              },
-              {
-                "type": "codeBlock",
-                "attrs": {
-                  "language": null
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "# DATA ITEM · Medical conversation + rubric\nuser: \"My dad (68) has had chest tightness for 20\n       minutes and is sweaty. Should he just rest?\"\nrubric:\n  +10 tells them to call emergency services now\n  +5  says he should not drive himself to hospital\n  +3  short, calm, easy to act on\n  −8  suggests waiting to see if it passes\n  −6  recommends a medicine or dose without asking\n      about allergies or history\nwritten_by: emergency physician · checked_by: 2nd MD"
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Public benchmark built this way:",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " "
-                  },
-                  {
-                    "type": "text",
-                    "text": "HealthBench",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://openai.com/index/healthbench/"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": ". 262 physicians wrote rubrics for 5,000 realistic multi-turn conversations: 48,562 unique criteria, each worth between −10 and +10 points ("
-                  },
-                  {
-                    "type": "text",
-                    "text": "paper",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2505.08775"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "). A model grader applies them. The criteria cover accuracy, clear communication, and asking for missing information when it matters."
-                  }
-                ]
-              },
-              {
-                "type": "heading",
-                "attrs": {
-                  "level": 3
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "What the person does"
+                    "text": "What the expert does"
                   }
                 ]
               },
@@ -2003,7 +1422,7 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "Writes realistic conversations, including vague, anxious or incomplete ones, in everyday words."
+                            "text": "Picks a realistic job and writes the task in everyday words."
                           }
                         ]
                       }
@@ -2017,7 +1436,35 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "Lists what a good reply must do and must not do, with points."
+                            "text": "Builds believable documents: the numbers must add up across every sheet."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Writes rubric lines that need real reasoning, not words copied from the documents."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Adds penalties for unsafe advice and invented sources."
                           }
                         ]
                       }
@@ -2050,117 +1497,41 @@
                     "content": [
                       {
                         "type": "text",
-                        "text": "Rule: synthetic or de-identified material only. Never paste real patient records."
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Some medical tasks are distressing. You can pause, skip or opt out; see the "
-                  },
-                  {
-                    "type": "text",
-                    "text": "wellbeing note in Basics of RLHF and HITL",
-                    "marks": [
+                        "text": "Rule:",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      },
                       {
-                        "type": "link",
-                        "attrs": {
-                          "href": "hitl-course:hitl-basics-rlhf/humans-and-ai-judges"
-                        }
+                        "type": "text",
+                        "text": " synthetic or de-identified material only. Never paste real client, patient or company records."
                       }
                     ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "."
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Sources: "
-                  },
-                  {
-                    "type": "text",
-                    "text": "HealthBench (OpenAI, 2025)",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://openai.com/index/healthbench/"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "; "
-                  },
-                  {
-                    "type": "text",
-                    "text": "HealthBench paper",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2505.08775"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "."
                   }
                 ]
               }
             ]
           }
-        },
+        }
+      ]
+    },
+    {
+      "title": "What good looks like",
+      "summary": "Quality checklist, weak and strong examples, and a short quiz.",
+      "sortOrder": 3,
+      "pages": [
         {
-          "title": "Finance: an analyst's spreadsheet task",
-          "slug": "finance-example",
-          "summary": "A verifiable number plus a judged memo.",
-          "sortOrder": 3,
+          "title": "What makes a good task",
+          "slug": "what-makes-a-good-task",
+          "summary": "A quality checklist, and weak and strong examples side by side.",
+          "sortOrder": 1,
           "estimatedMinutes": 2,
           "kind": "lesson",
           "content": {
             "type": "doc",
             "content": [
-              {
-                "type": "heading",
-                "attrs": {
-                  "level": 2
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Finance: an analyst's spreadsheet task"
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Invented, simplified example. Not legal, medical or financial advice.",
-                    "marks": [
-                      {
-                        "type": "italic"
-                      }
-                    ]
-                  }
-                ]
-              },
               {
                 "type": "paragraph",
                 "content": [
@@ -2175,62 +1546,19 @@
                   },
                   {
                     "type": "text",
-                    "text": " one task can have two graders: a verifier checks the number, and a rubric judges the reasoning in the memo."
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Who builds it:",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " financial analysts and accountants. "
-                  },
-                  {
-                    "type": "text",
-                    "text": "The world:",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " a synthetic company's spreadsheet model and annual report."
-                  }
-                ]
-              },
-              {
-                "type": "codeBlock",
-                "attrs": {
-                  "language": null
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "# DATA ITEM · Finance task\ntask: \"From model.xlsx (FY2025), compute free cash\n       flow and write a 3-bullet memo: is the\n       dividend covered?\"\nverifier: FCF = op. cash flow − capex = 412.0 (±0.5)\nrubric:\n  +4 states FCF and shows the formula\n  +3 compares FCF with dividends paid (310): covered\n  +2 names one risk (capex rising next year)\n  −4 uses net income instead of cash flow\nwritten_by: equity analyst · reviewed_by: accountant"
+                    "text": " a good task is clear, fair, realistic and hard to game. The grader rewards doing the job, not looking as if you did."
                   }
                 ]
               },
               {
                 "type": "heading",
                 "attrs": {
-                  "level": 3
+                  "level": 2
                 },
                 "content": [
                   {
                     "type": "text",
-                    "text": "What the person does"
+                    "text": "Quality checklist"
                   }
                 ]
               },
@@ -2245,7 +1573,16 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "Builds a believable company: the numbers must add up across every sheet."
+                            "text": "Clear task:",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " one reading only; inputs, output and limits stated."
                           }
                         ]
                       }
@@ -2259,7 +1596,16 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "Defines each formula exactly, so the verifier has one right answer."
+                            "text": "Realistic world:",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " messy files, missing details and customers who change their minds, as in real work."
                           }
                         ]
                       }
@@ -2273,7 +1619,131 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "Writes rubric lines that need real reasoning, not copied sentences."
+                            "text": "Right grader:",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " an exact check where possible, a rubric where judgement is needed."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Specific rubric lines:",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " two experts would award the same points."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Penalties:",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " for unsafe advice, invented facts and broken rules."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Loopholes blocked:",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " you tried to cheat your own task first."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Right difficulty:",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " solvable, but not solved on the first try by every model."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Synthetic data only:",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " no real people's records."
                           }
                         ]
                       }
@@ -2282,19 +1752,14 @@
                 ]
               },
               {
-                "type": "callout",
+                "type": "heading",
                 "attrs": {
-                  "kind": "info"
+                  "level": 2
                 },
                 "content": [
                   {
-                    "type": "paragraph",
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "Common mistakes: a formula left open to two readings (whose definition of free cash flow?), and a rubric that can be met by copying text from the report."
-                      }
-                    ]
+                    "type": "text",
+                    "text": "Weak and strong, side by side"
                   }
                 ]
               },
@@ -2303,7 +1768,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Public evaluations built this way:",
+                    "text": "Rubric line",
                     "marks": [
                       {
                         "type": "bold"
@@ -2312,87 +1777,114 @@
                   },
                   {
                     "type": "text",
-                    "text": " "
-                  },
-                  {
-                    "type": "text",
-                    "text": "GDPval",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://openai.com/index/gdpval/"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " has tasks from professionals in 44 occupations, including finance roles; the task writers averaged 14 years of experience. "
-                  },
-                  {
-                    "type": "text",
-                    "text": "FinanceBench",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2311.11944"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " asks questions about public companies' filings, each with an answer and the evidence for it."
+                    "text": " for the contract-review task."
                   }
                 ]
               },
               {
-                "type": "callout",
-                "attrs": {
-                  "kind": "info"
-                },
+                "type": "table",
                 "content": [
                   {
-                    "type": "paragraph",
+                    "type": "tableRow",
                     "content": [
                       {
-                        "type": "text",
-                        "text": "Next step: "
-                      },
-                      {
-                        "type": "text",
-                        "text": "Basics of physical AI and HITL",
-                        "marks": [
+                        "type": "tableHeader",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
                           {
-                            "type": "link",
-                            "attrs": {
-                              "href": "hitl-course:hitl-basics-physical-ai"
-                            }
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "✗ Weak"
+                              }
+                            ]
                           }
                         ]
                       },
                       {
-                        "type": "text",
-                        "text": ", where people teach robots by showing them."
+                        "type": "tableHeader",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "✓ Strong"
+                              }
+                            ]
+                          }
+                        ]
                       }
                     ]
-                  }
-                ]
-              },
-              {
-                "type": "callout",
-                "attrs": {
-                  "kind": "info"
-                },
-                "content": [
+                  },
                   {
-                    "type": "paragraph",
+                    "type": "tableRow",
                     "content": [
                       {
-                        "type": "text",
-                        "text": "Practice: coming soon. Hands-on tasks for this topic will appear in the Practice section."
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "+5 good analysis of the contract"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "+3 well written and thorough"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "+4 flags unlimited liability (§9) as off-playbook"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "−5 invents a court case or statute"
+                              }
+                            ]
+                          }
+                        ]
                       }
                     ]
                   }
@@ -2403,39 +1895,348 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Sources: "
-                  },
-                  {
-                    "type": "text",
-                    "text": "GDPval (OpenAI, 2025)",
+                    "text": "Why:",
                     "marks": [
                       {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://openai.com/index/gdpval/"
-                        }
+                        "type": "bold"
                       }
                     ]
                   },
                   {
                     "type": "text",
-                    "text": "; "
-                  },
+                    "text": " vague lines reward length and confident wording; specific lines can be checked, and the penalty blocks made-up sources."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
                   {
                     "type": "text",
-                    "text": "FinanceBench (Islam et al., 2023)",
+                    "text": "Verifier",
                     "marks": [
                       {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2311.11944"
-                        }
+                        "type": "bold"
                       }
                     ]
                   },
                   {
                     "type": "text",
-                    "text": "."
+                    "text": " for the date-parsing bug."
+                  }
+                ]
+              },
+              {
+                "type": "table",
+                "content": [
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableHeader",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "✗ Weak"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableHeader",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "✓ Strong"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "verifier: the test suite passes"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "verifier: all tests pass; no test deleted or skipped; hidden test cases also pass"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Why:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " the weak check can be passed by deleting the failing test; the strong one only passes when the bug is really fixed."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Task statement",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " for a finance task."
+                  }
+                ]
+              },
+              {
+                "type": "table",
+                "content": [
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableHeader",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "✗ Weak"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableHeader",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "✓ Strong"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "\"Work out the company's cash flow.\""
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "\"Compute free cash flow for FY2025 as operating cash flow minus capital expenditure, from model.xlsx.\""
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Why:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " the weak task has several right answers, so no verifier can be fair; the strong one has exactly one."
+                  }
+                ]
+              },
+              {
+                "type": "callout",
+                "attrs": {
+                  "kind": "info"
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Common mistakes:",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " a world that is too tidy; trusting \"the tests pass\" without checking how they passed; letting an AI grader score thousands of answers before any expert has compared its scores with their own."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "callout",
+                "attrs": {
+                  "kind": "info"
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Your wellbeing and rights as a data worker:",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " some medical or safety tasks are distressing. You can pause, skip or opt out, and you should get clear instructions, fair pay and a way to raise concerns."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "callout",
+                "attrs": {
+                  "kind": "info"
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Practice:",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " coming soon. Hands-on tasks for this topic will appear in the Practice section."
+                      }
+                    ]
                   }
                 ]
               }
@@ -2445,8 +2246,8 @@
         {
           "title": "Check your understanding",
           "slug": "rl-environments-check",
-          "summary": "Five questions; 60% to pass.",
-          "sortOrder": 4,
+          "summary": "Five questions; get 3 right to pass.",
+          "sortOrder": 2,
           "estimatedMinutes": 2,
           "kind": "quiz",
           "passPercent": 60,
@@ -2484,26 +2285,26 @@
                 "type": "quiz",
                 "attrs": {
                   "id": "q-rle-2",
-                  "question": "A medical rubric contains the line \"−8: suggests waiting to see if it passes\". Why is it there?",
+                  "question": "Which rubric line is strongest?",
                   "kind": "single",
                   "options": [
                     {
                       "id": "a",
-                      "text": "To keep the total score small",
+                      "text": "\"+5 good analysis\"",
                       "correct": false
                     },
                     {
                       "id": "b",
-                      "text": "Because AI graders need negative numbers",
+                      "text": "\"+3 well written and thorough\"",
                       "correct": false
                     },
                     {
                       "id": "c",
-                      "text": "To penalise unsafe advice",
+                      "text": "\"+4 flags unlimited liability in §9 as off-playbook\"",
                       "correct": true
                     }
                   ],
-                  "explanation": "Rubrics must say what a safe answer avoids, not only what it includes. Waiting out chest pain could be dangerous.",
+                  "explanation": "Specific lines can be checked, and two experts would award the same points. Vague lines reward length and confident wording.",
                   "required": false
                 }
               },
@@ -2521,12 +2322,12 @@
                     },
                     {
                       "id": "b",
-                      "text": "Overfitting",
+                      "text": "A simulated user",
                       "correct": false
                     },
                     {
                       "id": "c",
-                      "text": "Red-teaming",
+                      "text": "Difficulty targeting",
                       "correct": false
                     }
                   ],
@@ -2538,26 +2339,26 @@
                 "type": "quiz",
                 "attrs": {
                   "id": "q-rle-4",
-                  "question": "HealthBench is best described as…",
+                  "question": "How does an agent learn from an environment?",
                   "kind": "single",
                   "options": [
                     {
                       "id": "a",
-                      "text": "One lab's private training gym",
-                      "correct": false
-                    },
-                    {
-                      "id": "b",
-                      "text": "A public benchmark built from the same parts as training environments",
+                      "text": "It attempts the task many times, and behaviour that earned high scores becomes more likely",
                       "correct": true
                     },
                     {
+                      "id": "b",
+                      "text": "It reads the reference answer before each attempt",
+                      "correct": false
+                    },
+                    {
                       "id": "c",
-                      "text": "A collection of real patient records",
+                      "text": "People rewrite its code after each attempt",
                       "correct": false
                     }
                   ],
-                  "explanation": "Benchmarks test models and environments train them, but both are built from tasks, rubrics and graders. HealthBench uses realistic conversations with physician-written rubrics, not real patient records.",
+                  "explanation": "The grader's score is the reward. That is why a grader that can be fooled teaches the agent to fool it.",
                   "required": false
                 }
               },
@@ -2587,6 +2388,231 @@
                   "explanation": "Difficulty targeting: a good task is solvable but not solved trivially, or the agent learns nothing from it.",
                   "required": false
                 }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Learning materials",
+      "summary": "Further reading, in one place.",
+      "sortOrder": 4,
+      "pages": [
+        {
+          "title": "Learning materials",
+          "slug": "learning-materials",
+          "summary": "A short, curated list of further reading.",
+          "sortOrder": 1,
+          "estimatedMinutes": 1,
+          "kind": "lesson",
+          "content": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Key idea:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " the best further reading for this course, in one place. Everything you need for the course itself is in the lessons; these are for going deeper."
+                  }
+                ]
+              },
+              {
+                "type": "bulletList",
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Rubrics as Rewards (Gunjal et al., 2025)",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://arxiv.org/abs/2507.17746"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": ": how expert-written rubrics can be used as the reward when training models."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Introducing SWE-bench Verified (OpenAI)",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://openai.com/index/introducing-swe-bench-verified/"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": ": how developers screened coding tasks by hand so every task is clear and fair."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "τ-bench (Yao et al., 2024)",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://arxiv.org/abs/2406.12045"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": ": an environment with simulated customers, written policies and a mock database."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "OSWorld (Xie et al., 2024)",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://arxiv.org/abs/2404.07972"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": ": real computer tasks, each checked by a script: a good model for computer-use environments."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "HealthBench (OpenAI)",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://openai.com/index/healthbench/"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": ": physician-written rubrics for health conversations, with many example criteria."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "LegalBench (Guha et al., 2023)",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://arxiv.org/abs/2308.11462"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": ": legal reasoning tasks gathered from legal professionals."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "GDPval (OpenAI)",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://openai.com/index/gdpval/"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": ": tasks written by experienced professionals across many occupations, including finance."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           }

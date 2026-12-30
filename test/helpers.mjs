@@ -50,8 +50,23 @@ export function course(slug, { links = [], extraText = 'Intro text.' } = {}) {
             ],
           },
         },
+        materialsPage(),
       ],
     }],
+  }
+}
+
+/** The final "Learning materials" page every basics course ends with (the only page with outbound links). */
+export function materialsPage({ links = 5, alsoLike = null } = {}) {
+  const items = Array.from({ length: links }, (_, i) => ({ type: 'listItem', content: [p(`Reading ${i + 1}`, [{ type: 'link', attrs: { href: `https://example.org/r${i + 1}` } }])] }))
+  return {
+    title: 'Learning materials',
+    slug: 'learning-materials',
+    summary: '',
+    sortOrder: 2,
+    estimatedMinutes: 0,
+    kind: 'lesson',
+    content: { type: 'doc', content: [p('Further reading.'), { type: 'bulletList', content: items }, ...(alsoLike ? [p(alsoLike.text, [{ type: 'link', attrs: { href: alsoLike.href } }])] : [])] },
   }
 }
 

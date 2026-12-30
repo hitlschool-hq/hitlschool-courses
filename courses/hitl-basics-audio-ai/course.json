@@ -2,12 +2,12 @@
   "title": "Basics of audio AI and HITL",
   "slug": "hitl-basics-audio-ai",
   "subtitle": "How human voices and ears shape speech, voice and sound AI.",
-  "description": "Speech recognition, AI voices, voice assistants and sound detection all depend on people who record, transcribe, label and listen. In 14 minutes, see the main kinds of audio data, how voice talent records for AI voices, what a transcript or rating looks like, and what consent should mean.",
+  "description": "Speech recognition, AI voices, voice assistants and sound detection all depend on people who record, transcribe, label and listen. In 14 minutes, see the fields audio AI covers, the kinds of audio data people make, what consent should mean, what good audio data looks like with weak and strong examples, and how models learn from it.",
   "objectives": [
-    "Name the main audio AI tasks and the human data each needs.",
-    "Describe how speech and voice-talent recordings are made, and what informed consent covers.",
-    "Read a transcript with speaker labels, and a sound or intent label.",
-    "Explain how listeners rate AI voices with MOS and A/B tests."
+    "Name the fields audio AI covers, with an example data task for each",
+    "Recognise the main kinds of audio data and what the person produces for each",
+    "Describe what informed consent for a voice recording should cover",
+    "Tell a weak transcript, recording check or rating from a strong one"
   ],
   "domain": "ai-training",
   "specialization": "audio-ai",
@@ -21,14 +21,14 @@
   "status": "published",
   "chapters": [
     {
-      "title": "1. Voices and recordings",
-      "summary": "What audio AI does, how everyday voices are recorded, and how voice talent records for AI voices.",
+      "title": "Sound and the people behind it",
+      "summary": "What audio AI does, and where it is used.",
       "sortOrder": 1,
       "pages": [
         {
           "title": "What audio AI does and where people fit",
           "slug": "what-audio-ai-does",
-          "summary": "Six audio AI tasks and the human data behind each.",
+          "summary": "What audio AI is, and the human work behind it.",
           "sortOrder": 1,
           "estimatedMinutes": 2,
           "kind": "lesson",
@@ -36,20 +36,11 @@
             "type": "doc",
             "content": [
               {
-                "type": "image",
-                "attrs": {
-                  "src": "https://hitlschool.ai/course-art/hitl-basics-audio-ai/series-map.svg",
-                  "alt": "The five HITL basics courses; this one is highlighted: Basics of audio AI and HITL.",
-                  "size": "macro",
-                  "caption": "The series: RLHF (Compare, Protect), SFT (Demonstrate), RL environments (Score), physical AI (Demonstrate, Record, Label) and audio AI (Record, Label, Compare)."
-                }
-              },
-              {
                 "type": "paragraph",
                 "content": [
                   {
                     "type": "text",
-                    "text": "Key idea: ",
+                    "text": "Key idea:",
                     "marks": [
                       {
                         "type": "bold"
@@ -58,7 +49,7 @@
                   },
                   {
                     "type": "text",
-                    "text": "every AI that listens or speaks learned from people. Someone recorded the voices, wrote down what was said, tagged the sounds, or listened and judged."
+                    "text": " every AI that listens or speaks learned from people. Someone recorded the voices, wrote down what was said, tagged the sounds, or listened and judged."
                   }
                 ]
               },
@@ -67,7 +58,370 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Audio AI is anything that hears or makes sound: captions on a video, a voice assistant, an audiobook read by an AI voice, an app that hears glass breaking."
+                    "text": "Audio AI is anything that hears or makes sound: live captions on a video, a voice assistant, an audiobook read by an AI voice, a phone that hears a smoke alarm. It works in two directions. "
+                  },
+                  {
+                    "type": "text",
+                    "text": "Recognition",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " turns sound into text or labels. "
+                  },
+                  {
+                    "type": "text",
+                    "text": "Synthesis",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " turns text into a voice."
+                  }
+                ]
+              },
+              {
+                "type": "image",
+                "attrs": {
+                  "src": "https://hitlschool.ai/course-art/hitl-basics-audio-ai/d1-sound-in-sound-out.svg",
+                  "alt": "Speech recognition turns sound into text and speech synthesis turns text into sound; people record, transcribe and rate.",
+                  "title": null,
+                  "caption": "Recognition turns sound into text; synthesis turns text back into sound. People record the audio, label the text and compare the voices.",
+                  "size": "macro"
+                }
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Large models also learn from loosely labelled audio found on the web. People are still needed for accurate test sets, languages with little audio online, strong accents, specialist words, and judging whether a voice sounds right."
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Where people fit"
+                  }
+                ]
+              },
+              {
+                "type": "bulletList",
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Speakers and voice talent",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " record new audio."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Transcribers",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " write down exactly what was said, and who said it."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Labellers",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " tag sounds, speaking style and what a speaker wants."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Listeners",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " rate AI voices and choose the better of two."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 3
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Key words"
+                  }
+                ]
+              },
+              {
+                "type": "bulletList",
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Transcript:",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " a written record of what was said."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Diarisation:",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " marking who spoke when."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Timestamp:",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " the point in a recording where something starts or ends."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "MOS (mean opinion score):",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " the average of listeners' 1–5 quality scores."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "A/B test:",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " listeners hear two clips and choose the better one."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Consent:",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " a speaker's agreement to a specific, described use of their voice."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Text normalisation:",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " rules for reading numbers and abbreviations aloud."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "title": "Where audio AI is used",
+          "slug": "audio-domains",
+          "summary": "Support calls, health, media, cars and homes, accessibility, languages, law and safety, with an example task each.",
+          "sortOrder": 2,
+          "estimatedMinutes": 1,
+          "kind": "lesson",
+          "content": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Key idea:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " audio AI is used wherever people talk or sounds matter, and each field brings its own words, accents and rules."
                   }
                 ]
               },
@@ -90,7 +444,7 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Audio AI task"
+                                "text": "Field"
                               }
                             ]
                           }
@@ -109,26 +463,7 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Example"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableHeader",
-                        "attrs": {
-                          "colspan": 1,
-                          "rowspan": 1,
-                          "colwidth": null
-                        },
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "Main human data"
+                                "text": "Example data task"
                               }
                             ]
                           }
@@ -152,7 +487,7 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Speech recognition"
+                                "text": "Customer support"
                               }
                             ]
                           }
@@ -171,26 +506,7 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Live captions"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "attrs": {
-                          "colspan": 1,
-                          "rowspan": 1,
-                          "colwidth": null
-                        },
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "Recordings (Capture) and transcripts (Annotation)"
+                                "text": "Transcribe a call with AGENT and CALLER labels, phone numbers redacted"
                               }
                             ]
                           }
@@ -214,7 +530,7 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Speaker diarisation"
+                                "text": "Health"
                               }
                             ]
                           }
@@ -233,26 +549,7 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Who spoke when in a meeting"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "attrs": {
-                          "colspan": 1,
-                          "rowspan": 1,
-                          "colwidth": null
-                        },
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "Speaker labels (Annotation)"
+                                "text": "Transcribe a doctor's dictated note, spelling medicine names correctly"
                               }
                             ]
                           }
@@ -276,7 +573,7 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Speech synthesis (AI voices)"
+                                "text": "Media and captions"
                               }
                             ]
                           }
@@ -295,26 +592,7 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Audiobooks, assistants"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "attrs": {
-                          "colspan": 1,
-                          "rowspan": 1,
-                          "colwidth": null
-                        },
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "Voice-talent recordings (Capture) and listener ratings (Preference)"
+                                "text": "Time subtitles to speech, and tag [music] and [laughter]"
                               }
                             ]
                           }
@@ -338,7 +616,7 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Spoken conversation"
+                                "text": "Cars and smart speakers"
                               }
                             ]
                           }
@@ -357,26 +635,7 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Talking with an assistant"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "attrs": {
-                          "colspan": 1,
-                          "rowspan": 1,
-                          "colwidth": null
-                        },
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "Two-person recordings with turn-taking, interruptions and \"mm-hm\" marked (Capture, Annotation); whole-conversation ratings (Preference)"
+                                "text": "Label \"set an alarm for 6 am\" with the intent set_alarm"
                               }
                             ]
                           }
@@ -400,7 +659,7 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Sound events"
+                                "text": "Accessibility"
                               }
                             ]
                           }
@@ -419,26 +678,7 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Glass breaking, a siren"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "attrs": {
-                          "colspan": 1,
-                          "rowspan": 1,
-                          "colwidth": null
-                        },
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "Sound tags (Annotation)"
+                                "text": "Rate how clear an AI voice is for reading a screen aloud"
                               }
                             ]
                           }
@@ -462,7 +702,7 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Emotion and speaking style"
+                                "text": "Languages and accents"
                               }
                             ]
                           }
@@ -481,7 +721,31 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Calm, rushed"
+                                "text": "Record sentences in your own language and accent"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Education"
                               }
                             ]
                           }
@@ -500,7 +764,136 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Style labels (Annotation)"
+                                "text": "Mark mispronounced words in a learner's reading"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Law and meetings"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Mark who spoke when in a long meeting recording"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Safety and homes"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Tag the moments a smoke alarm or breaking glass is heard"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Audiobooks and voices"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Choose the more natural of two AI readings of a line"
                               }
                             ]
                           }
@@ -515,257 +908,25 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "In the diagrams these human acts appear as Record (capture new audio), Label (annotate audio or text) and Compare (judge which sounds better)."
-                  }
-                ]
-              },
-              {
-                "type": "image",
-                "attrs": {
-                  "src": "https://hitlschool.ai/course-art/hitl-basics-audio-ai/d1-sound-in-sound-out.svg",
-                  "alt": "Speech recognition turns sound into text and speech synthesis turns text into sound; people record, transcribe and rate.",
-                  "size": "macro",
-                  "caption": "Recognition turns sound into text; synthesis turns text back into sound. People record the audio, label the text and compare the voices."
-                }
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Large models also learn from loosely labelled audio found on the web. Whisper, for example, was trained on "
-                  },
-                  {
-                    "type": "text",
-                    "text": "680,000 hours",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2212.04356"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " of it. People are still needed for accurate test sets, languages with little audio online, strong accents, specialist words, and judging whether a voice sounds right."
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Key words",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "bulletList",
-                "content": [
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Transcript: ",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "a written record of what was said."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Diarisation: ",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "marking who spoke when."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Timestamp: ",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "the point in a recording where something starts or ends."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "MOS (mean opinion score): ",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "the average of listeners' 1–5 quality scores."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "A/B test: ",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "listeners hear two clips and choose the better one."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Consent: ",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "a speaker's agreement to a specific, described use of their voice."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Text normalisation: ",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "rules for reading numbers and abbreviations aloud."
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Sources: "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Radford et al., Whisper (2022)",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2212.04356"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "."
+                    "text": "Some of this work needs specialist knowledge, such as medical vocabulary, a legal setting or a regional dialect. Projects often look for native speakers and people from the field."
                   }
                 ]
               }
             ]
           }
-        },
+        }
+      ]
+    },
+    {
+      "title": "The data people make",
+      "summary": "Recordings, transcripts, labels and ratings, with examples, and how models learn.",
+      "sortOrder": 2,
+      "pages": [
         {
-          "title": "Recording everyday voices",
+          "title": "Recording voices",
           "slug": "recording-voices",
-          "summary": "Scripted, spontaneous and conversational recordings, and how volunteers check them.",
-          "sortOrder": 2,
+          "summary": "Everyday voice recordings, studio sessions for AI voices, and what consent should cover.",
+          "sortOrder": 1,
           "estimatedMinutes": 2,
           "kind": "lesson",
           "content": {
@@ -776,7 +937,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Key idea: ",
+                    "text": "Key idea:",
                     "marks": [
                       {
                         "type": "bold"
@@ -785,196 +946,19 @@
                   },
                   {
                     "type": "text",
-                    "text": "a speech dataset starts with many people recording their own voices, and other people checking those recordings."
+                    "text": " a speech dataset starts with people recording their own voices, and other people checking those recordings."
                   }
                 ]
               },
               {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "There are three main kinds of recording:"
-                  }
-                ]
-              },
-              {
-                "type": "bulletList",
-                "content": [
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Scripted: ",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "you read a sentence shown on screen. Easy to check, because the text is known."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Spontaneous: ",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "you answer a question in your own words. More natural, but someone has to transcribe it afterwards."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Conversational: ",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "two or more people talk, as they would on a call. This teaches turn-taking and interruptions."
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Mozilla's "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Common Voice",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://commonvoice.mozilla.org"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " is a well-known example. Volunteers read sentences aloud on a phone or laptop, and other volunteers listen and vote on whether each clip matches its sentence. As of its December 2025 release (24.0) it covered "
-                  },
-                  {
-                    "type": "text",
-                    "text": "289 languages and 25,886 validated hours",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://discourse.mozilla.org/t/release-live-mcv-scripted-speech-24-0-and-spontaneous-speech-2-0/146740"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "; newer releases have followed. The recordings are "
-                  },
-                  {
-                    "type": "text",
-                    "text": "shared as a public-domain dataset",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://blog.mozilla.org/blog/2019/02/28/sharing-our-common-voices-mozilla-releases-the-largest-to-date-public-domain-transcribed-voice-dataset/"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "."
-                  }
-                ]
-              },
-              {
-                "type": "image",
+                "type": "heading",
                 "attrs": {
-                  "src": "https://hitlschool.ai/course-art/hitl-basics-audio-ai/photo-studio-mic.jpg",
-                  "alt": "A studio microphone with a round pop shield in front of a foam-lined wall.",
-                  "size": "mini"
-                }
-              },
-              {
-                "type": "paragraph",
+                  "level": 2
+                },
                 "content": [
                   {
                     "type": "text",
-                    "text": "Photo: \"Studio microphone with pop shield\" by Galak76, "
-                  },
-                  {
-                    "type": "text",
-                    "text": "CC BY-SA 3.0",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://creativecommons.org/licenses/by-sa/3.0/"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": ", via "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Wikimedia Commons",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://commons.wikimedia.org/wiki/File:Studio_microphone_with_pop_shield.jpg"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "."
+                    "text": "Everyday voices"
                   }
                 ]
               },
@@ -983,7 +967,68 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "You do not need a studio like this one. A quiet room and a phone often work better, because real users speak into phones too. Projects ask for optional, self-described details such as accent, age range, room and microphone, so the dataset covers many kinds of voices."
+                    "text": "You see:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " a sentence or a question on screen. "
+                  },
+                  {
+                    "type": "text",
+                    "text": "You produce:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " a clean recording, plus optional, self-described details such as accent and room, so the dataset covers many kinds of voices. Recordings can be "
+                  },
+                  {
+                    "type": "text",
+                    "text": "scripted",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " (you read a sentence), "
+                  },
+                  {
+                    "type": "text",
+                    "text": "spontaneous",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " (you answer in your own words) or "
+                  },
+                  {
+                    "type": "text",
+                    "text": "conversational",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " (two people talk, as on a call). A quiet room and a phone often work well, because real users speak into phones too."
                   }
                 ]
               },
@@ -1000,80 +1045,14 @@
                 ]
               },
               {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "What the person does",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "bulletList",
-                "content": [
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Speaker: reads the sentence exactly, somewhere quiet, at a natural pace."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Speaker: records again after a stumble, rather than leaving a misread."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Listener: plays the whole clip and votes \"matches\" only if every word is right and clear."
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "callout",
+                "type": "heading",
                 "attrs": {
-                  "kind": "info"
+                  "level": 2
                 },
                 "content": [
                   {
-                    "type": "paragraph",
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "Common mistakes: background noise such as a TV or traffic; a misread word that nobody flags; clipping, where the voice is so loud that the sound distorts."
-                      }
-                    ]
+                    "type": "text",
+                    "text": "Voice talent for AI voices"
                   }
                 ]
               },
@@ -1082,77 +1061,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Sources: "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Common Voice",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://commonvoice.mozilla.org"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " · "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Common Voice 24.0 release notes",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://discourse.mozilla.org/t/release-live-mcv-scripted-speech-24-0-and-spontaneous-speech-2-0/146740"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " · "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Mozilla on the public-domain release",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://blog.mozilla.org/blog/2019/02/28/sharing-our-common-voices-mozilla-releases-the-largest-to-date-public-domain-transcribed-voice-dataset/"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "."
-                  }
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "title": "Voice talent and consent",
-          "slug": "voice-talent-for-ai-voices",
-          "summary": "How studio sessions for AI voices are planned, and what consent should cover.",
-          "sortOrder": 3,
-          "estimatedMinutes": 2,
-          "kind": "lesson",
-          "content": {
-            "type": "doc",
-            "content": [
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Key idea: ",
+                    "text": "You see:",
                     "marks": [
                       {
                         "type": "bold"
@@ -1161,136 +1070,20 @@
                   },
                   {
                     "type": "text",
-                    "text": "an AI voice is built from long, carefully planned studio sessions with a professional voice performer, and consent is part of the data."
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
+                    "text": " a planned script, with a pronunciation guide and reading rules. "
+                  },
                   {
                     "type": "text",
-                    "text": "Before anyone records, the team plans the script:"
-                  }
-                ]
-              },
-              {
-                "type": "bulletList",
-                "content": [
-                  {
-                    "type": "listItem",
-                    "content": [
+                    "text": "You produce:",
+                    "marks": [
                       {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Coverage: ",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "lines are chosen so that every sound of the language appears many times, in many combinations."
-                          }
-                        ]
+                        "type": "bold"
                       }
                     ]
                   },
                   {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Styles: ",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "the same line may be read happy, neutral and whispered, if the voice needs those styles."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Pronunciation guide (lexicon): ",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "fixes how names and specialist words are said."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Text normalisation: ",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "rules for reading \"Dr.\", \"3 pm\" or \"₹1,200\" aloud."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Take log: ",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "every retake is noted, along with the take that was kept."
-                          }
-                        ]
-                      }
-                    ]
+                    "type": "text",
+                    "text": " studio takes in the requested style, with every retake logged. The script is chosen so every sound of the language appears many times."
                   }
                 ]
               },
@@ -1311,7 +1104,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Consent is part of the data. ",
+                    "text": "Consent is part of the data.",
                     "marks": [
                       {
                         "type": "bold"
@@ -1320,32 +1113,7 @@
                   },
                   {
                     "type": "text",
-                    "text": "A recording may only be used for what the performer agreed to. For example, the US actors' union contract ("
-                  },
-                  {
-                    "type": "text",
-                    "text": "SAG-AFTRA, 2023, for film and TV digital replicas",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://sagaftra.org/files/sa_documents/DigitalReplicas.pdf"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": ") requires a reasonably specific description of the use, separate signed consent, and pay; it does not allow blanket consent. It is a useful benchmark for good practice in voice-data work."
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Questions to ask before you record:"
+                    "text": " A recording may only be used for what the speaker agreed to. Good practice is a specific description of the use, consent signed separately, and fair pay, never blanket consent \"for any future product\". Before you record, ask:"
                   }
                 ]
               },
@@ -1409,129 +1177,15 @@
                     ]
                   }
                 ]
-              },
-              {
-                "type": "callout",
-                "attrs": {
-                  "kind": "info"
-                },
-                "content": [
-                  {
-                    "type": "paragraph",
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "Your wellbeing and rights as a data worker: you can pause, skip or opt out, and you should get clear instructions, fair pay and a way to raise concerns ("
-                      },
-                      {
-                        "type": "text",
-                        "text": "Partnership on AI",
-                        "marks": [
-                          {
-                            "type": "link",
-                            "attrs": {
-                              "href": "https://partnershiponai.org/responsible-sourcing-considerations/"
-                            }
-                          }
-                        ]
-                      },
-                      {
-                        "type": "text",
-                        "text": "). More in "
-                      },
-                      {
-                        "type": "text",
-                        "text": "Basics of RLHF and HITL",
-                        "marks": [
-                          {
-                            "type": "link",
-                            "attrs": {
-                              "href": "hitl-course:hitl-basics-rlhf/humans-and-ai-judges"
-                            }
-                          }
-                        ]
-                      },
-                      {
-                        "type": "text",
-                        "text": "."
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "callout",
-                "attrs": {
-                  "kind": "info"
-                },
-                "content": [
-                  {
-                    "type": "paragraph",
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "Common mistakes: reading \"3 pm\" differently from one take to the next; drifting in pace or energy late in a long session; signing a consent form before you know what the voice will be used for."
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Sources: "
-                  },
-                  {
-                    "type": "text",
-                    "text": "SAG-AFTRA, Digital Replicas 101",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://sagaftra.org/files/sa_documents/DigitalReplicas.pdf"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " · "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Partnership on AI, Responsible Sourcing of Data Enrichment Services",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://partnershiponai.org/responsible-sourcing-considerations/"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "."
-                  }
-                ]
               }
             ]
           }
-        }
-      ]
-    },
-    {
-      "title": "2. Annotating and judging audio",
-      "summary": "Transcripts, sound and intent labels, and how listeners rate AI voices.",
-      "sortOrder": 2,
-      "pages": [
+        },
         {
-          "title": "Transcripts and speaker labels",
+          "title": "Transcripts and labels",
           "slug": "transcripts-and-speakers",
-          "summary": "What goes into a good transcript, and how speaker labels show who spoke when.",
-          "sortOrder": 1,
+          "summary": "Transcripts with speakers and timestamps, and labels for sounds, style and intent.",
+          "sortOrder": 2,
           "estimatedMinutes": 2,
           "kind": "lesson",
           "content": {
@@ -1542,7 +1196,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Key idea: ",
+                    "text": "Key idea:",
                     "marks": [
                       {
                         "type": "bold"
@@ -1551,7 +1205,19 @@
                   },
                   {
                     "type": "text",
-                    "text": "a transcript is more than the words. It records who spoke, when, what overlapped and what else could be heard."
+                    "text": " a transcript is more than the words. It records who spoke, when, what overlapped and what else could be heard."
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Transcript with speakers"
                   }
                 ]
               },
@@ -1560,110 +1226,29 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "A transcript in an AI project usually includes:"
-                  }
-                ]
-              },
-              {
-                "type": "bulletList",
-                "content": [
-                  {
-                    "type": "listItem",
-                    "content": [
+                    "text": "You see:",
+                    "marks": [
                       {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Timestamps for the start and end of each stretch of speech."
-                          }
-                        ]
+                        "type": "bold"
                       }
                     ]
                   },
                   {
-                    "type": "listItem",
-                    "content": [
+                    "type": "text",
+                    "text": " a recording and the project's style rules. "
+                  },
+                  {
+                    "type": "text",
+                    "text": "You produce:",
+                    "marks": [
                       {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Speaker labels, such as AGENT and CALLER. Marking who spoke when is called diarisation."
-                          }
-                        ]
+                        "type": "bold"
                       }
                     ]
                   },
                   {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Overlaps, where two people talk at once."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Non-speech tags, such as [laughter] or [background: baby crying]."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Verbatim or clean style: keep every \"um\", or tidy them away, as the guideline says."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Code-switching (changing language mid-sentence) and specialist terms, spelled correctly."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "PII redaction: personal details, such as a phone number, replaced with tags like [PHONE]."
-                          }
-                        ]
-                      }
-                    ]
+                    "type": "text",
+                    "text": " timestamped text with speaker labels, overlaps, non-speech tags such as [laughter], and personal details replaced with tags such as [PHONE]. Verbatim style keeps every \"um\"; clean style tidies them away."
                   }
                 ]
               },
@@ -1684,124 +1269,20 @@
                 "attrs": {
                   "src": "https://hitlschool.ai/course-art/hitl-basics-audio-ai/d2-transcript-timeline.svg",
                   "alt": "A call recording split into who spoke when, with an overlap and a background sound marked.",
-                  "size": "macro",
-                  "caption": "Who spoke when: each speaker has a lane, overlaps are marked, and background sounds get their own lane. Time runs from 0 s at the top to 12 s at the bottom."
+                  "title": null,
+                  "caption": "Who spoke when: each speaker has a lane, overlaps are marked, and background sounds get their own lane. Time runs from 0 s at the top to 12 s at the bottom.",
+                  "size": "macro"
                 }
               },
               {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "A public example: the AMI Meeting Corpus has "
-                  },
-                  {
-                    "type": "text",
-                    "text": "100 hours of meeting recordings",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://groups.inf.ed.ac.uk/ami/corpus/"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " with transcripts and speaker labels."
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "What the person does",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "bulletList",
-                "content": [
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Listens on headphones and replays hard stretches, often at a slower speed."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Types exactly what was said, spelled to the project's rules for the language."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Marks who is speaking, where voices overlap and what else is audible."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Replaces personal details with tags before the transcript is saved."
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "callout",
+                "type": "heading",
                 "attrs": {
-                  "kind": "info"
+                  "level": 2
                 },
                 "content": [
                   {
-                    "type": "paragraph",
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "Common mistakes: \"fixing\" a speaker's grammar in a verbatim transcript; guessing an unclear word instead of tagging it [unclear]; missing the short \"okay\" hidden under the other speaker."
-                      }
-                    ]
+                    "type": "text",
+                    "text": "Sounds, style and intent"
                   }
                 ]
               },
@@ -1810,45 +1291,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Sources: "
-                  },
-                  {
-                    "type": "text",
-                    "text": "AMI Meeting Corpus",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://groups.inf.ed.ac.uk/ami/corpus/"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "."
-                  }
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "title": "Labelling sounds, style and intent",
-          "slug": "labelling-sounds-and-intent",
-          "summary": "Tagging sound events, speaking style and what a speaker wants.",
-          "sortOrder": 2,
-          "estimatedMinutes": 2,
-          "kind": "lesson",
-          "content": {
-            "type": "doc",
-            "content": [
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Key idea: ",
+                    "text": "You see:",
                     "marks": [
                       {
                         "type": "bold"
@@ -1857,106 +1300,20 @@
                   },
                   {
                     "type": "text",
-                    "text": "beyond the words, people label what else is in a clip: the sounds, the way someone speaks, and what they want."
-                  }
-                ]
-              },
-              {
-                "type": "bulletList",
-                "content": [
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Sound events: ",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "what you can hear, and when. AudioSet has "
-                          },
-                          {
-                            "type": "text",
-                            "text": "2,084,320 human-labelled 10-second clips across 632 sound classes",
-                            "marks": [
-                              {
-                                "type": "link",
-                                "attrs": {
-                                  "href": "https://research.google.com/audioset/"
-                                }
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": ", from kettle whistles to sirens."
-                          }
-                        ]
-                      }
-                    ]
+                    "text": " a short clip. "
                   },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Speaking style: ",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "calm, rushed, cheerful. Style is subjective, so projects write clear definitions and ask several listeners per clip."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Intent and slots: ",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "for a voice assistant, \"set an alarm for 6 am\" becomes the intent set_alarm with the slot time = 06:00."
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
                   {
                     "type": "text",
-                    "text": "These labels let a phone tell a smoke alarm from a microwave beep, and let an assistant act on what you meant, not only on the words. When listeners disagree, say two hear \"rushed\" and one hears \"angry\", the project's rule decides the final label."
+                    "text": "You produce:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " the sound events with start and end times, the speaking style (calm, rushed, cheerful), and for voice assistants the intent and its details, such as set_timer with duration 10 minutes."
                   }
                 ]
               },
@@ -1971,109 +1328,6 @@
                     "text": "# DATA ITEM · Sound + intent labels\nclip: kitchen_0177.wav (10 s)\nsound_events: kettle whistle 0–6 s · speech 4–9 s\nintent: set_timer · duration: 10 minutes\nspeaking_style: rushed, not angry\nconfidence: medium (speech partly masked by kettle)"
                   }
                 ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "What the person does",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "bulletList",
-                "content": [
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Marks the start and end of each sound, including quiet ones under louder ones."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Judges style from how something is said, not from the words."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Records how sure they are when sounds mask each other."
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "callout",
-                "attrs": {
-                  "kind": "info"
-                },
-                "content": [
-                  {
-                    "type": "paragraph",
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "Common mistakes: judging emotion from the words (\"I'm fine\" can sound anything but fine); labelling only the loudest sound."
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Sources: "
-                  },
-                  {
-                    "type": "text",
-                    "text": "AudioSet",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://research.google.com/audioset/"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "."
-                  }
-                ]
               }
             ]
           }
@@ -2081,7 +1335,7 @@
         {
           "title": "Rating AI voices: MOS and A/B",
           "slug": "rating-ai-voices",
-          "summary": "How listeners score one voice clip, or choose the better of two.",
+          "summary": "How listeners score one voice clip or choose the better of two, and how models learn from audio data.",
           "sortOrder": 3,
           "estimatedMinutes": 2,
           "kind": "lesson",
@@ -2093,7 +1347,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Key idea: ",
+                    "text": "Key idea:",
                     "marks": [
                       {
                         "type": "bold"
@@ -2102,7 +1356,7 @@
                   },
                   {
                     "type": "text",
-                    "text": "only people can say whether a voice sounds natural, so listener ratings are how AI voices are judged and improved."
+                    "text": " only people can say whether a voice sounds natural, so listener ratings are how AI voices are judged and improved."
                   }
                 ]
               },
@@ -2111,112 +1365,39 @@
                 "attrs": {
                   "src": "https://hitlschool.ai/course-art/hitl-basics-audio-ai/d3-two-ways-to-rate.svg",
                   "alt": "Listeners either score one voice clip from 1 to 5 or choose the better of two clips.",
+                  "title": null,
+                  "caption": "Two ways to rate: score one clip from 1 (bad) to 5 (excellent), or hear two clips of the same text and choose the better one.",
                   "size": "macro"
                 }
               },
               {
-                "type": "bulletList",
+                "type": "paragraph",
                 "content": [
                   {
-                    "type": "listItem",
-                    "content": [
+                    "type": "text",
+                    "text": "You see:",
+                    "marks": [
                       {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "MOS: ",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "listeners score one clip from 1 (bad) to 5 (excellent), and the scores are averaged. The method comes from the telecoms standard "
-                          },
-                          {
-                            "type": "text",
-                            "text": "ITU-T P.800",
-                            "marks": [
-                              {
-                                "type": "link",
-                                "attrs": {
-                                  "href": "https://www.itu.int/rec/T-REC-P.800"
-                                }
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "."
-                          }
-                        ]
+                        "type": "bold"
                       }
                     ]
                   },
                   {
-                    "type": "listItem",
-                    "content": [
+                    "type": "text",
+                    "text": " one clip, or two clips of the same text. "
+                  },
+                  {
+                    "type": "text",
+                    "text": "You produce:",
+                    "marks": [
                       {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "A/B preference: ",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "listeners hear two clips of the same text and choose the better one. Pairs like these are increasingly used to tune voices: SpeechJudge-Data has "
-                          },
-                          {
-                            "type": "text",
-                            "text": "99K pairs rated for intelligibility and naturalness",
-                            "marks": [
-                              {
-                                "type": "link",
-                                "attrs": {
-                                  "href": "https://arxiv.org/abs/2511.07931"
-                                }
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "."
-                          }
-                        ]
+                        "type": "bold"
                       }
                     ]
                   },
                   {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Whole conversations: ",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "for voice assistants, raters judge timing, interruptions and tone across a whole exchange, not just single clips."
-                          }
-                        ]
-                      }
-                    ]
+                    "type": "text",
+                    "text": " a 1–5 score for a quality such as naturalness (the scores are averaged into a MOS), or an A/B choice with a short reason. For voice assistants, raters may also judge timing, interruptions and tone across a whole conversation."
                   }
                 ]
               },
@@ -2233,16 +1414,73 @@
                 ]
               },
               {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "How models learn from this data"
+                  }
+                ]
+              },
+              {
                 "type": "paragraph",
                 "content": [
                   {
                     "type": "text",
-                    "text": "What the person does",
+                    "text": "A speech recogniser is shown many recordings with their transcripts and learns to predict the text from the sound; every transcript error is a lesson in hearing wrongly. A voice model learns the other way round, from studio recordings and their scripts. Listener ratings then show which version of a voice people prefer, and the model is adjusted towards it."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "What good looks like",
+      "summary": "Quality checklist, weak and strong examples, and a short quiz.",
+      "sortOrder": 3,
+      "pages": [
+        {
+          "title": "What good audio data looks like",
+          "slug": "good-audio-data",
+          "summary": "A quality checklist, and weak and strong examples side by side.",
+          "sortOrder": 1,
+          "estimatedMinutes": 2,
+          "kind": "lesson",
+          "content": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Key idea:",
                     "marks": [
                       {
                         "type": "bold"
                       }
                     ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " the model hears exactly what you give it. Clean recordings, faithful transcripts and careful listening make good audio AI."
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Quality checklist"
                   }
                 ]
               },
@@ -2257,7 +1495,16 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "Listens on headphones, in a quiet room."
+                            "text": "Clean recording:",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " quiet room, no clipping (sound so loud it distorts), every word read."
                           }
                         ]
                       }
@@ -2271,7 +1518,16 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "Plays both clips, more than once if needed, before choosing."
+                            "text": "Faithful transcript:",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " what was said, not what should have been said."
                           }
                         ]
                       }
@@ -2285,76 +1541,272 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "Rates the voice, not the words: a dull sentence can still be read beautifully."
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "callout",
-                "attrs": {
-                  "kind": "info"
-                },
-                "content": [
-                  {
-                    "type": "paragraph",
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "Common mistakes: rating when tired (take breaks); favouring whichever clip played first; marking a voice down because the sentence itself was odd."
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "callout",
-                "attrs": {
-                  "kind": "info"
-                },
-                "content": [
-                  {
-                    "type": "paragraph",
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "Next step: you've finished the series. People write (SFT), judge (RLHF), build practice worlds (RL environments), demonstrate (physical AI) and listen (audio). Revisit the start: "
-                      },
-                      {
-                        "type": "text",
-                        "text": "Basics of RLHF and HITL",
-                        "marks": [
+                            "text": "Unclear stays unclear:",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
                           {
-                            "type": "link",
-                            "attrs": {
-                              "href": "hitl-course:hitl-basics-rlhf"
-                            }
+                            "type": "text",
+                            "text": " tag [unclear] instead of guessing."
                           }
                         ]
-                      },
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
                       {
-                        "type": "text",
-                        "text": "."
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Every speaker and overlap",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " marked, including the short \"okay\"."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Personal details redacted",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " before saving."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Style judged from the voice,",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " not from the words."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Ratings on headphones,",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " with both clips played fully."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Consent",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " matches how the recording is used."
+                          }
+                        ]
                       }
                     ]
                   }
                 ]
               },
               {
-                "type": "callout",
+                "type": "heading",
                 "attrs": {
-                  "kind": "info"
+                  "level": 2
                 },
                 "content": [
                   {
-                    "type": "paragraph",
+                    "type": "text",
+                    "text": "Weak and strong, side by side"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Verbatim transcript.",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " The caller says: \"My order hasn't come, um, it was due Monday\", while the agent says \"okay\" over them."
+                  }
+                ]
+              },
+              {
+                "type": "table",
+                "content": [
+                  {
+                    "type": "tableRow",
                     "content": [
                       {
-                        "type": "text",
-                        "text": "Practice: coming soon. Hands-on tasks for this topic will appear in the Practice section."
+                        "type": "tableHeader",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "✗ Weak"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableHeader",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "✓ Strong"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "CALLER: My order has not arrived. It was due on Monday."
+                              }
+                            ]
+                          },
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "(agent's \"okay\" missing)"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "CALLER: My order hasn't come, um, it was due Monday."
+                              }
+                            ]
+                          },
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "AGENT: [overlap] Okay."
+                              }
+                            ]
+                          }
+                        ]
                       }
                     ]
                   }
@@ -2365,39 +1817,384 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Sources: "
-                  },
-                  {
-                    "type": "text",
-                    "text": "ITU-T P.800",
+                    "text": "Why:",
                     "marks": [
                       {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://www.itu.int/rec/T-REC-P.800"
-                        }
+                        "type": "bold"
                       }
                     ]
                   },
                   {
                     "type": "text",
-                    "text": " · "
-                  },
+                    "text": " the weak transcript \"fixes\" the speaker's words in a verbatim project and drops the overlap; the strong one is faithful."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
                   {
                     "type": "text",
-                    "text": "Wang et al., SpeechJudge (2025)",
+                    "text": "Listener rating.",
                     "marks": [
                       {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2511.07931"
-                        }
+                        "type": "bold"
                       }
                     ]
                   },
                   {
                     "type": "text",
-                    "text": "."
+                    "text": " Clip A reads a dull sentence in a natural voice."
+                  }
+                ]
+              },
+              {
+                "type": "table",
+                "content": [
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableHeader",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "✗ Weak"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableHeader",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "✓ Strong"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "MOS: 2"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "note: \"boring sentence\""
+                              }
+                            ]
+                          },
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "listened on laptop speakers, once"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "MOS: 4"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "note: \"natural; slight pause before Tuesday\""
+                              }
+                            ]
+                          },
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "headphones, played twice"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Why:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " the weak rating judges the words, not the voice, and was made carelessly; the strong one rates the voice and names the flaw."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Scripted recording check.",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " The speaker read \"opens at ten\" instead of \"nine\"."
+                  }
+                ]
+              },
+              {
+                "type": "table",
+                "content": [
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableHeader",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "✗ Weak"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableHeader",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "✓ Strong"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "validation: \"matches text\" ✓"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "validation: ✗ \"says ten, not nine\""
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Why:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " a misread clip marked as matching teaches the recogniser the wrong word; the strong check catches it."
+                  }
+                ]
+              },
+              {
+                "type": "callout",
+                "attrs": {
+                  "kind": "info"
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Common mistakes:",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " guessing an unclear word; labelling only the loudest sound; favouring whichever clip played first; rating when tired."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "callout",
+                "attrs": {
+                  "kind": "info"
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Your wellbeing and rights as a data worker:",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " you can pause, skip or opt out, and you should get clear instructions, fair pay and a way to raise concerns."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "callout",
+                "attrs": {
+                  "kind": "info"
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Practice:",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " coming soon. Hands-on tasks for this topic will appear in the Practice section."
+                      }
+                    ]
                   }
                 ]
               }
@@ -2407,8 +2204,8 @@
         {
           "title": "Check your understanding",
           "slug": "audio-ai-check",
-          "summary": "Five questions; 60% to pass.",
-          "sortOrder": 4,
+          "summary": "Five questions; get 3 right to pass.",
+          "sortOrder": 2,
           "estimatedMinutes": 2,
           "kind": "quiz",
           "passPercent": 60,
@@ -2419,26 +2216,26 @@
                 "type": "quiz",
                 "attrs": {
                   "id": "q-audio-1",
-                  "question": "Why does Common Voice ask other volunteers to listen to each clip?",
+                  "question": "A volunteer's clip says \"opens at ten\" but the sentence says \"nine\". As the listener, what do you do?",
                   "kind": "single",
                   "options": [
                     {
                       "id": "a",
-                      "text": "To translate it into English",
+                      "text": "Mark it as matching, because it is clear",
                       "correct": false
                     },
                     {
                       "id": "b",
-                      "text": "To check that it matches the sentence and is clear",
+                      "text": "Mark it as not matching, and say why",
                       "correct": true
                     },
                     {
                       "id": "c",
-                      "text": "To mark the speaker's accent as right or wrong",
+                      "text": "Mark the speaker's accent as wrong",
                       "correct": false
                     }
                   ],
-                  "explanation": "Listeners vote on whether each clip matches its sentence. Accents are welcome; they are described by the speaker, never marked wrong.",
+                  "explanation": "Listeners check that every word matches. Accents are welcome; they are described by the speaker, never marked wrong.",
                   "required": false
                 }
               },
@@ -2519,7 +2316,7 @@
                       "correct": false
                     }
                   ],
-                  "explanation": "Blanket consent is not good practice. The SAG-AFTRA 2023 film and TV contract is one example: it requires a reasonably specific description of the use, separate signed consent, and pay.",
+                  "explanation": "Blanket consent is not good practice. The use should be described specifically, consent signed separately, and the speaker paid.",
                   "required": false
                 }
               },
@@ -2527,28 +2324,253 @@
                 "type": "quiz",
                 "attrs": {
                   "id": "q-audio-5",
-                  "question": "The script says \"Dr. Patel lives on Park Dr.\" How should you read it?",
+                  "question": "In a verbatim transcript the caller says \"it ain't come yet\". What do you type?",
                   "kind": "single",
                   "options": [
                     {
                       "id": "a",
-                      "text": "As the pronunciation guide says: \"Doctor Patel lives on Park Drive\"",
+                      "text": "\"It ain't come yet.\"",
                       "correct": true
                     },
                     {
                       "id": "b",
-                      "text": "Read \"Dr.\" the same way both times",
+                      "text": "\"It has not arrived yet.\"",
                       "correct": false
                     },
                     {
                       "id": "c",
-                      "text": "Skip the line",
+                      "text": "[unclear]",
                       "correct": false
                     }
                   ],
-                  "explanation": "Text normalisation rules decide how abbreviations are read. The same letters can mean different words.",
+                  "explanation": "Verbatim means what was said. \"Fixing\" grammar teaches the recogniser to hear words nobody spoke.",
                   "required": false
                 }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Learning materials",
+      "summary": "Further reading, in one place.",
+      "sortOrder": 4,
+      "pages": [
+        {
+          "title": "Learning materials",
+          "slug": "learning-materials",
+          "summary": "A short, curated list of further reading.",
+          "sortOrder": 1,
+          "estimatedMinutes": 1,
+          "kind": "lesson",
+          "content": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Key idea:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " the best further reading for this course, in one place. Everything you need for the course itself is in the lessons; these are for going deeper."
+                  }
+                ]
+              },
+              {
+                "type": "bulletList",
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Common Voice (Mozilla)",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://commonvoice.mozilla.org"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": ": see how volunteers record and check sentences in many languages, and try it yourself."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Robust Speech Recognition via Large-Scale Weak Supervision (Radford et al., 2022)",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://arxiv.org/abs/2212.04356"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": ": how a speech recogniser was trained on web audio, and where human-checked data still matters."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "AudioSet (Google)",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://research.google.com/audioset/"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": ": a large collection of human-labelled sound clips, from kettles to sirens."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "AMI Meeting Corpus",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://groups.inf.ed.ac.uk/ami/corpus/"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": ": meeting recordings with transcripts and speaker labels: a good model of diarisation."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "ITU-T P.800",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://www.itu.int/rec/T-REC-P.800"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": ": the standard behind MOS listening tests."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Digital Replicas 101 (SAG-AFTRA)",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://sagaftra.org/files/sa_documents/DigitalReplicas.pdf"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": ": a clear example of what informed consent for voice and likeness can look like."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Responsible Sourcing of Data Enrichment Services (Partnership on AI)",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://partnershiponai.org/responsible-sourcing-considerations/"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": ": what fair, safe working conditions for data workers look like."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           }

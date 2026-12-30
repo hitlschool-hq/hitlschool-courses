@@ -2,19 +2,29 @@
 
 ## Images
 
-| File | What | Author / source | Licence | Changes |
-|---|---|---|---|---|
-| `cover.jpg` | Data annotators discussing the correct labeling of a dataset | Nacho Kamenov & Humans in the Loop / Better Images of AI (https://betterimagesofai.org). Commons: https://commons.wikimedia.org/wiki/File:NachoKamenov-Humansin_the_LoopDataannotators_discussing_the_correct_labeling_of_a_dataset-3543x2362.jpg | CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) | Resized from 3543x2362 to 1400 wide, centre-cropped to 1400x788, JPEG q80 |
-| `photo-annotators.jpg` | Data annotators labeling data | Nacho Kamenov & Humans in the Loop / Better Images of AI. Commons: https://commons.wikimedia.org/wiki/File:Data_annotators_labeling_data_by_Nacho_Kamenov_%26_Humans_in_the_Loop.jpg | CC BY 4.0 | Resized from 2362x3543 to 1200x1800 (no crop), JPEG q80 |
-| `series-map.svg`, `d1-feedback-loop.svg`, `d2-comparison-anatomy.svg`, `d3-feedback-hub.svg`, `d4-three-biases.svg` | Original diagrams | HITL School (own work) | Own work | — |
+Every image in this course is an original illustration made for HITL School (own work): no photographs, no real people, and no other organisation's logos or branding.
 
-Licence metadata checked through the Commons API (`extmetadata`) on 2026-12-30: LicenseShortName "CC BY 4.0", Artist "Nacho Kamenov and Humans in the Loop", Credit "BBC, Better Images of AI", no restrictions. The photos are staged images made by Better Images of AI to depict annotation work (outline v3 A2 exception); they are used only to show annotation in general.
+| File | What |
+|---|---|
+| `cover.svg` | Course cover (original illustration) |
+| `d1-feedback-loop.svg` | Original diagram |
+| `d2-comparison-anatomy.svg` | Original diagram |
+| `d3-feedback-hub.svg` | Original diagram |
+| `d4-three-biases.svg` | Original diagram |
 
-In-course credit lines (Better Images of AI format, outline v3 A3):
-- Page 1.1 (cover): "Cover photo: Nacho Kamenov & Humans in the Loop / Better Images of AI / Data annotators discussing the correct labeling of a dataset / CC-BY 4.0"
-- Page 1.2 (under the photo): "Photo: Nacho Kamenov & Humans in the Loop / Better Images of AI / Data annotators labeling data / CC-BY 4.0"
+## Learning materials (the course's only outbound links, on its last page)
 
-## Sources (all fetched or title-checked on export.arxiv.org, 2026-12-30)
+- Illustrating Reinforcement Learning from Human Feedback (Hugging Face): https://huggingface.co/blog/rlhf
+- RLHF Book, by Nathan Lambert: https://rlhfbook.com
+- Aligning language models to follow instructions (OpenAI): https://openai.com/index/instruction-following/
+- Training language models to follow instructions with human feedback (Ouyang et al., 2022): https://arxiv.org/abs/2203.02155
+- HH-RLHF dataset (Anthropic): https://github.com/anthropics/hh-rlhf
+- Let's Verify Step by Step (Lightman et al., 2023): https://arxiv.org/abs/2305.20050
+- Responsible Sourcing of Data Enrichment Services (Partnership on AI): https://partnershiponai.org/responsible-sourcing-considerations/
+
+## Background sources (for authors; not cited inside lessons)
+
+Lessons state facts in plain, durable words without inline citations or precise statistics. The sources the earlier version cited, kept here so facts can be re-checked:
 
 | Claim in the course | Source |
 |---|---|
@@ -33,12 +43,3 @@ In-course credit lines (Better Images of AI format, outline v3 A3):
 | Wellbeing and rights callout (2.2) | Partnership on AI, Responsible Sourcing of Data Enrichment Services: https://partnershiponai.org/responsible-sourcing-considerations/ |
 | People sometimes prefer flattering over correct answers (3.1) | Sharma et al. 2023, Towards Understanding Sycophancy in Language Models: https://arxiv.org/abs/2310.13548 (added; title-checked) |
 | Rater biases and quality (3.1) | Lambert, RLHF Book: https://rlhfbook.com |
-
-## Notes for the coordinator
-
-- Image URLs use `{{COURSE_ART}}/hitl-basics-rlhf/<file>`; the importer rewrites the origin and adds `?v=<hash8>`.
-- Cross-course links: `hitl-course:rlhf-fundamentals` (1.2, 3.1) and `hitl-course:hitl-basics-sft` (3.1).
-- D1-1 is landscape with 4 boxes (A4 rule). The outline's side box "Before this, people wrote example answers (SFT)" moved into the image caption.
-- Reading time (v2 §0.4 formula): 13.7 min; page estimates 2+3+3+2+2+2 = 14 = durationMinutes. Prose about 1,510 words.
-- Validated with hitl-learning `validateCourseContentInput` (placeholder replaced by https://hitlschool.ai/course-art): valid, no errors.
-- `previews/` holds PNG renders of every diagram at 295 px (375 px phone column) and 600/880 px (1440 desktop), plus two rough page mock-ups. They are not course assets; do not sync them.

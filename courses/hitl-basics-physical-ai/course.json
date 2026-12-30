@@ -2,18 +2,18 @@
   "title": "Basics of physical AI and HITL",
   "slug": "hitl-basics-physical-ai",
   "subtitle": "How people teach robots and machines to see, move and act in the real world.",
-  "description": "Robots can’t learn from the internet the way chatbots do, so most of their data is made by people. In 14 minutes, see how: steering robots and handheld grippers to demonstrate tasks, filming first-person video, labelling what cameras and lidar see, building and checking simulations, and judging robot attempts.",
+  "description": "Robots can't learn from the internet the way chatbots do, so most of their data is made by people. In 14 minutes, see where physical AI is used, the kinds of data people make (demonstrations, first-person video, 3D labels, simulations and judged attempts), what good robot data looks like with weak and strong examples, and how robots learn from it.",
   "objectives": [
-    "Explain physical AI and why its data must be created",
-    "Describe five ways people create robot data",
-    "Read a teleoperation episode and a 3D label, and know what makes each usable",
-    "Recognise the safety, privacy and consistency issues of physical data"
+    "Explain physical AI and why its data must be created by people",
+    "Name the settings physical AI covers, with an example data task for each",
+    "Recognise the five kinds of robot data and what the person produces for each",
+    "Tell a weak episode or label from a strong one, and handle safety and privacy"
   ],
   "domain": "ai-training",
   "specialization": "physical-ai",
   "level": "beginner",
   "durationMinutes": 14,
-  "thumbnailUrl": "https://hitlschool.ai/course-art/hitl-basics-physical-ai/cover.jpg",
+  "thumbnailUrl": "https://hitlschool.ai/course-art/hitl-basics-physical-ai/cover.svg",
   "authorName": "HITL School",
   "authorTitle": "Curriculum team",
   "authorBio": "HITL School builds practical courses on the human work behind modern AI.",
@@ -21,8 +21,8 @@
   "status": "published",
   "chapters": [
     {
-      "title": "1. Data for machines that act",
-      "summary": "What physical AI is, and the five ways people make its data.",
+      "title": "Data for machines that act",
+      "summary": "What physical AI is, and where it is used.",
       "sortOrder": 1,
       "pages": [
         {
@@ -36,45 +36,20 @@
             "type": "doc",
             "content": [
               {
-                "type": "image",
-                "attrs": {
-                  "src": "https://hitlschool.ai/course-art/hitl-basics-physical-ai/series-map.svg",
-                  "alt": "The five HITL basics courses; this one is highlighted: Basics of physical AI and HITL.",
-                  "size": "macro"
-                }
-              },
-              {
                 "type": "paragraph",
                 "content": [
                   {
                     "type": "text",
-                    "text": "Key idea: physical AI is AI that senses the real world and moves in it, and most of what it learns from is made by people.",
+                    "text": "Key idea:",
                     "marks": [
                       {
                         "type": "bold"
                       }
                     ]
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "NVIDIA",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://www.nvidia.com/en-us/glossary/generative-physical-ai/"
-                        }
-                      }
-                    ]
                   },
                   {
                     "type": "text",
-                    "text": " describes physical AI as letting machines such as factory robots and robotaxis “perceive, understand, and perform complex actions in the physical world”. Think of robot arms, home and warehouse robots, self-driving cars and drones."
+                    "text": " physical AI is AI that senses the real world and moves in it, and most of what it learns from is made by people."
                   }
                 ]
               },
@@ -83,7 +58,16 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "A chatbot can learn from billions of pages already online. There is no such internet of robot movements: nobody recorded the exact motions behind every grasp, pour and turn. So people make the data. They perform tasks for robots to copy, film their own hands at work, label what cameras see, build practice worlds, and judge the robot’s attempts."
+                    "text": "Think of robot arms, home and warehouse robots, self-driving cars, drones and humanoid robots. Each one has to understand the space around it and act safely in it: pick up a mug without crushing it, stop for a pedestrian, hand over scissors handle first."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "A chatbot can learn from billions of pages already online. There is no such internet of robot movements: nobody recorded the exact motions behind every grasp, pour and turn. So people make the data. They perform tasks for robots to copy, film their own hands at work, label what cameras see, build practice worlds, and judge the robot's attempts."
                   }
                 ]
               },
@@ -92,6 +76,8 @@
                 "attrs": {
                   "src": "https://hitlschool.ai/course-art/hitl-basics-physical-ai/d1-perceive-decide-act.svg",
                   "alt": "A robot’s see–decide–act loop, with people recording, labelling, demonstrating and judging.",
+                  "title": null,
+                  "caption": "Every robot sees, decides and acts. People record and label what it sees, demonstrate how to act, and compare its attempts.",
                   "size": "full"
                 }
               },
@@ -139,55 +125,14 @@
                   },
                   {
                     "type": "text",
-                    "text": " (arms, grippers, wheels). People feed every part of it: they record and label what it sees, demonstrate how to act, and compare its attempts."
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Why does this matter now? A newer kind of model, the vision-language-action (VLA) model, turns camera images plus an instruction (“put the mug on the shelf”) into robot movements. Examples are "
-                  },
-                  {
-                    "type": "text",
-                    "text": "π0",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2410.24164"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " and "
-                  },
-                  {
-                    "type": "text",
-                    "text": "OpenVLA",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2406.09246"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": ", which was trained on 970,000 real robot demonstrations. Demonstrations like these are the human work this course is about."
+                    "text": " (arms, grippers, wheels). Newer models, called vision-language-action (VLA) models, turn camera images plus an instruction (\"put the mug on the shelf\") straight into movements. They learn from thousands of human demonstrations."
                   }
                 ]
               },
               {
                 "type": "heading",
                 "attrs": {
-                  "level": 2
+                  "level": 3
                 },
                 "content": [
                   {
@@ -262,7 +207,7 @@
                           },
                           {
                             "type": "text",
-                            "text": " first-person video."
+                            "text": " first-person video, filmed from your own head or chest."
                           }
                         ]
                       }
@@ -345,29 +290,6 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "VLA model:",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": " a model that turns images plus an instruction into robot actions."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
                             "text": "Intervention:",
                             "marks": [
                               {
@@ -384,98 +306,16 @@
                     ]
                   }
                 ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Sources: "
-                  },
-                  {
-                    "type": "text",
-                    "text": "NVIDIA, “What is physical AI?”",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://www.nvidia.com/en-us/glossary/generative-physical-ai/"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "; "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Black et al., π0 (2024)",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2410.24164"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "; "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Kim et al., OpenVLA (2024)",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2406.09246"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "."
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Cover photo: “Robot arm handles an assay plate”, National Institute of Allergy and Infectious Diseases, public domain, via "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Wikimedia Commons",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://commons.wikimedia.org/wiki/File:Robot_arm_handles_an_assay_plate.jpg"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "."
-                  }
-                ]
               }
             ]
           }
         },
         {
-          "title": "Five ways people create robot data",
-          "slug": "five-ways-people-help",
-          "summary": "Demonstrate, record, label, build and judge.",
+          "title": "Where physical AI is used",
+          "slug": "physical-ai-domains",
+          "summary": "Homes, warehouses, factories, roads, farms, hospitals and more, with an example data task each.",
           "sortOrder": 2,
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 1,
           "kind": "lesson",
           "content": {
             "type": "doc",
@@ -485,22 +325,18 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Key idea: people make robot data in five ways. They demonstrate, record, label, build and judge.",
+                    "text": "Key idea:",
                     "marks": [
                       {
                         "type": "bold"
                       }
                     ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " physical AI works wherever machines move among people and things, and each setting needs its own data."
                   }
                 ]
-              },
-              {
-                "type": "image",
-                "attrs": {
-                  "src": "https://hitlschool.ai/course-art/hitl-basics-physical-ai/d2-five-ways.svg",
-                  "alt": "Five ways people make robot data: demonstrating, recording first-person video, labelling sensor data, building simulations, and judging attempts.",
-                  "size": "macro"
-                }
               },
               {
                 "type": "table",
@@ -510,13 +346,18 @@
                     "content": [
                       {
                         "type": "tableHeader",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "How people help"
+                                "text": "Setting"
                               }
                             ]
                           }
@@ -524,41 +365,18 @@
                       },
                       {
                         "type": "tableHeader",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Data type"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableHeader",
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "What it produces"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableHeader",
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "Example"
+                                "text": "Example data task"
                               }
                             ]
                           }
@@ -571,13 +389,18 @@
                     "content": [
                       {
                         "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Teleoperation and handheld demos"
+                                "text": "Homes"
                               }
                             ]
                           }
@@ -585,121 +408,18 @@
                       },
                       {
                         "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Demonstrate"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "Episodes: camera video plus the movements"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "Leader–follower arms ("
-                              },
-                              {
-                                "type": "text",
-                                "text": "ALOHA",
-                                "marks": [
-                                  {
-                                    "type": "link",
-                                    "attrs": {
-                                      "href": "https://arxiv.org/abs/2304.13705"
-                                    }
-                                  }
-                                ]
-                              },
-                              {
-                                "type": "text",
-                                "text": ", "
-                              },
-                              {
-                                "type": "text",
-                                "text": "Mobile ALOHA",
-                                "marks": [
-                                  {
-                                    "type": "link",
-                                    "attrs": {
-                                      "href": "https://arxiv.org/abs/2401.02117"
-                                    }
-                                  }
-                                ]
-                              },
-                              {
-                                "type": "text",
-                                "text": "); handheld grippers, no robot needed ("
-                              },
-                              {
-                                "type": "text",
-                                "text": "UMI",
-                                "marks": [
-                                  {
-                                    "type": "link",
-                                    "attrs": {
-                                      "href": "https://arxiv.org/abs/2402.10329"
-                                    }
-                                  }
-                                ]
-                              },
-                              {
-                                "type": "text",
-                                "text": "); for humanoids, VR headsets ("
-                              },
-                              {
-                                "type": "text",
-                                "text": "Open-TeleVision",
-                                "marks": [
-                                  {
-                                    "type": "link",
-                                    "attrs": {
-                                      "href": "https://arxiv.org/abs/2407.01512"
-                                    }
-                                  }
-                                ]
-                              },
-                              {
-                                "type": "text",
-                                "text": ") and camera-based body tracking ("
-                              },
-                              {
-                                "type": "text",
-                                "text": "HumanPlus",
-                                "marks": [
-                                  {
-                                    "type": "link",
-                                    "attrs": {
-                                      "href": "https://arxiv.org/abs/2406.10454"
-                                    }
-                                  }
-                                ]
-                              },
-                              {
-                                "type": "text",
-                                "text": ")"
+                                "text": "Steer a robot arm to load a dishwasher, 30 times"
                               }
                             ]
                           }
@@ -712,13 +432,18 @@
                     "content": [
                       {
                         "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Egocentric recording"
+                                "text": "Warehouses"
                               }
                             ]
                           }
@@ -726,41 +451,18 @@
                       },
                       {
                         "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Record"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "First-person video of everyday tasks"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "A head camera while you cook"
+                                "text": "Label each parcel in a camera image as box, envelope or bag"
                               }
                             ]
                           }
@@ -773,13 +475,18 @@
                     "content": [
                       {
                         "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Annotation"
+                                "text": "Factories"
                               }
                             ]
                           }
@@ -787,41 +494,18 @@
                       },
                       {
                         "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Label"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "Boxes, 3D cuboids, masks, hand keypoints, action segments, captions"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "A cuboid around each pedestrian in lidar"
+                                "text": "Demonstrate slotting a part into a fixture"
                               }
                             ]
                           }
@@ -834,6 +518,269 @@
                     "content": [
                       {
                         "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Roads (self-driving)"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Draw 3D cuboids around cars, cyclists and pedestrians in lidar"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Drones"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Mark power lines and trees in aerial video"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Farming"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Label ripe and unripe fruit for a picking robot"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Hospitals and labs"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Judge which of two attempts handled a sample tube safely"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Everyday skills"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Wear a head camera while cooking or folding laundry"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Humanoids"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Move in a VR headset so a humanoid copies your arms"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
@@ -848,102 +795,18 @@
                       },
                       {
                         "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
                             "type": "paragraph",
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Build"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "Virtual scenes for practice and testing"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "Build and check 3D scenes and objects; set how much lighting and object positions vary"
-                              }
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "tableRow",
-                    "content": [
-                      {
-                        "type": "tableCell",
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "Evaluation and intervention"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "Compare · Protect"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "Success labels, A/B choices, safety stops"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "Mark which of 20 attempts dropped the cup"
+                                "text": "Check a virtual kitchen: do doors open, are objects the right size?"
                               }
                             ]
                           }
@@ -958,249 +821,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Demonstrating is the heart of it. In teleoperation you move a pair of “leader” arms and the robot’s “follower” arms copy you while cameras record. The original "
-                  },
-                  {
-                    "type": "text",
-                    "text": "ALOHA",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2304.13705"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " robot learned six fiddly tasks, such as slotting a battery, with 80–90% success from only about 10 minutes of demonstrations. "
-                  },
-                  {
-                    "type": "text",
-                    "text": "UMI",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2402.10329"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " skips the robot entirely: you carry a handheld gripper through the task in an ordinary room, and the recording later teaches a robot."
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Scale matters too. "
-                  },
-                  {
-                    "type": "text",
-                    "text": "DROID",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://droid-dataset.github.io"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " holds 76,000 teleoperated demonstrations (350 hours) across 564 scenes and 86 tasks, collected by 50 people over 12 months. "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Ego4D",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2110.07058"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " has 3,670 hours of first-person video from 931 camera wearers in 74 locations."
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Egocentric recording is simpler to picture: you wear a camera while you cook, fold laundry or fix a bike, following a list of tasks. Later, annotators cut that video into action segments and captions, so a model can learn how hands and objects move."
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Simulation needs people as well. They build and check virtual scenes and 3D objects, decide how much the lighting and object positions should vary, and compare results in simulation with runs on a real robot. That last check is called "
-                  },
-                  {
-                    "type": "text",
-                    "text": "sim-to-real",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "."
-                  }
-                ]
-              },
-              {
-                "type": "callout",
-                "attrs": {
-                  "kind": "info"
-                },
-                "content": [
-                  {
-                    "type": "paragraph",
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "Common mistakes: treating a demonstration as “just a video”. The movements, timing and outcome are the data, so a sloppy grasp teaches a sloppy robot."
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Sources: "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Zhao et al., ALOHA (2023)",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2304.13705"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "; "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Fu et al., Mobile ALOHA (2024)",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2401.02117"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "; "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Chi et al., UMI (2024)",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2402.10329"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "; "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Cheng et al., Open-TeleVision (2024)",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2407.01512"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "; "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Fu et al., HumanPlus (2024)",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2406.10454"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "; "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Grauman et al., Ego4D (2022)",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2110.07058"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "; "
-                  },
-                  {
-                    "type": "text",
-                    "text": "DROID dataset",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://droid-dataset.github.io"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "."
+                    "text": "The people doing this work include teleoperators, camera wearers, annotators, 3D artists who build virtual scenes, and reviewers who watch robots try and say what went wrong."
                   }
                 ]
               }
@@ -1210,14 +831,14 @@
       ]
     },
     {
-      "title": "2. Inside the data",
-      "summary": "Real data items: an episode, a 3D label and a judged attempt.",
+      "title": "The data people make",
+      "summary": "Each kind of robot data, with an example, and how robots learn from it.",
       "sortOrder": 2,
       "pages": [
         {
-          "title": "A teleoperation episode",
-          "slug": "a-teleoperation-episode",
-          "summary": "What gets recorded when you steer a robot through a task.",
+          "title": "Kinds of robot data",
+          "slug": "five-ways-people-help",
+          "summary": "Demonstrations, first-person video, labels, simulations and judged attempts: what you see and what you produce.",
           "sortOrder": 1,
           "estimatedMinutes": 3,
           "kind": "lesson",
@@ -1229,23 +850,28 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Key idea: when you steer a robot, or a handheld gripper, through a task, its sensors record everything, and that recording becomes a lesson.",
+                    "text": "Key idea:",
                     "marks": [
                       {
                         "type": "bold"
                       }
                     ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " people make robot data in five ways. They demonstrate, record, label, build and judge."
                   }
                 ]
               },
               {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "One recorded attempt is called an episode. It usually holds:"
-                  }
-                ]
+                "type": "image",
+                "attrs": {
+                  "src": "https://hitlschool.ai/course-art/hitl-basics-physical-ai/d2-five-ways.svg",
+                  "alt": "Five ways people make robot data: demonstrating, recording first-person video, labelling sensor data, building simulations, and judging attempts.",
+                  "title": null,
+                  "caption": "Demonstrate (steer the robot), Record (film first-person video), Label (mark what sensors see), Build (virtual worlds), and Compare and Protect (judge and stop attempts).",
+                  "size": "macro"
+                }
               },
               {
                 "type": "bulletList",
@@ -1258,7 +884,16 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "Two to four camera views, for example one overhead and one on each wrist."
+                            "text": "Demonstrate.",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " You see: a robot, or a handheld gripper, and an instruction. You produce: an episode, the camera video plus every movement you made."
                           }
                         ]
                       }
@@ -1272,7 +907,16 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "The position of every joint, many times a second."
+                            "text": "Record.",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " You see: a list of everyday tasks. You produce: first-person video of your hands doing them."
                           }
                         ]
                       }
@@ -1286,7 +930,16 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "The gripper’s state: open, closing or closed."
+                            "text": "Label.",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " You see: camera images, video or lidar scans. You produce: boxes, 3D cuboids, masks, hand keypoints, action segments or captions."
                           }
                         ]
                       }
@@ -1300,7 +953,16 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "The instruction the robot will learn to follow."
+                            "text": "Build.",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " You see: a virtual scene. You produce: checked 3D objects and settings for how much lighting and positions vary."
                           }
                         ]
                       }
@@ -1314,11 +976,41 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "The outcome, plus the operator’s notes."
+                            "text": "Judge.",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " You see: robot attempts. You produce: success labels, A/B choices, and takeovers when a robot is about to fail."
                           }
                         ]
                       }
                     ]
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Demonstration: a teleoperation episode"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "In teleoperation you move a pair of \"leader\" arms and the robot's \"follower\" arms copy you while cameras record. Some setups skip the robot: you carry a handheld gripper through the task and the recording later teaches a robot."
                   }
                 ]
               },
@@ -1339,41 +1031,32 @@
                 "attrs": {
                   "src": "https://hitlschool.ai/course-art/hitl-basics-physical-ai/d3-episode-timeline.svg",
                   "alt": "A 38-second robot episode on a timeline.",
-                  "size": "macro",
-                  "caption": "One episode bundles camera frames, joint movements, gripper state, the instruction, an operator note and the outcome. Here the gripper closes, slips open at 14 s, regrasps, and lets go on the shelf."
+                  "title": null,
+                  "caption": "One episode bundles camera frames, joint movements, gripper state, the instruction, an operator note and the outcome. Here the gripper closes, slips open at 14 s, regrasps, and lets go on the shelf.",
+                  "size": "macro"
                 }
               },
               {
-                "type": "paragraph",
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
                 "content": [
                   {
                     "type": "text",
-                    "text": "A word on those amazing robot videos online: the "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Mobile ALOHA project page",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://mobile-aloha.github.io/"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " sorts its clips into “Autonomous Skills” and “Teleoperation”. In the teleoperation clips, a person is steering to collect data. That is what this work looks like."
+                    "text": "Recording: first-person video"
                   }
                 ]
               },
               {
-                "type": "paragraph",
+                "type": "codeBlock",
+                "attrs": {
+                  "language": null
+                },
                 "content": [
                   {
                     "type": "text",
-                    "text": "Thousands of episodes like this one are pooled into a dataset. A VLA model studies the camera frames and the instruction, and learns to predict the movements you made. That is why a stray pause or a wrong outcome label matters: the model copies what it sees."
+                    "text": "# DATA ITEM · Egocentric clip\ntask_list_item: \"Make a cup of tea\"\ncamera: head-mounted · 4 min 12 s\nsegments: fill kettle 0:05-0:31 · boil 0:31-2:40\n          add tea bag 2:41-2:50 · pour 2:51-3:10\nprivacy: no faces; letter on fridge blurred"
                   }
                 ]
               },
@@ -1385,156 +1068,19 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "What the person does"
+                    "text": "Building: a simulation check"
                   }
                 ]
               },
               {
-                "type": "bulletList",
-                "content": [
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Moves steadily and deliberately, the way the robot should move."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Resets the scene the same way before every episode (the card’s “mat position B”)."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Keeps episodes consistent, and varies things such as mug colour or position only when the guideline asks."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Writes an honest note about slips, pauses and regrasps."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Takes breaks: steering for hours is tiring, and tired hands make shaky data."
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "callout",
+                "type": "codeBlock",
                 "attrs": {
-                  "kind": "info"
+                  "language": null
                 },
                 "content": [
                   {
-                    "type": "paragraph",
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "Common mistakes: hesitations nobody flagged, failed grasps marked as success, a camera blocked by your arm, an instruction that doesn’t match what you did, and pushing on when you are tired."
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
                     "type": "text",
-                    "text": "Sources: "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Fu et al., Mobile ALOHA (2024)",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2401.02117"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "; "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Mobile ALOHA project page",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://mobile-aloha.github.io/"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "; "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Hugging Face LeRobot",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://huggingface.co/lerobot"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": ", which shares open robot datasets as episodes."
+                    "text": "# DATA ITEM · Simulation scene check\nscene: kitchen_v3 (virtual)\nchecks: cabinet doors open ✓ · mug 9 cm tall ✓\n        table height 75 cm ✓ · tap runs ✗ (bug filed)\nvariation: lighting ±30% · mug position ±10 cm\nsim_vs_real: same task, 10 tries each:\n             sim 8 ✓ · real robot 7 ✓"
                   }
                 ]
               }
@@ -1542,11 +1088,11 @@
           }
         },
         {
-          "title": "Labelling what the robot sees",
+          "title": "Labelling and judging what robots do",
           "slug": "labelling-what-robots-see",
-          "summary": "Boxes, cuboids and IDs that stay the same across frames.",
+          "summary": "Boxes and cuboids that keep their ID across frames, and judged robot attempts.",
           "sortOrder": 2,
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "kind": "lesson",
           "content": {
             "type": "doc",
@@ -1556,62 +1102,28 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Key idea: robots and cars need to know what is around them, and people draw that answer onto camera images and lidar scans.",
+                    "text": "Key idea:",
                     "marks": [
                       {
                         "type": "bold"
                       }
                     ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " robots and cars need to know what is around them, and whether what they did was good. People draw the first answer onto sensor data and give the second by watching."
                   }
                 ]
               },
               {
-                "type": "image",
+                "type": "heading",
                 "attrs": {
-                  "src": "https://hitlschool.ai/course-art/hitl-basics-physical-ai/photo-self-driving-car.jpg",
-                  "alt": "A small white self-driving test car on a street, with a sensor dome on its roof.",
-                  "size": "full",
-                  "caption": "A self-driving test car; the roof unit holds sensors such as lidar."
-                }
-              },
-              {
-                "type": "paragraph",
+                  "level": 2
+                },
                 "content": [
                   {
                     "type": "text",
-                    "text": "Photo: “Waymo self-driving car front view” by Grendelkhan, "
-                  },
-                  {
-                    "type": "text",
-                    "text": "CC BY-SA 4.0",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://creativecommons.org/licenses/by-sa/4.0/"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": ", via "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Wikimedia Commons",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://commons.wikimedia.org/wiki/File:Waymo_self-driving_car_front_view.gk.jpg"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "."
+                    "text": "3D labels"
                   }
                 ]
               },
@@ -1620,48 +1132,29 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Annotators draw 2D boxes on camera images, paint masks over an object’s pixels, place 3D cuboids in lidar, mark keypoints such as the joints of a hand, cut video into action segments (“pick up cup”, “pour”), and write short captions."
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "A public example is the "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Waymo Open Dataset",
+                    "text": "You see:",
                     "marks": [
                       {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://waymo.com/open/"
-                        }
+                        "type": "bold"
                       }
                     ]
                   },
                   {
                     "type": "text",
-                    "text": ": its "
+                    "text": " a lidar scan or camera frames. "
                   },
                   {
                     "type": "text",
-                    "text": "first release",
+                    "text": "You produce:",
                     "marks": [
                       {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/1912.04838"
-                        }
+                        "type": "bold"
                       }
                     ]
                   },
                   {
                     "type": "text",
-                    "text": " has 1,150 driving scenes of 20 seconds each, annotated with 2D and 3D boxes that keep the same ID across frames."
+                    "text": " a cuboid for each object, with a class, attributes and an ID that stays the same across frames."
                   }
                 ]
               },
@@ -1682,17 +1175,10 @@
                 "attrs": {
                   "src": "https://hitlschool.ai/course-art/hitl-basics-physical-ai/d4-same-pedestrian.svg",
                   "alt": "A pedestrian keeps the same label across three frames, including when partly hidden.",
+                  "title": null,
+                  "caption": "Across three frames 0.4 seconds apart, pedestrian ped-07 walks behind a parked van and keeps the same ID, even while partly hidden.",
                   "size": "macro"
                 }
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "The hard part is time. Across three frames, 0.4 seconds apart, pedestrian “ped-07” walks behind a parked van. The ID stays the same throughout, even while the person is partly hidden, so the car learns that people don’t vanish."
-                  }
-                ]
               },
               {
                 "type": "heading",
@@ -1702,85 +1188,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "What the person does"
-                  }
-                ]
-              },
-              {
-                "type": "bulletList",
-                "content": [
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Keeps each object’s ID the same across frames."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Labels partly hidden objects as the guideline says."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Flags unusual cases (a cyclist carrying a ladder) rather than forcing them into a class."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Uses only the agreed label list."
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "callout",
-                "attrs": {
-                  "kind": "info"
-                },
-                "content": [
-                  {
-                    "type": "paragraph",
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "Common mistakes: a new ID for the same object, boxes that sit loose around the object, skipping hidden objects, and inventing labels that are not on the list."
-                      }
-                    ]
+                    "text": "Judged attempts"
                   }
                 ]
               },
@@ -1789,75 +1197,29 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Sources: "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Waymo Open Dataset",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://waymo.com/open/"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "; "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Sun et al., Scalability in Perception for Autonomous Driving: Waymo Open Dataset (2020)",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/1912.04838"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "."
-                  }
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "title": "Judging robot attempts, safely",
-          "slug": "judging-robot-attempts",
-          "summary": "Scoring, comparing and stopping robots, with safety and privacy in mind.",
-          "sortOrder": 3,
-          "estimatedMinutes": 2,
-          "kind": "lesson",
-          "content": {
-            "type": "doc",
-            "content": [
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Key idea: people watch robots try, then score them, compare them and stop them. It is the RLHF idea applied to movement.",
+                    "text": "You see:",
                     "marks": [
                       {
                         "type": "bold"
                       }
                     ]
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
+                  },
                   {
                     "type": "text",
-                    "text": "A trained robot attempts a task again and again. People mark each attempt as success, partial or fail, with a short reason. They also pick the better of two attempts, as in this card:"
+                    "text": " two recorded robot attempts at the same task. "
+                  },
+                  {
+                    "type": "text",
+                    "text": "You produce:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " a success label for each, a choice, and a reason. Both attempts below \"worked\", but only a person noticed that one was unsafe."
                   }
                 ]
               },
@@ -1878,10 +1240,6 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Both attempts “worked”, but only a person noticed that one was unsafe. "
-                  },
-                  {
-                    "type": "text",
                     "text": "Interventions",
                     "marks": [
                       {
@@ -1896,27 +1254,591 @@
                 ]
               },
               {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "How the model learns from this data"
+                  }
+                ]
+              },
+              {
                 "type": "paragraph",
                 "content": [
                   {
                     "type": "text",
-                    "text": "Careful judgements travel far. "
-                  },
+                    "text": "Thousands of episodes are pooled into a dataset. The model studies the camera frames and the instruction, and learns to predict the movements a person made at each moment. Labels teach it what is around it, and judged attempts teach it which of its own tries were better. It copies what it sees, so a stray pause or a wrong outcome label is copied too."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "What good looks like",
+      "summary": "Quality checklist, weak and strong examples, safety, and a short quiz.",
+      "sortOrder": 3,
+      "pages": [
+        {
+          "title": "What good robot data looks like",
+          "slug": "judging-robot-attempts",
+          "summary": "A quality checklist, weak and strong examples side by side, and safety and privacy.",
+          "sortOrder": 1,
+          "estimatedMinutes": 2,
+          "kind": "lesson",
+          "content": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
                   {
                     "type": "text",
-                    "text": "Open X-Embodiment",
+                    "text": "Key idea:",
                     "marks": [
                       {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2310.08864"
-                        }
+                        "type": "bold"
                       }
                     ]
                   },
                   {
                     "type": "text",
-                    "text": " pooled data from 22 different robots across 21 institutions, so one team’s well-labelled episodes can help many robots."
+                    "text": " a robot copies the data exactly. Smooth, honest, consistent data makes a careful robot; sloppy data makes a sloppy one."
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Quality checklist"
+                  }
+                ]
+              },
+              {
+                "type": "bulletList",
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Smooth, deliberate movement,",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " the way the robot should move."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Same scene reset",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " before every episode, unless the guideline asks for variety."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Honest outcome:",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " a failed grasp is never marked success."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Notes on slips,",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " pauses and regrasps."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Cameras clear:",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " not blocked by your arm."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Instruction matches",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " what you actually did."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Labels:",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " tight boxes, steady IDs, only the agreed label list, unusual cases flagged."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Privacy:",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " faces, letters and screens blurred or flagged."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Weak and strong, side by side"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Teleoperation episode.",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " The mug slipped at 14 seconds and was regrasped."
+                  }
+                ]
+              },
+              {
+                "type": "table",
+                "content": [
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableHeader",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "✗ Weak"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableHeader",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "✓ Strong"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "outcome: ✓ Success"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "operator_note: (none)"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "a 6-second pause at 0:20 left in"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "outcome: ✓ Success"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "operator_note: \"Regrasped once at 0:14 (mug slipped).\""
+                              }
+                            ]
+                          },
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "pause trimmed, as the guideline says"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Why:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " the weak episode hides what happened, so reviewers cannot decide how to use it; the strong one is honest and clean."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "3D cuboid.",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " A pedestrian walks behind a parked van for two frames."
+                  }
+                ]
+              },
+              {
+                "type": "table",
+                "content": [
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableHeader",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "✗ Weak"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableHeader",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "✓ Strong"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "frames 1-2: ped-07"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "frames 3-4: (no box)"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "frame 5: ped-12 (new ID)"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "frames 1-5: ped-07"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "frames 3-4: attribute \"partly hidden\""
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Why:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " new IDs and gaps teach the car that people vanish; a steady ID teaches it that they are still there."
                   }
                 ]
               },
@@ -1943,7 +1865,7 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "Know where the emergency stop is, and keep clear of the robot’s working zone."
+                            "text": "Know where the emergency stop is, and keep clear of the robot's working zone."
                           }
                         ]
                       }
@@ -1957,141 +1879,23 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "Video from homes and head cameras can capture bystanders, faces, letters and screens. "
-                          },
-                          {
-                            "type": "text",
-                            "text": "Ego4D",
-                            "marks": [
-                              {
-                                "type": "link",
-                                "attrs": {
-                                  "href": "https://ego4d-data.org/"
-                                }
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": " worked with consenting participants and "
-                          },
-                          {
-                            "type": "text",
-                            "text": "de-identified video",
-                            "marks": [
-                              {
-                                "type": "link",
-                                "attrs": {
-                                  "href": "https://arxiv.org/abs/2110.07058"
-                                }
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": " where needed. Follow your project’s privacy guideline: blur or flag before you submit."
+                            "text": "Video from homes and head cameras can capture bystanders, faces, letters and screens. Follow your project's privacy guideline: blur or flag before you submit, and keep the data inside the project."
                           }
                         ]
                       }
                     ]
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Your wellbeing and rights matter too: you can pause or skip disturbing tasks, and you should get clear instructions, fair pay and a way to raise concerns. More in "
                   },
                   {
-                    "type": "text",
-                    "text": "Basics of RLHF and HITL",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "hitl-course:hitl-basics-rlhf/humans-and-ai-judges"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": ", based on "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Partnership on AI’s guidance",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://partnershiponai.org/responsible-sourcing-considerations/"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "."
-                  }
-                ]
-              },
-              {
-                "type": "callout",
-                "attrs": {
-                  "kind": "info"
-                },
-                "content": [
-                  {
-                    "type": "paragraph",
+                    "type": "listItem",
                     "content": [
                       {
-                        "type": "text",
-                        "text": "Next step: "
-                      },
-                      {
-                        "type": "text",
-                        "text": "Basics of audio AI and HITL",
-                        "marks": [
+                        "type": "paragraph",
+                        "content": [
                           {
-                            "type": "link",
-                            "attrs": {
-                              "href": "hitl-course:hitl-basics-audio-ai"
-                            }
+                            "type": "text",
+                            "text": "Steering for hours is tiring, and tired hands make shaky data. Take breaks."
                           }
                         ]
-                      },
-                      {
-                        "type": "text",
-                        "text": ", where people record, label and judge sound."
-                      }
-                    ]
-                  },
-                  {
-                    "type": "paragraph",
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "Go deeper: "
-                      },
-                      {
-                        "type": "text",
-                        "text": "Video annotation for robotics",
-                        "marks": [
-                          {
-                            "type": "link",
-                            "attrs": {
-                              "href": "hitl-course:video-annotation-robotics",
-                              "dropIfMissing": true
-                            }
-                          }
-                        ]
-                      },
-                      {
-                        "type": "text",
-                        "text": "."
                       }
                     ]
                   }
@@ -2108,82 +1912,44 @@
                     "content": [
                       {
                         "type": "text",
-                        "text": "Practice: coming soon. Hands-on tasks for this topic will appear in the Practice section."
+                        "text": "Your wellbeing and rights as a data worker:",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " you can pause or skip tasks, and you should get clear instructions, fair pay and a way to raise concerns."
                       }
                     ]
                   }
                 ]
               },
               {
-                "type": "paragraph",
+                "type": "callout",
+                "attrs": {
+                  "kind": "info"
+                },
                 "content": [
                   {
-                    "type": "text",
-                    "text": "Sources: "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Ego4D",
-                    "marks": [
+                    "type": "paragraph",
+                    "content": [
                       {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://ego4d-data.org/"
-                        }
+                        "type": "text",
+                        "text": "Practice:",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " coming soon. Hands-on tasks for this topic will appear in the Practice section."
                       }
                     ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " and "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Grauman et al. (2022)",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2110.07058"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "; "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Open X-Embodiment Collaboration (2023)",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2310.08864"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "; "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Partnership on AI, Responsible Sourcing of Data Enrichment Services (2021)",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://partnershiponai.org/responsible-sourcing-considerations/"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "."
                   }
                 ]
               }
@@ -2193,8 +1959,8 @@
         {
           "title": "Check your understanding",
           "slug": "physical-ai-check",
-          "summary": "Five questions; 60% to pass.",
-          "sortOrder": 4,
+          "summary": "Five questions; get 3 right to pass.",
+          "sortOrder": 2,
           "estimatedMinutes": 2,
           "kind": "quiz",
           "passPercent": 60,
@@ -2210,18 +1976,18 @@
                   "options": [
                     {
                       "id": "a",
-                      "correct": true,
-                      "text": "There is little existing data that pairs real physical movements with what a robot should do"
+                      "text": "There is little existing data that pairs real physical movements with what a robot should do",
+                      "correct": true
                     },
                     {
                       "id": "b",
-                      "correct": false,
-                      "text": "Robots can only learn from written instructions"
+                      "text": "Robots can only learn from written instructions",
+                      "correct": false
                     },
                     {
                       "id": "c",
-                      "correct": false,
-                      "text": "Simulations already cover every real situation, so people only check them"
+                      "text": "Simulations already cover every real situation, so people only check them",
+                      "correct": false
                     }
                   ],
                   "explanation": "Text and images are plentiful online, but recordings of real movements with matching actions are not, so people perform, film, label, build and judge.",
@@ -2237,18 +2003,18 @@
                   "options": [
                     {
                       "id": "a",
-                      "correct": true,
-                      "text": "Teleoperation episode"
+                      "text": "Teleoperation episode",
+                      "correct": true
                     },
                     {
                       "id": "b",
-                      "correct": false,
-                      "text": "Egocentric video clip"
+                      "text": "Egocentric video clip",
+                      "correct": false
                     },
                     {
                       "id": "c",
-                      "correct": false,
-                      "text": "3D cuboid label"
+                      "text": "3D cuboid label",
+                      "correct": false
                     }
                   ],
                   "explanation": "Joint positions, several cameras, an instruction and an outcome are the parts of an episode recorded while someone steers the robot.",
@@ -2259,23 +2025,23 @@
                 "type": "quiz",
                 "attrs": {
                   "id": "q-pai-3",
-                  "question": "During teleoperation the mug slipped once, but you regrasped it and finished. What do you record?",
+                  "question": "During teleoperation the mug slipped once, but you regrasped it and finished. Which record is strongest?",
                   "kind": "single",
                   "options": [
                     {
                       "id": "a",
-                      "correct": true,
-                      "text": "Success, with a note about the regrasp"
+                      "text": "Success, with a note about the regrasp",
+                      "correct": true
                     },
                     {
                       "id": "b",
-                      "correct": false,
-                      "text": "Failure, and delete the episode"
+                      "text": "Failure, and delete the episode",
+                      "correct": false
                     },
                     {
                       "id": "c",
-                      "correct": false,
-                      "text": "Success, with no note, because the slip didn’t change the result"
+                      "text": "Success, with no note, because the slip didn't change the result",
+                      "correct": false
                     }
                   ],
                   "explanation": "The task succeeded, and the note tells reviewers what happened at that moment so they can decide how to use it.",
@@ -2291,18 +2057,18 @@
                   "options": [
                     {
                       "id": "a",
-                      "correct": true,
-                      "text": "Keep the same ID and label them as partly hidden, as the guideline says"
+                      "text": "Keep the same ID and label them as partly hidden, as the guideline says",
+                      "correct": true
                     },
                     {
                       "id": "b",
-                      "correct": false,
-                      "text": "Give them a new ID when they reappear, since they were out of view"
+                      "text": "Give them a new ID when they reappear",
+                      "correct": false
                     },
                     {
                       "id": "c",
-                      "correct": false,
-                      "text": "Skip those frames until the person is fully visible again"
+                      "text": "Skip those frames until the person is fully visible again",
+                      "correct": false
                     }
                   ],
                   "explanation": "A steady ID teaches the model that objects persist when hidden. New IDs or gaps teach it that people vanish.",
@@ -2313,28 +2079,253 @@
                 "type": "quiz",
                 "attrs": {
                   "id": "q-pai-5",
-                  "question": "Your home video for a project shows a family photo and a letter with an address. What should you do?",
+                  "question": "How does a robot model learn from teleoperation episodes?",
                   "kind": "single",
                   "options": [
                     {
                       "id": "a",
-                      "correct": true,
-                      "text": "Follow the privacy guideline: blur or flag it before submitting"
+                      "text": "It learns to predict the movements the person made, from the camera frames and the instruction",
+                      "correct": true
                     },
                     {
                       "id": "b",
-                      "correct": false,
-                      "text": "Nothing, because background items are not part of the task"
+                      "text": "It replays one recording exactly, every time",
+                      "correct": false
                     },
                     {
                       "id": "c",
-                      "correct": false,
-                      "text": "Crop the video yourself and keep a clean copy on your own drive"
+                      "text": "It reads the operator's notes as instructions",
+                      "correct": false
                     }
                   ],
-                  "explanation": "Bystanders and personal details need protecting. The project’s guideline says how, and the data should stay inside the project.",
+                  "explanation": "The model copies the demonstrated movements, which is why smooth, honest episodes matter.",
                   "required": false
                 }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Learning materials",
+      "summary": "Further reading, in one place.",
+      "sortOrder": 4,
+      "pages": [
+        {
+          "title": "Learning materials",
+          "slug": "learning-materials",
+          "summary": "A short, curated list of further reading.",
+          "sortOrder": 1,
+          "estimatedMinutes": 1,
+          "kind": "lesson",
+          "content": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Key idea:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " the best further reading for this course, in one place. Everything you need for the course itself is in the lessons; these are for going deeper."
+                  }
+                ]
+              },
+              {
+                "type": "bulletList",
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "ALOHA: Learning Fine-Grained Bimanual Manipulation (Zhao et al., 2023)",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://arxiv.org/abs/2304.13705"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": ": the leader-follower arms behind much of today's teleoperation data, explained clearly."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Universal Manipulation Interface (Chi et al., 2024)",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://arxiv.org/abs/2402.10329"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": ": how a handheld gripper can collect robot demonstrations without a robot."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "DROID dataset",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://droid-dataset.github.io"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": ": a large, public set of teleoperated demonstrations you can browse."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Ego4D (Grauman et al., 2022)",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://arxiv.org/abs/2110.07058"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": ": how first-person video was collected with consent and privacy protection."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Open X-Embodiment (2023)",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://arxiv.org/abs/2310.08864"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": ": how data from many different robots was pooled so they can learn together."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Waymo Open Dataset",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://waymo.com/open/"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": ": driving scenes with 2D and 3D labels that keep their IDs across frames."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "LeRobot (Hugging Face)",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://huggingface.co/lerobot"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": ": open robot datasets shared as episodes, with tools to look inside them."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           }

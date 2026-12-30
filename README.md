@@ -10,8 +10,8 @@ next import (the importer warns first; see "Edited in the Manager?" below).
 
 ```
 courses/<slug>/course.json   the exact body of POST /admin-api/learning/courses/content (no rating)
-courses/<slug>/assets/       the course's images (SVG diagrams, covers, photos)
-courses/<slug>/CREDITS.md    title, author, licence and source for every photo
+courses/<slug>/assets/       the course's images (original SVG covers and diagrams)
+courses/<slug>/CREDITS.md    what each image is, the learning materials, and background sources for authors
 domains.json                 ai-training and its children (rlhf, sft, rl-environments, physical-ai, audio-ai)
 schema/course.schema.json    the shape of course.json
 scripts/check.mjs            offline checks (run before every import)
@@ -39,6 +39,23 @@ Needs Node 22 or newer. No `npm install`: the scripts have no dependencies.
   title or a page title is safe.
 - Do not add `rating`: public ratings come from real reviews only.
 
+### Rules for the five basics courses (owner's revision, 2026-12-30; `check.mjs` enforces the mechanical ones)
+
+- **Each course stands alone.** No series map, no "you are here", no "next course" wording. The introduction is
+  about this course only.
+- **Original illustrations only.** SVG covers and diagrams drawn for HITL School: no photographs, no real
+  people, no other organisation's logos or branding.
+- **Required content:** the domains the course covers (one example task each); the kinds of data annotation or
+  creation, each with what the person sees, what they produce and an example data item; a quality checklist;
+  weak and strong examples side by side for at least two data kinds, with a one-line "Why"; one plain paragraph
+  on how models are trained with the data; a five-question quiz.
+- **No links or citations inside lessons.** No "Sources:" lists and no precise statistics that need a citation.
+  The last page, **Learning materials** (slug `learning-materials`), holds 5–8 curated links, each with one
+  line on why it is useful. Its very last paragraph may be one "You might also like: …" line; that is the only
+  place a `hitl-course:` link is allowed.
+- **Titles never start with a number** (any course): the player numbers chapters itself.
+- 15 minutes or less. Keep `authorName` / `authorTitle` as they are until the instructor is named.
+
 ## Checking
 
 ```sh
@@ -47,10 +64,11 @@ npm test                 # the scripts' own tests (mocked API)
 ```
 
 `check.mjs` validates the JSON schema, runs learning's own validator when `../hitl-learning` is checked out
-next to this repo, and checks images (alt text, files present, SVG safety, smallest font at least the
-viewBox width ÷ 26, at most 25 words per diagram, portrait diagrams and series maps at size `macro`, photos at
-most 1600 px wide and followed by a credit line), data cards (lines of 62 characters or fewer), callouts
-(start with their label), links, quizzes (5 questions, 3+ options, 60% to pass) and the reading time
+next to this repo, and checks the stand-alone rules above, images (alt text, files present, SVG safety,
+smallest font at least the viewBox width ÷ 26, at most 25 words per diagram, portrait diagrams at size
+`macro`; in other courses, photos at most 1600 px wide and followed by a credit line), data cards (lines of 62
+characters or fewer), callouts (start with their label), links, quizzes (5 questions, 3+ options, 60% to
+pass) and the reading time
 (15 minutes or less; page minutes add up to the course's minutes).
 
 ## Importing on your laptop (local stack)
@@ -59,7 +77,7 @@ most 1600 px wide and followed by a credit line), data cards (lines of 62 charac
 
    ```sh
    node scripts/sync-art.mjs --web ../hitl-web
-   curl -I http://127.0.0.1:4150/course-art/hitl-basics-rlhf/cover.jpg    # expect 200, image/jpeg
+   curl -I http://127.0.0.1:4150/course-art/hitl-basics-rlhf/cover.svg    # expect 200, image/svg+xml
    ```
 
 2. Get a staff token: sign in to the local Manager (http://127.0.0.1:4160) as a superadmin, open the browser's
@@ -91,7 +109,7 @@ import otherwise).
    off until then.
 1. Deploy learning with the course-art rule (hitl-learning, `WEB_PUBLIC_URL=https://hitlschool.ai`).
 2. Run `node scripts/sync-art.mjs --web ../hitl-web`, commit in hitl-web, and deploy web.
-3. Check one file: `curl -I https://hitlschool.ai/course-art/hitl-basics-rlhf/cover.jpg` → 200 and an image type.
+3. Check one file: `curl -I https://hitlschool.ai/course-art/hitl-basics-rlhf/cover.svg` → 200 and `image/svg+xml`.
 4. On the server, with a token from a **superadmin signed in with two-factor** (domain changes are
    superadmin-only, and Manager changes by a superadmin need a two-factor sign-in):
 
@@ -135,6 +153,4 @@ it. Copy the change into `course.json` if you want to keep it, or re-run with `-
 
 ## Credits
 
-Photos are from Wikimedia Commons and Better Images of AI under the licences listed in each course's
-`CREDITS.md` and credited on the page where they appear. Diagrams and the SVG covers are original work for
-HITL School.
+Every cover and diagram in the basics courses is original work for HITL School; see each course's `CREDITS.md`.

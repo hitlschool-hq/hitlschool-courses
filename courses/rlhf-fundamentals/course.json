@@ -20,7 +20,7 @@
   "status": "published",
   "chapters": [
     {
-      "title": "1. What RLHF is",
+      "title": "What RLHF is",
       "summary": "The idea, the pipeline and why people matter in it.",
       "sortOrder": 1,
       "pages": [
@@ -168,7 +168,7 @@
       ]
     },
     {
-      "title": "2. Doing the work well",
+      "title": "Doing the work well",
       "summary": "Comparing answers and writing ideal responses.",
       "sortOrder": 2,
       "pages": [

@@ -1,24 +1,27 @@
-# Credits: Basics of physical AI and HITL (`hitl-basics-physical-ai`)
+# Basics of physical AI and HITL (hitl-basics-physical-ai): credits and sources
 
-## Photos (Wikimedia Commons; licences checked via the Commons API `extmetadata`, 2026-12-30)
+## Images
 
-| File | Used as | Title · author | Licence | Source | Processing |
-|---|---|---|---|---|---|
-| `cover.jpg` | course cover (`thumbnailUrl`) | "Robot arm handles an assay plate" · National Institute of Allergy and Infectious Diseases (NIAID), still from the video "Using 3D Printing to Advance Science" | Public domain (US federal government work) | https://commons.wikimedia.org/wiki/File:Robot_arm_handles_an_assay_plate.jpg | original 1464×824, centre-cropped to 1400×788, JPEG q80 (cropping allowed: public domain). No people. |
-| `photo-self-driving-car.jpg` | in-page photo, page 2.2 `labelling-what-robots-see` | "Waymo self-driving car front view.gk" · Grendelkhan (own work) | CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/ | https://commons.wikimedia.org/wiki/File:Waymo_self-driving_car_front_view.gk.jpg | Commons 1920 px rendition resized to 1600×1066, JPEG q80. Not cropped (BY-SA). Brand visible: editorial photo of a real test car, used in-page only. The occupant behind the windscreen is not identifiable (reflections). |
+Every image in this course is an original illustration made for HITL School (own work): no photographs, no real people, and no other organisation's logos or branding.
 
-Attribution text in the course:
-- Page 1.1, last paragraph: "Cover photo: “Robot arm handles an assay plate”, National Institute of Allergy and Infectious Diseases, public domain, via Wikimedia Commons." (Commons link)
-- Page 2.2, directly under the photo: "Photo: “Waymo self-driving car front view” by Grendelkhan, CC BY-SA 4.0, via Wikimedia Commons." (deed and Commons links)
+| File | What |
+|---|---|
+| `cover.svg` | Course cover (original illustration) |
+| `d1-perceive-decide-act.svg` | Original diagram |
+| `d2-five-ways.svg` | Original diagram |
+| `d3-episode-timeline.svg` | Original diagram |
+| `d4-same-pedestrian.svg` | Original diagram |
 
-## Original diagrams (own work, HITL School; no third-party content)
+## Learning materials (the course's only outbound links, on its last page)
 
-| File | Page | Layout | Min font / viewBox width | Words |
-|---|---|---|---|---|
-| `series-map.svg` | 1.1 (`macro`) | portrait 720×960 | 28 / 720 (1/25.7) | 24 |
-| `d1-perceive-decide-act.svg` | 1.1 (`full`) | landscape 960×540 | 37 / 960 (1/25.9) | 7 |
-| `d2-five-ways.svg` | 1.2 (`macro`) | portrait 720×1080 | 30 / 720 (1/24) | 23 |
-| `d3-episode-timeline.svg` | 2.1 (`macro`, with caption) | portrait 720×1080 | 28 / 720 (1/25.7) | 20 |
-| `d4-same-pedestrian.svg` | 2.2 (`macro`) | portrait 720×960 | 28 / 720 (1/25.7) | 14 |
+- ALOHA: Learning Fine-Grained Bimanual Manipulation (Zhao et al., 2023): https://arxiv.org/abs/2304.13705
+- Universal Manipulation Interface (Chi et al., 2024): https://arxiv.org/abs/2402.10329
+- DROID dataset: https://droid-dataset.github.io
+- Ego4D (Grauman et al., 2022): https://arxiv.org/abs/2110.07058
+- Open X-Embodiment (2023): https://arxiv.org/abs/2310.08864
+- Waymo Open Dataset: https://waymo.com/open/
+- LeRobot (Hugging Face): https://huggingface.co/lerobot
 
-All SVGs: `<title>`, system font stack, no script, no foreignObject, no href, under 10 KB each. Colours and labels follow the outline's data-type palette (Demonstrate, Compare, Label, Record, Protect, and the neutral slate "Build" label from N11), always icon + text.
+## Background sources (for authors; not cited inside lessons)
+
+Lessons state facts in plain, durable words without inline citations or precise statistics. They draw on the learning materials above and on the sources the earlier version of this course cited inline (see this file's and `course.json`'s git history before the stand-alone revision).
