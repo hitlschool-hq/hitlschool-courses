@@ -3,7 +3,7 @@
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
-import { leftoverCourseLinks, resolveCourseLinks, rewriteArt } from './content.mjs'
+import { expectedType, leftoverCourseLinks, resolveCourseLinks, rewriteArt } from './content.mjs'
 import { specialisationBody, specialisationDiffers } from './specialisations.mjs'
 
 export class ImportError extends Error {
@@ -15,7 +15,10 @@ export class ImportError extends Error {
 
 // ---------------------------------------------------------------- art HEAD check
 
-/** HEAD (falling back to GET with Range: bytes=0-0) every URL; each must be 200/206 with an image content type. */
+/**
+ * HEAD (falling back to GET with Range: bytes=0-0) every URL; each must be 200/206 with the content type of its file:
+ * image/svg+xml for .svg, video/mp4 for .mp4, video/webm for .webm, text/vtt for .vtt, otherwise image/*.
+ */
 export async function checkImages(urls, { fetchImpl = fetch, timeoutMs = 15000 } = {}) {
   const failures = []
   await Promise.all(urls.map(async (url) => {
@@ -37,9 +40,8 @@ async function checkOne(url, fetchImpl, timeoutMs) {
   }
   if (res.status !== 200 && res.status !== 206) return `HTTP ${res.status}`
   const type = String(res.headers.get('content-type') || '').split(';')[0].trim().toLowerCase()
-  const isSvg = new URL(url).pathname.toLowerCase().endsWith('.svg')
-  if (isSvg && type !== 'image/svg+xml') return `content-type ${type || '(none)'}, expected image/svg+xml`
-  if (!type.startsWith('image/')) return `content-type ${type || '(none)'}, expected image/*`
+  const want = expectedType(new URL(url).pathname)
+  if (want === 'image/*' ? !type.startsWith('image/') : type !== want) return `content-type ${type || '(none)'}, expected ${want}`
   return null
 }
 
@@ -163,7 +165,7 @@ export async function runImport(o) {
   }
   if (artErrors.length) throw new ImportError('Course art problems (nothing was written)', artErrors)
   const allUrls = [...new Set([...prepared.flatMap((p) => p.urls), ...specUrls])]
-  log(`Checking ${allUrls.length} image URL(s) on ${o.artOrigin} …`)
+  log(`Checking ${allUrls.length} art URL(s) (images, videos, captions) on ${o.artOrigin} …`)
   const failures = await checkImages(allUrls, { fetchImpl: o.fetchImpl })
   if (failures.length) {
     throw new ImportError(

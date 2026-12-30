@@ -12,7 +12,7 @@
   "domain": "ai-training",
   "specialization": "physical-ai",
   "level": "beginner",
-  "durationMinutes": 14,
+  "durationMinutes": 15,
   "thumbnailUrl": "https://hitlschool.ai/course-art/hitl-basics-physical-ai/cover.svg",
   "authorName": "HITL School",
   "authorTitle": "Curriculum team",
@@ -840,7 +840,7 @@
           "slug": "five-ways-people-help",
           "summary": "Demonstrations, first-person video, labels, simulations and judged attempts: what you see and what you produce.",
           "sortOrder": 1,
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 4,
           "kind": "lesson",
           "content": {
             "type": "doc",
@@ -1037,6 +1037,21 @@
                 }
               },
               {
+                "type": "video",
+                "attrs": {
+                  "src": "https://hitlschool.ai/course-art/hitl-basics-physical-ai/v3-episode-events.mp4",
+                  "srcWebm": "https://hitlschool.ai/course-art/hitl-basics-physical-ai/v3-episode-events.webm",
+                  "poster": "https://hitlschool.ai/course-art/hitl-basics-physical-ai/v3-episode-events-poster.png",
+                  "captions": "https://hitlschool.ai/course-art/hitl-basics-physical-ai/v3-episode-events.vtt",
+                  "captionsLang": "en",
+                  "title": "Marking the events of a robot episode on its timeline",
+                  "description": "An animated review tool. A simple robot arm picks up a red mug, the mug slips once and is grasped again, and the arm places it on a shelf. On a 38-second episode timeline the reviewer marks grasp start at 6 seconds, a regrasp at 14 seconds and grasp end at 30 seconds, then chooses the outcome Success with a note.",
+                  "transcript": "A teleoperated robot arm is told: put the red mug on the top shelf. The reviewer plays the episode.\nAt 6 seconds the gripper closes on the mug. The reviewer marks Grasp start.\nAt 14 seconds the mug slips and the gripper closes again. They mark a regrasp event.\nAt 30 seconds the mug is released on the shelf. They mark Grasp end.\nThe task was done, so the outcome is Success, with a note about the one regrasp.",
+                  "caption": "A reviewer marks grasp start, a regrasp and grasp end, then the outcome.",
+                  "durationSeconds": 20
+                }
+              },
+              {
                 "type": "heading",
                 "attrs": {
                   "level": 2
@@ -1178,6 +1193,79 @@
                   "title": null,
                   "caption": "Across three frames 0.4 seconds apart, pedestrian ped-07 walks behind a parked van and keeps the same ID, even while partly hidden.",
                   "size": "macro"
+                }
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Labels on video frames"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You see:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " a video split into frames, about 33 ms apart at 30 frames a second. "
+                  },
+                  {
+                    "type": "text",
+                    "text": "You produce:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " a box or a pixel mask for each object, kept on the same object frame after frame."
+                  }
+                ]
+              },
+              {
+                "type": "video",
+                "attrs": {
+                  "src": "https://hitlschool.ai/course-art/hitl-basics-physical-ai/v1-box-tracking.mp4",
+                  "srcWebm": "https://hitlschool.ai/course-art/hitl-basics-physical-ai/v1-box-tracking.webm",
+                  "poster": "https://hitlschool.ai/course-art/hitl-basics-physical-ai/v1-box-tracking-poster.png",
+                  "captions": "https://hitlschool.ai/course-art/hitl-basics-physical-ai/v1-box-tracking.vtt",
+                  "captionsLang": "en",
+                  "title": "Tracking one object across video frames",
+                  "description": "An animated labelling tool. A box is drawn around a small orange cart on frame 0, moved at frame 20, filled in between by the tool, marked partly hidden while the cart passes behind a grey pillar, and played back with the same ID cart-01 on every frame. A timeline shows frame numbers and milliseconds, with keyframes as diamonds.",
+                  "transcript": "Frame 0: the annotator draws a box tightly around the cart and names it cart-01.\nThey jump to frame 20, about 667 milliseconds later, and move the box onto the cart. That is a keyframe.\nThe tool fills in frames 1 to 19 between the two keyframes. This is interpolation.\nAt frame 34 a pillar hides part of the cart. Keep the same ID and tick \"Partly hidden\".\nAt frame 50 the cart is fully visible again: untick the attribute and add a keyframe.\nPlaying it back, one box with one ID follows the cart on every frame.",
+                  "caption": "Keyframes, filled-in frames, and the \"partly hidden\" attribute.",
+                  "durationSeconds": 22
+                }
+              },
+              {
+                "type": "video",
+                "attrs": {
+                  "src": "https://hitlschool.ai/course-art/hitl-basics-physical-ai/v2-mask-propagation.mp4",
+                  "srcWebm": "https://hitlschool.ai/course-art/hitl-basics-physical-ai/v2-mask-propagation.webm",
+                  "poster": "https://hitlschool.ai/course-art/hitl-basics-physical-ai/v2-mask-propagation-poster.png",
+                  "captions": "https://hitlschool.ai/course-art/hitl-basics-physical-ai/v2-mask-propagation.vtt",
+                  "captionsLang": "en",
+                  "title": "Painting a segmentation mask and carrying it through frames",
+                  "description": "An animated labelling tool. A violet mask is painted over a red mug on frame 0 with a round brush, the spill past the edges is erased so the mask matches the mug outline, the mask is propagated across frames 0 to 12, a drifted mask on frame 9 is corrected by hand, and the result is played back. A timeline shows frame numbers and milliseconds.",
+                  "transcript": "Frame 0: the annotator paints over the red mug with a brush. The mask covers its pixels, and a little spills past the edges.\nWith the eraser they remove the spill, so the mask follows the mug’s outline exactly, handle included.\nThey carry the mask forward to frames 1 to 12. The tool moves it with the mug, frame by frame.\nAt frame 9, 300 milliseconds in, the mask has drifted off the mug. The annotator fixes that frame by hand.\nPlayed back, the mask covers every pixel of the mug on every frame.",
+                  "caption": "Paint, refine the edge, carry the mask forward, fix the frame that drifted.",
+                  "durationSeconds": 22
                 }
               },
               {

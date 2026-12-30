@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00.000 --> 00:02.700
+A teleoperated robot arm is told: put the red mug on the top shelf. The reviewer plays the episode.
+
+2
+00:02.700 --> 00:05.700
+At 6 seconds the gripper closes on the mug. The reviewer marks Grasp start.
+
+3
+00:05.700 --> 00:11.600
+At 14 seconds the mug slips and the gripper closes again. They mark a regrasp event.
+
+4
+00:11.600 --> 00:15.500
+At 30 seconds the mug is released on the shelf. They mark Grasp end.
+
+5
+00:15.500 --> 00:20.000
+The task was done, so the outcome is Success, with a note about the one regrasp.

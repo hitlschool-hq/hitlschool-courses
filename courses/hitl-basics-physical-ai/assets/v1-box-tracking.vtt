@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00.000 --> 00:03.500
+Frame 0: the annotator draws a box tightly around the cart and names it cart-01.
+
+2
+00:03.500 --> 00:07.500
+They jump to frame 20, about 667 milliseconds later, and move the box onto the cart. That is a keyframe.
+
+3
+00:07.500 --> 00:10.500
+The tool fills in frames 1 to 19 between the two keyframes. This is interpolation.
+
+4
+00:10.500 --> 00:15.000
+At frame 34 a pillar hides part of the cart. Keep the same ID and tick "Partly hidden".
+
+5
+00:15.000 --> 00:18.500
+At frame 50 the cart is fully visible again: untick the attribute and add a keyframe.
+
+6
+00:18.500 --> 00:22.000
+Playing it back, one box with one ID follows the cart on every frame.
