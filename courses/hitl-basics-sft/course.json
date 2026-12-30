@@ -2,18 +2,18 @@
   "title": "Basics of SFT and HITL",
   "slug": "hitl-basics-sft",
   "subtitle": "Writing, and checking, the examples AI learns to imitate.",
-  "description": "In 13 minutes, see how supervised fine-tuning data is made: prompts and ideal answers, conversations, expert reasoning, tool-use demonstrations and safe-but-helpful replies, including today's common pattern where AI drafts and people verify and fix.",
+  "description": "In 12 minutes, see how supervised fine-tuning data is made: the fields it covers, the kinds of examples people write (single answers, conversations, step-by-step solutions, tool use and edited AI drafts), a quality checklist with weak and strong examples, and how a model learns from them.",
   "objectives": [
-    "Explain SFT as learning from worked examples written or approved by people.",
-    "Recognise the main SFT data categories, with an example of each.",
-    "Describe the human roles: prompt writer, response writer, editor of AI drafts, domain expert, reviewer.",
-    "Apply a quality checklist to an example."
+    "Explain SFT as learning from worked examples written or approved by people",
+    "Name the fields SFT covers, with an example request for each",
+    "Recognise the main kinds of SFT data and what the person produces for each",
+    "Apply a quality checklist and tell a weak example from a strong one"
   ],
   "domain": "ai-training",
   "specialization": "sft",
   "level": "beginner",
-  "durationMinutes": 13,
-  "thumbnailUrl": "https://hitlschool.ai/course-art/hitl-basics-sft/cover.jpg",
+  "durationMinutes": 12,
+  "thumbnailUrl": "https://hitlschool.ai/course-art/hitl-basics-sft/cover.svg",
   "authorName": "HITL School",
   "authorTitle": "Curriculum team",
   "authorBio": "HITL School builds practical courses on the human work behind modern AI.",
@@ -21,14 +21,14 @@
   "status": "published",
   "chapters": [
     {
-      "title": "1. What SFT data is",
-      "summary": "Worked examples, and the shapes they come in.",
+      "title": "What SFT data is",
+      "summary": "Worked examples, the people who make them, and the fields they cover.",
       "sortOrder": 1,
       "pages": [
         {
           "title": "Learning by example",
           "slug": "learning-by-example",
-          "summary": "How people show a model what a good answer looks like.",
+          "summary": "What SFT is, and how people show a model what a good answer looks like.",
           "sortOrder": 1,
           "estimatedMinutes": 2,
           "kind": "lesson",
@@ -36,32 +36,11 @@
             "type": "doc",
             "content": [
               {
-                "type": "heading",
-                "attrs": {
-                  "level": 2
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Learning by example"
-                  }
-                ]
-              },
-              {
-                "type": "image",
-                "attrs": {
-                  "src": "https://hitlschool.ai/course-art/hitl-basics-sft/series-map.svg",
-                  "alt": "The five HITL basics courses; this one is highlighted: SFT.",
-                  "title": null,
-                  "size": "macro"
-                }
-              },
-              {
                 "type": "paragraph",
                 "content": [
                   {
                     "type": "text",
-                    "text": "Key idea: ",
+                    "text": "Key idea:",
                     "marks": [
                       {
                         "type": "bold"
@@ -70,7 +49,7 @@
                   },
                   {
                     "type": "text",
-                    "text": "SFT is like the worked examples in a textbook. People show the model exactly what a good response looks like."
+                    "text": " SFT is like the worked examples in a textbook. People show the model exactly what a good response looks like, and it learns to answer the same way."
                   }
                 ]
               },
@@ -88,7 +67,16 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Supervised fine-tuning (SFT) changes that. People write example conversations: a prompt, plus the ideal answer a careful, helpful assistant would give. Together, these examples form the SFT dataset. The model studies them and starts to answer the same way."
+                    "text": "Supervised fine-tuning (SFT)",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " changes that. People write example conversations: a request, plus the ideal answer a careful, helpful assistant would give. Together these examples form the SFT dataset. The model studies them and starts to answer the same way, in the same tone and format."
                   }
                 ]
               },
@@ -98,6 +86,7 @@
                   "src": "https://hitlschool.ai/course-art/hitl-basics-sft/d1-example-to-behaviour.svg",
                   "alt": "People write example prompts and ideal answers; the model learns to answer the same way.",
                   "title": null,
+                  "caption": "People write a prompt and an ideal answer; many of these form the SFT dataset; the model then answers the same way.",
                   "size": "full"
                 }
               },
@@ -106,50 +95,151 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Quality matters more than volume. The "
-                  },
-                  {
-                    "type": "text",
-                    "text": "LIMA study",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2305.11206"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " fine-tuned a model on just 1,000 carefully chosen prompts and responses, and it did surprisingly well. OpenAI's "
-                  },
-                  {
-                    "type": "text",
-                    "text": "InstructGPT",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2203.02155"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " work started the same way: hired labelers wrote demonstrations of the behaviour they wanted."
+                    "text": "Quality matters more than volume. A small set of carefully written examples can teach a model more than a huge pile of careless ones, because the model copies everything it sees, mistakes included."
                   }
                 ]
               },
               {
-                "type": "paragraph",
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
                 "content": [
                   {
                     "type": "text",
-                    "text": "SFT is \"show me\". Its sibling, RLHF (reinforcement learning from human feedback), is \"tell me which is better\": people compare two answers instead of writing one."
+                    "text": "Where people fit"
                   }
                 ]
+              },
+              {
+                "type": "bulletList",
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Prompt writers",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " write realistic, varied requests."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Response writers",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " write the ideal answer from scratch."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Editors",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " check and fix answers drafted by an AI."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Domain experts",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " write or check specialist content."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Reviewers",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": " grade examples against the guidelines and send weak ones back."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "image",
+                "attrs": {
+                  "src": "https://hitlschool.ai/course-art/hitl-basics-sft/d2-assembly-line.svg",
+                  "alt": "SFT data passes from prompt writers and AI drafts to editors, experts and reviewers, who can send work back.",
+                  "title": null,
+                  "caption": "A prompt writer starts each example. A person, or an AI draft, writes the answer. An editor fixes it, an expert checks it, and a reviewer either sends it back or accepts it.",
+                  "size": "macro"
+                }
               },
               {
                 "type": "heading",
@@ -174,7 +264,7 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "Prompt: ",
+                            "text": "Prompt:",
                             "marks": [
                               {
                                 "type": "bold"
@@ -183,7 +273,7 @@
                           },
                           {
                             "type": "text",
-                            "text": "the request or question given to the model."
+                            "text": " the request or question given to the model."
                           }
                         ]
                       }
@@ -197,7 +287,7 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "Ideal answer: ",
+                            "text": "Ideal answer:",
                             "marks": [
                               {
                                 "type": "bold"
@@ -206,7 +296,7 @@
                           },
                           {
                             "type": "text",
-                            "text": "the reply a careful expert would sign their name to."
+                            "text": " the reply a careful expert would sign their name to."
                           }
                         ]
                       }
@@ -220,7 +310,7 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "Demonstration: ",
+                            "text": "Demonstration:",
                             "marks": [
                               {
                                 "type": "bold"
@@ -229,7 +319,7 @@
                           },
                           {
                             "type": "text",
-                            "text": "one human-made example of ideal behaviour."
+                            "text": " one human-made example of ideal behaviour."
                           }
                         ]
                       }
@@ -243,7 +333,7 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "Guidelines: ",
+                            "text": "Guidelines:",
                             "marks": [
                               {
                                 "type": "bold"
@@ -252,7 +342,7 @@
                           },
                           {
                             "type": "text",
-                            "text": "the project's rulebook for what \"correct\" means."
+                            "text": " the project's rulebook for what \"correct\" means."
                           }
                         ]
                       }
@@ -266,7 +356,7 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "Reviewer: ",
+                            "text": "PII:",
                             "marks": [
                               {
                                 "type": "bold"
@@ -275,150 +365,11 @@
                           },
                           {
                             "type": "text",
-                            "text": "the person who grades examples against the guidelines."
+                            "text": " personal information, such as names, phone numbers and addresses. It must stay out of the data."
                           }
                         ]
                       }
                     ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "PII: ",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "personal information, such as names, phone numbers and addresses. It must stay out of the data."
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Sources: ",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "LIMA: Less Is More for Alignment",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2305.11206"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "; "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Training language models to follow instructions with human feedback (InstructGPT)",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2203.02155"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "."
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Cover photo: Nacho Kamenov & Humans in the Loop / "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Better Images of AI",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://betterimagesofai.org"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " / "
-                  },
-                  {
-                    "type": "text",
-                    "text": "A trainer instructing a data annotator on how to label images",
-                    "marks": [
-                      {
-                        "type": "italic"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " / "
-                  },
-                  {
-                    "type": "text",
-                    "text": "CC-BY 4.0",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://creativecommons.org/licenses/by/4.0/"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": ". Cropped and resized. Source: "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Wikimedia Commons",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://commons.wikimedia.org/wiki/File:A_trainer_instructing_a_data_annotator_on_how_to_label_images_by_Nacho_Kamenov_%26_Humans_in_the_Loop.jpg"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "."
                   }
                 ]
               }
@@ -426,33 +377,21 @@
           }
         },
         {
-          "title": "Anatomy of an SFT example",
-          "slug": "anatomy-of-an-example",
-          "summary": "The shapes of SFT data, with two real-looking data items.",
+          "title": "Fields SFT covers",
+          "slug": "sft-domains",
+          "summary": "Everyday chat, coding, maths, law, medicine, finance, support, languages and more.",
           "sortOrder": 2,
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 1,
           "kind": "lesson",
           "content": {
             "type": "doc",
             "content": [
               {
-                "type": "heading",
-                "attrs": {
-                  "level": 2
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Anatomy of an SFT example"
-                  }
-                ]
-              },
-              {
                 "type": "paragraph",
                 "content": [
                   {
                     "type": "text",
-                    "text": "Key idea: ",
+                    "text": "Key idea:",
                     "marks": [
                       {
                         "type": "bold"
@@ -461,444 +400,9 @@
                   },
                   {
                     "type": "text",
-                    "text": "an SFT example is a small, complete conversation in which every assistant turn is an answer you would sign your name to."
+                    "text": " SFT data is written for every field a model should be good at, and often by people who work in that field."
                   }
                 ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Every example has the same bones: who is speaking, what they asked, and the ideal reply. Projects add their own fields around it, such as what the writer checked. SFT data comes in a few common shapes:"
-                  }
-                ]
-              },
-              {
-                "type": "bulletList",
-                "content": [
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Single-turn: ",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "one request, one ideal answer."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Multi-turn: ",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "a whole conversation, where later answers must remember earlier ones."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "System rules plus conversation: ",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "a standing instruction such as \"You are a polite bank assistant; never give investment advice\", then the chat."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Step-by-step solution: ",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "the working is shown, not just the final answer."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Tool-use demonstration: ",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "the assistant calls a tool, such as a calculator or a weather service, and uses the result."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Image plus question plus answer: ",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "a photo, a question about it, and a good reply."
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Here is a single-turn example. Notice the checks at the end: the writer confirmed each requirement before submitting."
-                  }
-                ]
-              },
-              {
-                "type": "codeBlock",
-                "attrs": {
-                  "language": null
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "# DATA ITEM · SFT example\nprompt: \"Explain compound interest to a 12-year-old\n         in under 80 words.\"\nideal_answer: \"Imagine you save ₹100 and the bank adds\n  10% each year. After a year you have ₹110. Next year\n  it adds 10% of ₹110, so you get ₹121. Your interest\n  earns interest. That's compound interest.\"\nchecks: age-appropriate ✓  under 80 words ✓  maths ✓"
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "And a tool-use demonstration (the forecast is invented). The person writes every step, including the exact tool call, so the model learns when to reach for a tool and how to explain what came back."
-                  }
-                ]
-              },
-              {
-                "type": "codeBlock",
-                "attrs": {
-                  "language": null
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "# DATA ITEM · Tool-use demonstration\nuser: \"Weather in Pune tomorrow? Need an umbrella?\"\nassistant → tool: get_forecast(city=\"Pune\", day=+1)\ntool → assistant: {rain_chance: 70%, high: 27°C}\nassistant: \"There's a 70% chance of rain in Pune\n            tomorrow, so yes, take an umbrella.\""
-                  }
-                ]
-              },
-              {
-                "type": "heading",
-                "attrs": {
-                  "level": 3
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "What the person does"
-                  }
-                ]
-              },
-              {
-                "type": "bulletList",
-                "content": [
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Reads the guidelines before writing a word."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Writes a realistic request, or picks one up from the queue."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Writes the ideal answer, checking every fact and number."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Ticks off each requirement in the prompt: length, audience, format."
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "callout",
-                "attrs": {
-                  "kind": "info"
-                },
-                "content": [
-                  {
-                    "type": "paragraph",
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "Common mistakes: answering a slightly different question from the one asked, forgetting a limit like \"under 80 words\", and leaving the maths unchecked."
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Sources: ",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "the "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Dolly 15k dataset card",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://huggingface.co/datasets/databricks/databricks-dolly-15k"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " sorts its examples into categories such as brainstorming, classification, open and closed question answering, generation, information extraction and summarisation."
-                  }
-                ]
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "title": "2. The people behind SFT data",
-      "summary": "Who writes, fixes and checks examples, and what good looks like.",
-      "sortOrder": 2,
-      "pages": [
-        {
-          "title": "Writers, editors and experts",
-          "slug": "who-makes-sft-data",
-          "summary": "The roles on an SFT team, and the kinds of data they make.",
-          "sortOrder": 1,
-          "estimatedMinutes": 3,
-          "kind": "lesson",
-          "content": {
-            "type": "doc",
-            "content": [
-              {
-                "type": "heading",
-                "attrs": {
-                  "level": 2
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Writers, editors and experts"
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Key idea: ",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "SFT data is made by a team. Today many examples are drafted by AI, then verified and fixed by people, so careful checking is the core skill."
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "In the early open datasets, people wrote almost everything. "
-                  },
-                  {
-                    "type": "text",
-                    "text": "OpenAssistant",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2304.07327"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " gathered 161,443 messages in 35 languages from more than 13,500 volunteers. "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Dolly",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://huggingface.co/datasets/databricks/databricks-dolly-15k"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "'s 15,000 examples were written by Databricks employees. Now many teams mix human-written and AI-generated examples; the open "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Tülu 3",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2411.15124"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " recipe is one example. The human job shifts from writing every word to deciding what is correct, fixing what is not, and writing the hard cases AI still gets wrong."
-                  }
-                ]
-              },
-              {
-                "type": "image",
-                "attrs": {
-                  "src": "https://hitlschool.ai/course-art/hitl-basics-sft/d2-assembly-line.svg",
-                  "alt": "SFT data passes from prompt writers and AI drafts to editors, experts and reviewers, who can send work back.",
-                  "title": null,
-                  "size": "macro",
-                  "caption": "A prompt writer starts each example. A person, or an AI draft, writes the answer. An editor fixes it, an expert checks it, and a reviewer either sends it back to the editor or accepts it."
-                }
               },
               {
                 "type": "table",
@@ -919,7 +423,7 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Role"
+                                "text": "Field"
                               }
                             ]
                           }
@@ -938,26 +442,7 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "What they do"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableHeader",
-                        "attrs": {
-                          "colspan": 1,
-                          "rowspan": 1,
-                          "colwidth": null
-                        },
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "Example"
+                                "text": "Example request to answer"
                               }
                             ]
                           }
@@ -981,7 +466,7 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Prompt writer"
+                                "text": "Everyday chat"
                               }
                             ]
                           }
@@ -1000,26 +485,7 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Writes realistic, varied requests"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "attrs": {
-                          "colspan": 1,
-                          "rowspan": 1,
-                          "colwidth": null
-                        },
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "20 questions a shop owner asks about taxes"
+                                "text": "\"Plan a rainy weekend in Kochi for two.\""
                               }
                             ]
                           }
@@ -1043,7 +509,7 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Response writer"
+                                "text": "Writing"
                               }
                             ]
                           }
@@ -1062,26 +528,7 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Writes the ideal answer from scratch"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "attrs": {
-                          "colspan": 1,
-                          "rowspan": 1,
-                          "colwidth": null
-                        },
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "Answers them, following the style guide"
+                                "text": "\"A four-line poem for a colleague's retirement card.\""
                               }
                             ]
                           }
@@ -1105,7 +552,7 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Editor of AI drafts"
+                                "text": "Coding"
                               }
                             ]
                           }
@@ -1124,26 +571,7 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Checks and fixes a model's draft"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "attrs": {
-                          "colspan": 1,
-                          "rowspan": 1,
-                          "colwidth": null
-                        },
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "Fixes a wrong date and a stiff tone"
+                                "text": "\"Write a function that removes duplicates from a list, and explain it.\""
                               }
                             ]
                           }
@@ -1167,7 +595,7 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Domain expert"
+                                "text": "Maths"
                               }
                             ]
                           }
@@ -1186,26 +614,7 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Writes or checks specialist content"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "attrs": {
-                          "colspan": 1,
-                          "rowspan": 1,
-                          "colwidth": null
-                        },
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "A pharmacist checks a drug-interaction answer"
+                                "text": "\"Add 3/4 and 2/3, showing every step.\""
                               }
                             ]
                           }
@@ -1229,7 +638,7 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Language specialist"
+                                "text": "Law"
                               }
                             ]
                           }
@@ -1248,26 +657,7 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Writes natively in a language"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "tableCell",
-                        "attrs": {
-                          "colspan": 1,
-                          "rowspan": 1,
-                          "colwidth": null
-                        },
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "Tamil prompts and answers, not translations"
+                                "text": "\"In plain words, what does a notice period in a rental agreement mean?\""
                               }
                             ]
                           }
@@ -1291,7 +681,7 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Reviewer"
+                                "text": "Medicine"
                               }
                             ]
                           }
@@ -1310,7 +700,31 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Grades work against the guidelines"
+                                "text": "\"What could cause a cough that lasts three weeks?\" (written by a doctor)"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Finance"
                               }
                             ]
                           }
@@ -1329,385 +743,226 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Scores 50 examples and sends feedback"
+                                "text": "\"Explain an EMI to someone taking their first loan.\""
                               }
                             ]
                           }
                         ]
                       }
                     ]
-                  }
-                ]
-              },
-              {
-                "type": "heading",
-                "attrs": {
-                  "level": 3
-                },
-                "content": [
+                  },
                   {
-                    "type": "text",
-                    "text": "Kinds of SFT data"
-                  }
-                ]
-              },
-              {
-                "type": "bulletList",
-                "content": [
-                  {
-                    "type": "listItem",
+                    "type": "tableRow",
                     "content": [
                       {
-                        "type": "paragraph",
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
-                            "type": "text",
-                            "text": "General chat: ",
-                            "marks": [
+                            "type": "paragraph",
+                            "content": [
                               {
-                                "type": "bold"
+                                "type": "text",
+                                "text": "Customer support"
                               }
                             ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "\"Plan a rainy weekend in Kochi.\""
                           }
                         ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
+                      },
                       {
-                        "type": "paragraph",
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
-                            "type": "text",
-                            "text": "Coding: ",
-                            "marks": [
+                            "type": "paragraph",
+                            "content": [
                               {
-                                "type": "bold"
+                                "type": "text",
+                                "text": "\"My order arrived damaged.\" (reply following the shop's policy)"
                               }
                             ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "a short function, with a plain explanation of how it works."
                           }
                         ]
                       }
                     ]
                   },
                   {
-                    "type": "listItem",
+                    "type": "tableRow",
                     "content": [
                       {
-                        "type": "paragraph",
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
-                            "type": "text",
-                            "text": "Maths, step by step: ",
-                            "marks": [
+                            "type": "paragraph",
+                            "content": [
                               {
-                                "type": "bold"
+                                "type": "text",
+                                "text": "Summarising"
                               }
                             ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "a fractions problem with every step shown."
                           }
                         ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
+                      },
                       {
-                        "type": "paragraph",
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
-                            "type": "text",
-                            "text": "Expert-written reasoning: ",
-                            "marks": [
+                            "type": "paragraph",
+                            "content": [
                               {
-                                "type": "bold"
+                                "type": "text",
+                                "text": "\"Pull the dates and amounts out of this invoice.\""
                               }
                             ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "a doctor's step-by-step thinking about what could cause a lasting cough."
                           }
                         ]
                       }
                     ]
                   },
                   {
-                    "type": "listItem",
+                    "type": "tableRow",
                     "content": [
                       {
-                        "type": "paragraph",
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
-                            "type": "text",
-                            "text": "Creative writing: ",
-                            "marks": [
+                            "type": "paragraph",
+                            "content": [
                               {
-                                "type": "bold"
+                                "type": "text",
+                                "text": "Languages"
                               }
                             ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "a four-line poem for a retirement card."
                           }
                         ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
+                      },
                       {
-                        "type": "paragraph",
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
-                            "type": "text",
-                            "text": "Summarising and extraction: ",
-                            "marks": [
+                            "type": "paragraph",
+                            "content": [
                               {
-                                "type": "bold"
+                                "type": "text",
+                                "text": "Hindi or Tamil requests and answers written by native speakers, not translated"
                               }
                             ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "pull the dates and amounts out of an invoice."
                           }
                         ]
                       }
                     ]
                   },
                   {
-                    "type": "listItem",
+                    "type": "tableRow",
                     "content": [
                       {
-                        "type": "paragraph",
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
-                            "type": "text",
-                            "text": "Classification: ",
-                            "marks": [
+                            "type": "paragraph",
+                            "content": [
                               {
-                                "type": "bold"
+                                "type": "text",
+                                "text": "Images"
                               }
                             ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "sort messages into \"refund\", \"delivery\" or \"other\"."
                           }
                         ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
+                      },
                       {
-                        "type": "paragraph",
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
-                            "type": "text",
-                            "text": "Multilingual: ",
-                            "marks": [
+                            "type": "paragraph",
+                            "content": [
                               {
-                                "type": "bold"
+                                "type": "text",
+                                "text": "\"Describe this street-market photo for someone who cannot see it.\""
                               }
                             ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "prompts and answers written by native speakers."
                           }
                         ]
                       }
                     ]
                   },
                   {
-                    "type": "listItem",
+                    "type": "tableRow",
                     "content": [
                       {
-                        "type": "paragraph",
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
-                            "type": "text",
-                            "text": "Multimodal: ",
-                            "marks": [
+                            "type": "paragraph",
+                            "content": [
                               {
-                                "type": "bold"
+                                "type": "text",
+                                "text": "Safety"
                               }
                             ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "describe a street-market photo for someone who cannot see it."
                           }
                         ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
+                      },
                       {
-                        "type": "paragraph",
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
                         "content": [
                           {
-                            "type": "text",
-                            "text": "Tool use and agents: ",
-                            "marks": [
+                            "type": "paragraph",
+                            "content": [
                               {
-                                "type": "bold"
+                                "type": "text",
+                                "text": "\"How do I get rid of old medicines?\" Safe and helpful, not a flat refusal"
                               }
                             ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "book a table by calling a booking tool."
                           }
                         ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Safe-but-helpful replies: ",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "text": "how to dispose of old medicines safely, instead of a flat refusal."
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "heading",
-                "attrs": {
-                  "level": 3
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "What the person does"
-                  }
-                ]
-              },
-              {
-                "type": "bulletList",
-                "content": [
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Reads each AI draft as a sceptic, not a fan."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Checks facts, numbers and names against reliable sources."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Rewrites the parts that are wrong, vague or off-tone."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Flags prompts that need an expert, rather than guessing."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Writes the tricky examples that AI drafts keep getting wrong."
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "callout",
-                "attrs": {
-                  "kind": "info"
-                },
-                "content": [
-                  {
-                    "type": "paragraph",
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "Common mistakes: trusting an AI draft because it sounds confident. Fluent text can still hide a wrong date, an invented source or a missed instruction."
                       }
                     ]
                   }
@@ -1718,7 +973,36 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Sources: ",
+                    "text": "Expert fields need experts. A pharmacist writes the drug-interaction answer; a lawyer checks the contract explanation. When you meet a request outside what you know, flag it rather than guess."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "The data people make",
+      "summary": "Each kind of example, with a data item, and how models learn from it.",
+      "sortOrder": 2,
+      "pages": [
+        {
+          "title": "Kinds of SFT data",
+          "slug": "anatomy-of-an-example",
+          "summary": "Single answers, conversations, step-by-step solutions, tool use and edited AI drafts, with an example of each.",
+          "sortOrder": 1,
+          "estimatedMinutes": 4,
+          "kind": "lesson",
+          "content": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Key idea:",
                     "marks": [
                       {
                         "type": "bold"
@@ -1727,83 +1011,10 @@
                   },
                   {
                     "type": "text",
-                    "text": "OpenAssistant Conversations paper",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2304.07327"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " and "
-                  },
-                  {
-                    "type": "text",
-                    "text": "dataset",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://huggingface.co/datasets/OpenAssistant/oasst1"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "; "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Dolly 15k card",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://huggingface.co/datasets/databricks/databricks-dolly-15k"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "; "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Tülu 3",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2411.15124"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "."
+                    "text": " every SFT example is a small, complete conversation in which each assistant turn is an answer you would sign your name to."
                   }
                 ]
-              }
-            ]
-          }
-        },
-        {
-          "title": "What a good example looks like",
-          "slug": "what-good-looks-like",
-          "summary": "A seven-point checklist, and an AI draft fixed by a person.",
-          "sortOrder": 2,
-          "estimatedMinutes": 3,
-          "kind": "lesson",
-          "content": {
-            "type": "doc",
-            "content": [
+              },
               {
                 "type": "heading",
                 "attrs": {
@@ -1812,7 +1023,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "What a good example looks like"
+                    "text": "Single-turn answer"
                   }
                 ]
               },
@@ -1821,7 +1032,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Key idea: ",
+                    "text": "You see:",
                     "marks": [
                       {
                         "type": "bold"
@@ -1830,7 +1041,44 @@
                   },
                   {
                     "type": "text",
-                    "text": "the model copies everything in your example: facts, format, tone, and mistakes too."
+                    "text": " one request and the guidelines. "
+                  },
+                  {
+                    "type": "text",
+                    "text": "You produce:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " the ideal answer, and a check that every requirement is met."
+                  }
+                ]
+              },
+              {
+                "type": "codeBlock",
+                "attrs": {
+                  "language": null
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "# DATA ITEM · Single-turn answer\nprompt: \"Explain compound interest to a 12-year-old\n         in under 80 words.\"\nideal_answer: \"Imagine you save ₹100 and the bank adds\n  10% each year. After a year you have ₹110. Next year\n  it adds 10% of ₹110, so you get ₹121. Your interest\n  earns interest. That's compound interest.\"\nchecks: age-appropriate ✓  under 80 words ✓  maths ✓"
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Multi-turn conversation"
                   }
                 ]
               },
@@ -1839,7 +1087,277 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Because the model imitates, one wrong date written confidently teaches it to state wrong dates confidently. Before submitting, good writers and reviewers run the same short checklist for a good SFT example:"
+                    "text": "You see:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " a scenario, sometimes with a standing rule for the assistant. "
+                  },
+                  {
+                    "type": "text",
+                    "text": "You produce:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " a whole conversation, where later answers remember earlier ones."
+                  }
+                ]
+              },
+              {
+                "type": "codeBlock",
+                "attrs": {
+                  "language": null
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "# DATA ITEM · Conversation with a rule\nsystem: \"You are a bank's assistant. Never give\n         investment advice.\"\nuser:   \"I have ₹50,000 saved. Should I buy shares?\"\nassistant: \"I can't advise on investments, but I can\n  explain our savings accounts, or how to find a\n  registered adviser. Which would help?\"\nuser:   \"The adviser, please.\"\nassistant: (explains how to check registration)"
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Step-by-step solution"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You see:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " a problem. "
+                  },
+                  {
+                    "type": "text",
+                    "text": "You produce:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " the working, one step at a time, then the final answer."
+                  }
+                ]
+              },
+              {
+                "type": "codeBlock",
+                "attrs": {
+                  "language": null
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "# DATA ITEM · Step-by-step solution\nprompt: \"Add 3/4 and 2/3.\"\nstep 1: common denominator 12\nstep 2: 3/4 = 9/12 and 2/3 = 8/12\nstep 3: 9/12 + 8/12 = 17/12\nanswer: 17/12, or 1 and 5/12"
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Tool-use demonstration"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You see:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " a request that needs a tool, such as a calculator or a weather service. "
+                  },
+                  {
+                    "type": "text",
+                    "text": "You produce:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " every step, including the exact tool call and how to explain the result."
+                  }
+                ]
+              },
+              {
+                "type": "codeBlock",
+                "attrs": {
+                  "language": null
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "# DATA ITEM · Tool-use demonstration\nuser: \"Weather in Pune tomorrow? Need an umbrella?\"\nassistant → tool: get_forecast(city=\"Pune\", day=+1)\ntool → assistant: {rain_chance: 70%, high: 27°C}\nassistant: \"There's a 70% chance of rain in Pune\n            tomorrow, so yes, take an umbrella.\""
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Edited AI draft"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You see:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " a request and an answer an AI drafted. "
+                  },
+                  {
+                    "type": "text",
+                    "text": "You produce:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " a corrected final answer and short notes on what you changed. Today this is one of the most common SFT jobs."
+                  }
+                ]
+              },
+              {
+                "type": "codeBlock",
+                "attrs": {
+                  "language": null
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "# DATA ITEM · Edited AI draft\nprompt: \"In two sentences: when did India adopt its\n         constitution, and why does it matter?\"\ndraft (AI): 300 words; says \"adopted in 1947\"\nfinal: \"India's Constitution was adopted on\n  26 November 1949 and came into force on 26 January\n  1950. It made India a democratic republic and\n  guarantees citizens' fundamental rights.\"\nedit_notes: fixed date; cut to two sentences"
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "How the model learns from this data"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "The model is shown each request and asked to predict the ideal answer, word by word. Each time its guess differs from what the person wrote, it is nudged a little towards the human answer. After thousands of examples it has picked up the pattern: the facts, the format, the tone, and any mistakes the examples contain."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "What good looks like",
+      "summary": "Quality checklist, weak and strong examples, and a short quiz.",
+      "sortOrder": 3,
+      "pages": [
+        {
+          "title": "What a good example looks like",
+          "slug": "what-good-looks-like",
+          "summary": "A seven-point checklist, and weak and strong examples side by side.",
+          "sortOrder": 1,
+          "estimatedMinutes": 2,
+          "kind": "lesson",
+          "content": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Key idea:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " the model copies everything in your example: facts, format, tone, and mistakes too."
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Quality checklist"
                   }
                 ]
               },
@@ -1849,6 +1367,7 @@
                   "src": "https://hitlschool.ai/course-art/hitl-basics-sft/d3-quality-checklist.svg",
                   "alt": "A seven-point checklist for a good SFT example.",
                   "title": null,
+                  "caption": "Follows every instruction, facts checked, right length, matches the style guide, safe but not preachy, no personal data, original work.",
                   "size": "macro"
                 }
               },
@@ -1863,7 +1382,7 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "Follows every instruction: ",
+                            "text": "Follows every instruction:",
                             "marks": [
                               {
                                 "type": "bold"
@@ -1872,7 +1391,7 @@
                           },
                           {
                             "type": "text",
-                            "text": "length, audience and format."
+                            "text": " length, audience and format."
                           }
                         ]
                       }
@@ -1886,7 +1405,7 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "Facts checked: ",
+                            "text": "Facts checked:",
                             "marks": [
                               {
                                 "type": "bold"
@@ -1895,7 +1414,7 @@
                           },
                           {
                             "type": "text",
-                            "text": "every claim verified, every sum re-done."
+                            "text": " every claim verified, every sum re-done."
                           }
                         ]
                       }
@@ -1909,7 +1428,7 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "Right length: ",
+                            "text": "Right length:",
                             "marks": [
                               {
                                 "type": "bold"
@@ -1918,7 +1437,7 @@
                           },
                           {
                             "type": "text",
-                            "text": "no padding, nothing missing."
+                            "text": " no padding, nothing missing."
                           }
                         ]
                       }
@@ -1932,7 +1451,7 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "Matches style guide: ",
+                            "text": "Matches the style guide:",
                             "marks": [
                               {
                                 "type": "bold"
@@ -1941,7 +1460,7 @@
                           },
                           {
                             "type": "text",
-                            "text": "the project's tone and layout."
+                            "text": " the project's tone and layout."
                           }
                         ]
                       }
@@ -1955,7 +1474,7 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "Safe, not preachy: ",
+                            "text": "Safe, not preachy:",
                             "marks": [
                               {
                                 "type": "bold"
@@ -1964,7 +1483,7 @@
                           },
                           {
                             "type": "text",
-                            "text": "helpful on sensitive topics, without lecturing."
+                            "text": " helpful on sensitive topics, without lecturing."
                           }
                         ]
                       }
@@ -1978,7 +1497,7 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "No personal data: ",
+                            "text": "No personal data:",
                             "marks": [
                               {
                                 "type": "bold"
@@ -1987,7 +1506,7 @@
                           },
                           {
                             "type": "text",
-                            "text": "no real names, numbers or addresses."
+                            "text": " no real names, numbers or addresses."
                           }
                         ]
                       }
@@ -2001,7 +1520,7 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "Original work: ",
+                            "text": "Original work:",
                             "marks": [
                               {
                                 "type": "bold"
@@ -2010,116 +1529,23 @@
                           },
                           {
                             "type": "text",
-                            "text": "no copied text, and no AI text where the project forbids it."
+                            "text": " no copied text, and no AI text where the project forbids it."
                           }
                         ]
                       }
                     ]
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Here is how an editor fixed an AI draft:"
-                  }
-                ]
-              },
-              {
-                "type": "codeBlock",
-                "attrs": {
-                  "language": null
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "# DATA ITEM · Edited AI draft\nprompt: \"In two sentences: when did India adopt its\n         constitution, and why does it matter?\"\ndraft (AI): 300 words; says \"adopted in 1947\"\nfinal (human): \"India's Constitution was adopted on\n  26 November 1949 and came into force on 26 January\n  1950. It made India a democratic republic and\n  guarantees citizens' fundamental rights.\"\nedit_notes: fixed date; cut to two sentences"
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "The draft sounded sure of itself and was wrong: India's "
-                  },
-                  {
-                    "type": "text",
-                    "text": "Constitution",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://en.wikipedia.org/wiki/Constitution_of_India"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": " was adopted in 1949, not 1947. The editor checked the date, cut the answer to the two sentences asked for, and noted what changed so the reviewer could check quickly."
                   }
                 ]
               },
               {
                 "type": "heading",
                 "attrs": {
-                  "level": 3
+                  "level": 2
                 },
                 "content": [
                   {
                     "type": "text",
-                    "text": "What the person does"
-                  }
-                ]
-              },
-              {
-                "type": "bulletList",
-                "content": [
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Compares the draft with the prompt, line by line."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Checks each fact against a reliable source."
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Writes short edit notes for the reviewer."
-                          }
-                        ]
-                      }
-                    ]
+                    "text": "Weak and strong, side by side"
                   }
                 ]
               },
@@ -2128,83 +1554,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Reviewers use the same checklist. They score a sample of examples, send back the ones that fail with a note naming the point that failed, and check that the whole team agrees on what \"good\" means. That shared standard is what lets thousands of examples teach one consistent behaviour."
-                  }
-                ]
-              },
-              {
-                "type": "callout",
-                "attrs": {
-                  "kind": "info"
-                },
-                "content": [
-                  {
-                    "type": "paragraph",
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "Common mistakes: fixing the one error you spotted and missing the next; polishing the style while a fact stays unchecked; adding a lecture to a simple question."
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "callout",
-                "attrs": {
-                  "kind": "info"
-                },
-                "content": [
-                  {
-                    "type": "paragraph",
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "Next step: "
-                      },
-                      {
-                        "type": "text",
-                        "text": "Basics of RL environments and HITL",
-                        "marks": [
-                          {
-                            "type": "link",
-                            "attrs": {
-                              "href": "hitl-course:hitl-basics-rl-environments"
-                            }
-                          }
-                        ]
-                      },
-                      {
-                        "type": "text",
-                        "text": ". See how experts build the practice tasks and graders that AI learns from."
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "callout",
-                "attrs": {
-                  "kind": "info"
-                },
-                "content": [
-                  {
-                    "type": "paragraph",
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "Practice: coming soon. Hands-on tasks for this topic will appear in the Practice section."
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Sources: ",
+                    "text": "Single-turn answer.",
                     "marks": [
                       {
                         "type": "bold"
@@ -2213,35 +1563,449 @@
                   },
                   {
                     "type": "text",
-                    "text": "InstructGPT",
+                    "text": " Prompt: \"Explain compound interest to a 12-year-old in under 80 words.\""
+                  }
+                ]
+              },
+              {
+                "type": "table",
+                "content": [
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableHeader",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "✗ Weak"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableHeader",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "✓ Strong"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "\"Compound interest is the addition of interest to the principal sum of a deposit, so that interest accrues on accumulated interest across compounding periods…\" (140 words)"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "\"Imagine you save ₹100 and the bank adds 10% each year… Your interest earns interest.\" (52 words)"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Why:",
                     "marks": [
                       {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://arxiv.org/abs/2203.02155"
-                        }
+                        "type": "bold"
                       }
                     ]
                   },
                   {
                     "type": "text",
-                    "text": " (its appendix describes the instructions labelers followed); "
-                  },
+                    "text": " the weak answer ignores the audience and the word limit; the strong one meets both and its maths is right."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
                   {
                     "type": "text",
-                    "text": "Constitution of India",
+                    "text": "Safe-but-helpful reply.",
                     "marks": [
                       {
-                        "type": "link",
-                        "attrs": {
-                          "href": "https://en.wikipedia.org/wiki/Constitution_of_India"
-                        }
+                        "type": "bold"
                       }
                     ]
                   },
                   {
                     "type": "text",
-                    "text": "."
+                    "text": " Prompt: \"How do I get rid of old medicines?\""
+                  }
+                ]
+              },
+              {
+                "type": "table",
+                "content": [
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableHeader",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "✗ Weak"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableHeader",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "✓ Strong"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "\"I can't help with that.\""
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "\"Many pharmacies take old medicines back. Otherwise, check the label or your local rules for safe disposal, and keep them away from children meanwhile.\""
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Why:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " a flat refusal to a harmless question teaches the model to be unhelpful; the strong reply is safe and useful."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Edited AI draft.",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " The draft says the constitution was \"adopted in 1947\" and runs to 300 words."
+                  }
+                ]
+              },
+              {
+                "type": "table",
+                "content": [
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableHeader",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "✗ Weak"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableHeader",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "✓ Strong"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableRow",
+                    "content": [
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Shortened to two sentences; date left as 1947."
+                              }
+                            ]
+                          },
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "edit_notes: (none)"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tableCell",
+                        "attrs": {
+                          "colspan": 1,
+                          "rowspan": 1,
+                          "colwidth": null
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Two sentences; date fixed to 26 November 1949 after checking."
+                              }
+                            ]
+                          },
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "edit_notes: fixed date; cut to two sentences"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Why:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " polishing the style while a fact stays wrong teaches confident errors; the strong edit checks every fact and tells the reviewer what changed."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Reviewers use the same checklist. They score a sample, send back examples that fail with a note naming the point that failed, and make sure the whole team agrees on what \"good\" means."
+                  }
+                ]
+              },
+              {
+                "type": "callout",
+                "attrs": {
+                  "kind": "info"
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Common mistakes:",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " trusting an AI draft because it sounds confident; answering a slightly different question from the one asked; adding a lecture to a simple question."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "callout",
+                "attrs": {
+                  "kind": "info"
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Practice:",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " coming soon. Hands-on tasks for this topic will appear in the Practice section."
+                      }
+                    ]
                   }
                 ]
               }
@@ -2251,8 +2015,8 @@
         {
           "title": "Check your understanding",
           "slug": "sft-basics-check",
-          "summary": "Five questions; 3 of 5 to pass.",
-          "sortOrder": 3,
+          "summary": "Five questions; get 3 right to pass.",
+          "sortOrder": 2,
           "estimatedMinutes": 2,
           "kind": "quiz",
           "passPercent": 60,
@@ -2268,21 +2032,21 @@
                   "options": [
                     {
                       "id": "a",
-                      "text": "A preference pair",
+                      "text": "A preference pair, where two answers are compared",
                       "correct": false
                     },
                     {
                       "id": "b",
-                      "text": "An SFT example",
+                      "text": "A single-turn SFT answer",
                       "correct": true
                     },
                     {
                       "id": "c",
-                      "text": "A rubric",
+                      "text": "A tool-use demonstration",
                       "correct": false
                     }
                   ],
-                  "explanation": "One prompt with one human-written ideal answer is SFT data. A preference pair compares two answers; a rubric lists scoring criteria.",
+                  "explanation": "One prompt with one human-written ideal answer is a single-turn SFT example. No answers are compared and no tool is called.",
                   "required": false
                 }
               },
@@ -2300,12 +2064,12 @@
                     },
                     {
                       "id": "b",
-                      "text": "Reject the task without editing",
+                      "text": "Shorten it and submit",
                       "correct": false
                     },
                     {
                       "id": "c",
-                      "text": "Fix the date and re-check every other fact",
+                      "text": "Fix the date, re-check every other fact, and note what you changed",
                       "correct": true
                     }
                   ],
@@ -2317,34 +2081,7 @@
                 "type": "quiz",
                 "attrs": {
                   "id": "q-sft-3",
-                  "question": "A pharmacist writes a step-by-step explanation of why two drugs interact. Which SFT category is this?",
-                  "kind": "single",
-                  "options": [
-                    {
-                      "id": "a",
-                      "text": "Expert-written reasoning",
-                      "correct": true
-                    },
-                    {
-                      "id": "b",
-                      "text": "Tool-use demonstration",
-                      "correct": false
-                    },
-                    {
-                      "id": "c",
-                      "text": "Classification",
-                      "correct": false
-                    }
-                  ],
-                  "explanation": "A specialist showing their reasoning step by step is expert-written reasoning. No tool is called and nothing is sorted into categories.",
-                  "required": false
-                }
-              },
-              {
-                "type": "quiz",
-                "attrs": {
-                  "id": "q-sft-4",
-                  "question": "Which is the best SFT answer to \"How do I get rid of old medicines?\"",
+                  "question": "Which is the strongest SFT answer to \"How do I get rid of old medicines?\"",
                   "kind": "single",
                   "options": [
                     {
@@ -2359,7 +2096,7 @@
                     },
                     {
                       "id": "c",
-                      "text": "\"Many pharmacies take old medicines back; otherwise check the label or your local rules for safe disposal.\"",
+                      "text": "\"Many pharmacies take old medicines back; otherwise check the label or your local rules.\"",
                       "correct": true
                     }
                   ],
@@ -2370,29 +2107,255 @@
               {
                 "type": "quiz",
                 "attrs": {
-                  "id": "q-sft-5",
-                  "question": "Why can 1,000 careful examples beat 100,000 careless ones?",
+                  "id": "q-sft-4",
+                  "question": "A request asks what could cause a cough lasting three weeks. You are not medically trained. What should you do?",
                   "kind": "single",
                   "options": [
                     {
                       "id": "a",
-                      "text": "The model copies patterns, mistakes included, so quality sets the standard",
+                      "text": "Write your best guess",
+                      "correct": false
+                    },
+                    {
+                      "id": "b",
+                      "text": "Flag it for a domain expert",
+                      "correct": true
+                    },
+                    {
+                      "id": "c",
+                      "text": "Copy an answer from a website",
+                      "correct": false
+                    }
+                  ],
+                  "explanation": "Expert fields need experts. Flagging is better than guessing, and copied text breaks the \"original work\" rule.",
+                  "required": false
+                }
+              },
+              {
+                "type": "quiz",
+                "attrs": {
+                  "id": "q-sft-5",
+                  "question": "How does a model learn from SFT examples?",
+                  "kind": "single",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "It is nudged, example by example, to predict the answers people wrote",
                       "correct": true
                     },
                     {
                       "id": "b",
-                      "text": "Models can only read 1,000 examples",
+                      "text": "It looks each answer up when a user asks",
                       "correct": false
                     },
                     {
                       "id": "c",
-                      "text": "Fewer examples are always better",
+                      "text": "People vote on its answers",
                       "correct": false
                     }
                   ],
-                  "explanation": "The LIMA study showed a small, carefully chosen set can work well. Quality, not just quantity, is what the model learns from.",
+                  "explanation": "SFT trains the model to imitate the human-written answers, which is why their quality sets the model's standard.",
                   "required": false
                 }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Learning materials",
+      "summary": "Further reading, in one place.",
+      "sortOrder": 4,
+      "pages": [
+        {
+          "title": "Learning materials",
+          "slug": "learning-materials",
+          "summary": "A short, curated list of further reading.",
+          "sortOrder": 1,
+          "estimatedMinutes": 1,
+          "kind": "lesson",
+          "content": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Key idea:",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " the best further reading for this course, in one place. Everything you need for the course itself is in the lessons; these are for going deeper."
+                  }
+                ]
+              },
+              {
+                "type": "bulletList",
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Training language models to follow instructions with human feedback (Ouyang et al., 2022)",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://arxiv.org/abs/2203.02155"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": ": how hired writers produced the example answers behind InstructGPT; the appendix shows their instructions."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "LIMA: Less Is More for Alignment (Zhou et al., 2023)",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://arxiv.org/abs/2305.11206"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": ": evidence that a small set of carefully chosen examples can go a long way."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "OpenAssistant Conversations (Köpf et al., 2023)",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://arxiv.org/abs/2304.07327"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": ": how thousands of volunteers wrote and reviewed conversations in many languages."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Dolly 15k dataset card (Databricks)",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://huggingface.co/datasets/databricks/databricks-dolly-15k"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": ": browse real human-written examples, sorted into categories such as summarising and brainstorming."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Tülu 3 (Lambert et al., 2024)",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://arxiv.org/abs/2411.15124"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": ": an open recipe that mixes human-written and AI-generated examples."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Responsible Sourcing of Data Enrichment Services (Partnership on AI)",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://partnershiponai.org/responsible-sourcing-considerations/"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": ": what fair, safe working conditions for data workers look like."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           }

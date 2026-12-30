@@ -1,33 +1,28 @@
-# Credits: Basics of SFT and HITL (`hitl-basics-sft`)
+# Basics of SFT and HITL (hitl-basics-sft): credits and sources
 
-## Photo
+## Images
 
-| File | Used as | Title | Author | Licence | Source | Changes |
-|---|---|---|---|---|---|---|
-| `assets/cover.jpg` | Course cover (`thumbnailUrl`) | *A trainer instructing a data annotator on how to label images* | Nacho Kamenov & Humans in the Loop (Commons credit field: BBC, Better Images of AI) | CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ | https://commons.wikimedia.org/wiki/File:A_trainer_instructing_a_data_annotator_on_how_to_label_images_by_Nacho_Kamenov_%26_Humans_in_the_Loop.jpg | Original 3543×2362 resized to 1400 px wide and cropped to 1400×788 (top offset 50 px), JPEG quality 80, metadata stripped |
+Every image in this course is an original illustration made for HITL School (own work): no photographs, no real people, and no other organisation's logos or branding.
 
-- **Attribution in the course** (last paragraph of page 1.1, using the Better Images of AI pattern): "Cover photo: Nacho Kamenov & Humans in the Loop / Better Images of AI / *A trainer instructing a data annotator on how to label images* / CC-BY 4.0. Cropped and resized. Source: Wikimedia Commons." Links point to betterimagesofai.org, the CC BY 4.0 deed and the Commons file page.
-- The licence was checked through the Commons API `extmetadata` on 2026-12-30: LicenseShortName "CC BY 4.0", AttributionRequired true, no Restrictions. The raw API response is in `licences/cover.commons-api.json`.
-- About the photo: it is a staged image made for Better Images of AI to show data annotation work. It is the stated exception to the "no identifiable person" rule (outline v3 §A2). It is used only to show annotation work in general.
-- This course has no in-page photo (outline v3 §A3).
+| File | What |
+|---|---|
+| `cover.svg` | Course cover (original illustration) |
+| `d1-example-to-behaviour.svg` | Original diagram |
+| `d2-assembly-line.svg` | Original diagram |
+| `d3-quality-checklist.svg` | Original diagram |
 
-## Original diagrams (own work, HITL School; no attribution needed)
+## Learning materials (the course's only outbound links, on its last page)
 
-| File | Layout | Page | Size in page |
-|---|---|---|---|
-| `assets/series-map.svg` | portrait 720×960 | 1.1 | macro |
-| `assets/d1-example-to-behaviour.svg` | landscape 960×540 | 1.1 | full |
-| `assets/d2-assembly-line.svg` | portrait 720×1080 | 2.1 (with caption) | macro |
-| `assets/d3-quality-checklist.svg` | portrait 720×960 | 2.2 | macro |
+- Training language models to follow instructions with human feedback (Ouyang et al., 2022): https://arxiv.org/abs/2203.02155
+- LIMA: Less Is More for Alignment (Zhou et al., 2023): https://arxiv.org/abs/2305.11206
+- OpenAssistant Conversations (Köpf et al., 2023): https://arxiv.org/abs/2304.07327
+- Dolly 15k dataset card (Databricks): https://huggingface.co/datasets/databricks/databricks-dolly-15k
+- Tülu 3 (Lambert et al., 2024): https://arxiv.org/abs/2411.15124
+- Responsible Sourcing of Data Enrichment Services (Partnership on AI): https://partnershiponai.org/responsible-sourcing-considerations/
 
-All four diagrams:
-- use the system font stack and have a `<title>`;
-- contain no script, `foreignObject` or external href;
-- are each under 7 KB;
-- meet the minimum font size (viewBox width ÷ font size ≤ 26);
-- have 25 words or fewer each.
+## Background sources (for authors; not cited inside lessons)
 
-## Sources cited in the course
+Lessons state facts in plain, durable words without inline citations or precise statistics. The sources the earlier version cited, kept here so facts can be re-checked:
 
 - LIMA, https://arxiv.org/abs/2305.11206: 1,000 curated prompts and responses.
 - InstructGPT, https://arxiv.org/abs/2203.02155: labeler-written demonstrations; the appendix has the labeler instructions.
