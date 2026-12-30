@@ -2,11 +2,11 @@ WEBVTT
 
 1
 00:00.000 --> 00:05.000
-Frame 0: the annotator paints over the red mug with a brush. The mask covers its pixels, and a little spills past the edges.
+Frame 0: the annotator paints over the grey mug with a brush. The mask covers its pixels, and a little spills past the edges.
 
 2
 00:05.000 --> 00:09.000
-With the eraser they remove the spill, so the mask follows the mug’s outline exactly, handle included.
+With the eraser they remove the spill, so the mask, shown with a dark outline, follows the mug’s edge exactly, handle included.
 
 3
 00:09.000 --> 00:13.500
