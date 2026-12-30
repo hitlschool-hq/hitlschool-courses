@@ -1,0 +1,24 @@
+{
+  "slug": "ai-trainer",
+  "name": "AI Trainer",
+  "summary": "Five short beginner courses on the human work that trains AI: giving feedback on answers, writing examples, building practice worlds for agents, and helping robots and audio models learn. Each course also stands on its own; finish all five to complete the specialisation.",
+  "domain": "ai-training",
+  "level": "beginner",
+  "format": "Text",
+  "thumbnailUrl": "https://hitlschool.ai/course-art/specialisations/ai-trainer/cover.svg",
+  "certificateLabel": "AI Trainer specialisation",
+  "objectives": [
+    "Explain where human judgement and human-made data enter AI training",
+    "Recognise the main kinds of AI training work: feedback, examples, environments, physical and audio data",
+    "Tell weak work from strong work with a quality checklist in each area",
+    "Describe, without maths, how models learn from the data people make"
+  ],
+  "companies": [],
+  "coursePublicIds": [
+    "hitl-course:hitl-basics-rlhf",
+    "hitl-course:hitl-basics-sft",
+    "hitl-course:hitl-basics-rl-environments",
+    "hitl-course:hitl-basics-physical-ai",
+    "hitl-course:hitl-basics-audio-ai"
+  ]
+}

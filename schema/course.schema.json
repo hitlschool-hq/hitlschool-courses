@@ -25,7 +25,7 @@
     "companies": { "type": "array", "items": { "type": "string" } },
     "roles": { "type": "array", "items": { "type": "string" } },
     "educationTags": { "type": "array", "items": { "type": "string" } },
-    "status": { "const": "published" },
+    "status": { "enum": ["published", "archived"] },
     "chapters": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/chapter" } }
   },
   "$defs": {

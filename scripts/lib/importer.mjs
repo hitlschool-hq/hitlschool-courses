@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { leftoverCourseLinks, resolveCourseLinks, rewriteArt } from './content.mjs'
+import { specialisationBody, specialisationDiffers } from './specialisations.mjs'
 
 export class ImportError extends Error {
   constructor(message, details = []) {
@@ -107,12 +108,18 @@ export async function ensureDomains(api, config, { dryRun = false } = {}) {
   return actions
 }
 
-export async function indexCourses(api) {
-  const rows = await listAll(api, '/courses?sortBy=updatedAt&sortOrder=desc', 'courses')
+export const listCourses = (api) => listAll(api, '/courses?sortBy=updatedAt&sortOrder=desc', 'courses')
+export const listSpecialisations = (api) => listAll(api, '/specialisations', 'specialisations')
+
+export async function indexCourses(api, { rows = null } = {}) {
+  rows ??= await listCourses(api)
   const bySlug = new Map()
   for (const row of rows) if (row.slug) bySlug.set(row.slug, { publicId: row.publicId ?? row.id, updatedAt: row.updatedAt, status: row.status, title: row.title })
   return bySlug
 }
+
+/** A course.json with "status": "archived" is kept in the repo but must stay archived everywhere (never published). */
+export const isArchivedPackage = (pkg) => pkg.course?.status === 'archived'
 
 // ---------------------------------------------------------------- the import
 
@@ -125,24 +132,37 @@ export async function indexCourses(api) {
  * @param {object} o.domains        domains.json
  * @param {object} o.state          state store ({ read, write })
  * @param {boolean} [o.dryRun]
- * @param {boolean} [o.force]
+ * @param {boolean} [o.force]          overwrite Manager edits (never re-publishes an archived package)
+ * @param {{slug:string, dir:string, spec:object}[]} [o.specialisations]   specialisations/<slug>/ packages
+ * @param {boolean} [o.archiveOthers]      archive every published course / specialisation this repo does not publish
+ * @param {Set<string>} [o.keepCourses]    course slugs this repo publishes (default: the active o.packages)
+ * @param {Set<string>} [o.keepSpecialisations]
  * @param {typeof fetch} [o.fetchImpl]   used for the art HEAD check
  * @param {(line:string)=>void} [o.log]
  */
 export async function runImport(o) {
   const log = o.log ?? ((line) => console.log(line))
-  const report = { domains: [], courses: [], warnings: [], errors: [] }
+  const report = { domains: [], courses: [], specialisations: [], archived: [], warnings: [], errors: [] }
+  const specs = o.specialisations ?? []
+  const archivedPkgs = o.packages.filter(isArchivedPackage)
+  const active = o.packages.filter((p) => !isArchivedPackage(p))
 
   // 1. Art URLs for this environment (+ ?v=hash), and the blocking HEAD check. Nothing is written before this passes.
   const prepared = []
   const artErrors = []
-  for (const pkg of o.packages) {
+  for (const pkg of active) {
     const { course, urls, errors } = rewriteArt(pkg.course, { origin: o.artOrigin, coursesDir: o.coursesDir })
     artErrors.push(...errors.map((e) => `${pkg.slug}: ${e}`))
     prepared.push({ slug: pkg.slug, course, urls })
   }
+  const specUrls = []
+  for (const spec of specs) {
+    const { error, url } = specialisationBody(spec, { artOrigin: o.artOrigin, publicIds: new Map() })
+    if (error) artErrors.push(`specialisation ${spec.slug}: ${error}`)
+    else specUrls.push(url)
+  }
   if (artErrors.length) throw new ImportError('Course art problems (nothing was written)', artErrors)
-  const allUrls = [...new Set(prepared.flatMap((p) => p.urls))]
+  const allUrls = [...new Set([...prepared.flatMap((p) => p.urls), ...specUrls])]
   log(`Checking ${allUrls.length} image URL(s) on ${o.artOrigin} …`)
   const failures = await checkImages(allUrls, { fetchImpl: o.fetchImpl })
   if (failures.length) {
@@ -155,6 +175,9 @@ export async function runImport(o) {
   if (!o.api) {
     log('Offline dry run (no token): art is live; skipping domain and course checks.')
     for (const p of prepared) report.courses.push({ slug: p.slug, action: 'unknown (offline)' })
+    for (const p of archivedPkgs) report.courses.push({ slug: p.slug, action: 'kept archived (offline: not checked)' })
+    for (const spec of specs) report.specialisations.push({ slug: spec.slug, action: 'unknown (offline)' })
+    if (o.archiveOthers) report.warnings.push('--archive-others needs a token to list the server; nothing to plan offline')
     return report
   }
 
@@ -162,7 +185,8 @@ export async function runImport(o) {
   report.domains = await ensureDomains(o.api, o.domains, { dryRun: o.dryRun })
 
   // 3. Existing courses, and the "changed in Manager since the last import" guard.
-  const index = await indexCourses(o.api)
+  const courseRows = await listCourses(o.api)
+  const index = await indexCourses(o.api, { rows: courseRows })
   const state = o.state.read()
   const conflicts = []
   for (const p of prepared) {
@@ -177,7 +201,9 @@ export async function runImport(o) {
   }
   report.warnings.push(...conflicts.map((c) => `${c}; overwriting (--force)`))
 
-  const publicIds = new Map([...index].map(([slug, row]) => [slug, row.publicId]))
+  // Links never point at an archived course (on the server or in this repo): they are removed, text kept.
+  const archivedSlugs = new Set(archivedPkgs.map((p) => p.slug))
+  const publicIds = new Map([...index].filter(([slug, row]) => row.status !== 'archived' && !archivedSlugs.has(slug)).map(([slug, row]) => [slug, row.publicId]))
   const inRun = new Set(prepared.map((p) => p.slug))
 
   async function upsert(p, { pass }) {
@@ -234,7 +260,101 @@ export async function runImport(o) {
       report.errors.push(describe(p.slug, error))
     }
   }
+
+  // 5. Packages marked "status": "archived": archive the server copy if it is live; never publish or create them.
+  for (const p of archivedPkgs) {
+    const server = index.get(p.slug)
+    const entry = { slug: p.slug, action: 'not on the server (archived in this repo; not created)', publicId: server?.publicId ?? null }
+    report.courses.push(entry)
+    if (!server) continue
+    if (server.status === 'archived') { entry.action = 'archived (unchanged)'; continue }
+    entry.action = o.dryRun ? 'would be archived (archived in this repo)' : 'archived (archived in this repo)'
+    if (o.dryRun) continue
+    try {
+      await o.api.post(`/courses/${encodeURIComponent(server.publicId)}/archive`)
+      server.status = 'archived'
+      const row = courseRows.find((r) => (r.publicId ?? r.id) === server.publicId)
+      if (row) row.status = 'archived'
+    } catch (error) {
+      entry.action = 'archive failed'
+      report.errors.push(describe(p.slug, error))
+    }
+  }
+
+  // 6. Specialisations (after the courses, whose public ids they need), then 7. --archive-others.
+  if (specs.length) {
+    if (report.errors.length) report.errors.push('specialisations skipped: fix the course errors above first')
+    else await importSpecialisations(o, { specs, publicIds, state, report })
+  }
+  if (o.archiveOthers) {
+    if (report.errors.length) report.errors.push('--archive-others skipped: nothing is archived while the import has errors')
+    else await archiveOthers(o, { courseRows, active, report })
+  }
   return report
+}
+
+async function importSpecialisations(o, { specs, publicIds, state, report }) {
+  state.specialisations ??= {}
+  const server = new Map((await listSpecialisations(o.api)).map((row) => [row.slug, row]))
+  for (const spec of specs) {
+    try {
+      const { body, missing, error } = specialisationBody(spec, { artOrigin: o.artOrigin, publicIds })
+      if (error) throw new ImportError(error)
+      if (missing.length) throw new ImportError('courses not found on the server, or archived (a specialisation holds published courses only)', missing)
+      const existing = server.get(spec.slug)
+      const differs = existing ? specialisationDiffers(existing, body) : []
+      const last = state.specialisations[spec.slug]
+      if (existing && differs.length && last && last.publicId === existing.publicId
+        && Date.parse(existing.updatedAt) > Date.parse(last.updatedAt) + 1000) {
+        if (!o.force) throw new ImportError(`was changed in the Manager after the last import (${differs.join(', ')}). This repository is the source of truth: re-run with --force to overwrite.`)
+        report.warnings.push(`specialisation ${spec.slug} was changed in the Manager; overwriting (--force)`)
+      }
+      const action = !existing ? 'created' : differs.length ? 'updated' : existing.status !== 'published' ? 'published' : 'unchanged'
+      const entry = { slug: spec.slug, action: o.dryRun && action !== 'unchanged' ? `would be ${action}` : action, publicId: existing?.publicId ?? null, changed: differs }
+      report.specialisations.push(entry)
+      if (o.dryRun || action === 'unchanged') continue
+      let id = existing?.publicId
+      if (!existing) id = (await o.api.post('/specialisations', body)).specialisation.publicId
+      else if (differs.length) await o.api.put(`/specialisations/${encodeURIComponent(id)}`, body)
+      const saved = (await o.api.post(`/specialisations/${encodeURIComponent(id)}/publish`)).specialisation
+      entry.publicId = saved.publicId ?? id
+      state.specialisations[spec.slug] = { publicId: entry.publicId, updatedAt: saved.updatedAt }
+      o.state.write(state)
+    } catch (error) {
+      report.errors.push(describe(`specialisation ${spec.slug}`, error))
+      if (error.status === 401 || error.status === 403) break
+    }
+  }
+}
+
+/**
+ * Archive (never delete) every published course and specialisation this repository does not publish, so learners
+ * see only what it publishes. Drafts are left alone (learners cannot see them).
+ */
+async function archiveOthers(o, { courseRows, active, report }) {
+  const keepCourses = o.keepCourses ?? new Set(active.map((p) => p.slug))
+  const keepSpecs = o.keepSpecialisations ?? new Set((o.specialisations ?? []).map((s) => s.slug))
+  const targets = [
+    ...courseRows.filter((row) => row.status === 'published' && !keepCourses.has(row.slug))
+      .map((row) => ({ kind: 'course', slug: row.slug || '(no slug)', title: row.title ?? '', publicId: row.publicId ?? row.id, path: 'courses' })),
+    ...(await listSpecialisations(o.api)).filter((row) => row.status === 'published' && !keepSpecs.has(row.slug))
+      .map((row) => ({ kind: 'specialisation', slug: row.slug, title: row.name ?? '', publicId: row.publicId ?? row.id, path: 'specialisations' })),
+  ]
+  for (const t of targets) {
+    const entry = { kind: t.kind, slug: t.slug, title: t.title, publicId: t.publicId, action: o.dryRun ? 'would be archived' : 'archived' }
+    report.archived.push(entry)
+    if (o.dryRun) continue
+    try {
+      await o.api.post(`/${t.path}/${encodeURIComponent(t.publicId)}/archive`)
+    } catch (error) {
+      entry.action = 'archive failed'
+      report.errors.push(describe(`${t.kind} ${t.slug}`, error))
+      if (error.status === 401 || error.status === 403) break
+    }
+  }
+  if (!targets.length) report.warnings.push('--archive-others: nothing else is published')
+  const drafts = courseRows.filter((row) => row.status === 'draft' && !keepCourses.has(row.slug)).length
+  if (drafts) report.warnings.push(`${drafts} draft course(s) not in this repo were left as they are (learners cannot see drafts)`)
 }
 
 function describe(slug, error) {
@@ -251,6 +371,10 @@ export function printReport(report, log = (l) => console.log(l)) {
     log(`${c.slug}: ${c.action}${extra ? ` (${extra})` : ''}`)
     for (const u of c.unresolved ?? []) log(`  unresolved link (text kept, link removed): ${u}`)
   }
+  for (const s of report.specialisations ?? []) {
+    log(`specialisation ${s.slug}: ${s.action}${s.publicId ? ` (publicId ${s.publicId})` : ''}${s.changed?.length ? ` [${s.changed.join(', ')}]` : ''}`)
+  }
+  for (const a of report.archived ?? []) log(`${a.kind} ${a.slug}: ${a.action}${a.title ? ` ("${a.title}")` : ''}`)
   for (const w of report.warnings) log(`warning: ${w}`)
   for (const e of report.errors) log(`ERROR ${e}`)
 }
