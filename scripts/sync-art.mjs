@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Copy each course's assets/ images into hitl-web/public/course-art/<slug>/ (served as static files).
+// Copy each course's assets/ images into hitl-web/public/course-art/<slug>/ (served as static files), and each
+// specialisation's into hitl-web/public/course-art/specialisations/<slug>/.
 //
 //   node scripts/sync-art.mjs [--web ../hitl-web] [--only slug,slug] [--check]
 //
@@ -11,6 +12,7 @@ import { parseArgs } from 'node:util'
 import { fileURLToPath } from 'node:url'
 import { IMAGE_EXTENSIONS } from './lib/content.mjs'
 import { COURSES_DIR, REPO_ROOT, listSlugs } from './lib/packages.mjs'
+import { ART_FOLDER, SPECIALISATIONS_DIR, listSpecialisationSlugs } from './lib/specialisations.mjs'
 
 function files(dir, base = dir) {
   if (!existsSync(dir)) return []
@@ -24,13 +26,15 @@ function files(dir, base = dir) {
 
 const same = (a, b) => existsSync(b) && readFileSync(a).equals(readFileSync(b))
 
-export function syncArt({ coursesDir = COURSES_DIR, webDir, only = [], check = false, log = console.log }) {
+export function syncArt({ coursesDir = COURSES_DIR, specialisationsDir = SPECIALISATIONS_DIR, webDir, only = [], check = false, log = console.log }) {
   const target = path.join(webDir, 'public', 'course-art')
   const changes = []
-  for (const slug of listSlugs(coursesDir)) {
+  const folders = [
+    ...listSlugs(coursesDir).map((slug) => ({ label: slug, src: path.join(coursesDir, slug, 'assets'), dst: path.join(target, slug) })),
+    ...listSpecialisationSlugs(specialisationsDir).map((slug) => ({ label: `${ART_FOLDER}/${slug}`, src: path.join(specialisationsDir, slug, 'assets'), dst: path.join(target, ART_FOLDER, slug) })),
+  ]
+  for (const { label: slug, src, dst } of folders) {
     if (only.length && !only.includes(slug)) continue
-    const src = path.join(coursesDir, slug, 'assets')
-    const dst = path.join(target, slug)
     const wanted = files(src)
     for (const rel of wanted) {
       const from = path.join(src, rel)

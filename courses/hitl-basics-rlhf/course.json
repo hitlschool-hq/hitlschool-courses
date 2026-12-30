@@ -2558,31 +2558,6 @@
                     ]
                   }
                 ]
-              },
-              {
-                "type": "paragraph",
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "You might also like: "
-                  },
-                  {
-                    "type": "text",
-                    "text": "RLHF fundamentals",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "hitl-course:rlhf-fundamentals"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": ", a longer course on comparing answers and writing ideal ones."
-                  }
-                ]
               }
             ]
           }

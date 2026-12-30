@@ -70,9 +70,33 @@ export function materialsPage({ links = 5, alsoLike = null } = {}) {
   }
 }
 
-export function makeRepo(courses) {
+/** A specialisation.json over some course slugs. */
+export function spec(slug, courseSlugs, extra = {}) {
+  return {
+    slug,
+    name: `Track ${slug}`,
+    summary: 'A short plain summary.',
+    domain: 'ai-training',
+    level: 'beginner',
+    format: 'Text',
+    thumbnailUrl: `https://hitlschool.ai/course-art/specialisations/${slug}/cover.svg`,
+    certificateLabel: 'Track certificate',
+    objectives: ['Learn the basics'],
+    companies: [],
+    coursePublicIds: courseSlugs.map((s) => `hitl-course:${s}`),
+    ...extra,
+  }
+}
+
+export function makeRepo(courses, specs = []) {
   const root = mkdtempSync(path.join(tmpdir(), 'hitl-courses-'))
   const coursesDir = path.join(root, 'courses')
+  const specialisationsDir = path.join(root, 'specialisations')
+  for (const sp of specs) {
+    mkdirSync(path.join(specialisationsDir, sp.slug, 'assets'), { recursive: true })
+    writeFileSync(path.join(specialisationsDir, sp.slug, 'specialisation.json'), JSON.stringify(sp, null, 2))
+    writeFileSync(path.join(specialisationsDir, sp.slug, 'assets', 'cover.svg'), svg({ w: 1400, h: 788, font: 60, text: 'Track' }))
+  }
   for (const c of courses) {
     const dir = path.join(coursesDir, c.slug)
     mkdirSync(path.join(dir, 'assets'), { recursive: true })
@@ -81,7 +105,7 @@ export function makeRepo(courses) {
     writeFileSync(path.join(dir, 'assets', 'd1.svg'), svg())
     writeFileSync(path.join(dir, 'CREDITS.md'), '# Credits\n')
   }
-  return { root, coursesDir }
+  return { root, coursesDir, specialisationsDir }
 }
 
 export const DOMAINS = {
@@ -95,8 +119,8 @@ const json = (status, body) => new Response(JSON.stringify(body), { status, head
  * In-memory learning admin API + art host. `server.writes` counts API writes; `server.calls` logs every request
  * (method, url, authorization present). Options let a test break things.
  */
-export function mockServer({ domains = [], courses = [], art = {}, failWith = null } = {}) {
-  const server = { domains: structuredClone(domains), courses: structuredClone(courses), writes: 0, calls: [], seq: 0, clock: Date.parse('2026-12-30T10:00:00Z') }
+export function mockServer({ domains = [], courses = [], specialisations = [], art = {}, failWith = null } = {}) {
+  const server = { domains: structuredClone(domains), courses: structuredClone(courses), specialisations: structuredClone(specialisations), writes: 0, calls: [], seq: 0, clock: Date.parse('2026-12-30T10:00:00Z') }
   const now = () => new Date((server.clock += 60_000)).toISOString()
   server.touch = (slug) => { const c = server.courses.find((x) => x.slug === slug); c.updatedAt = now() }
 
@@ -146,6 +170,40 @@ export function mockServer({ domains = [], courses = [], art = {}, failWith = nu
       if (!domainOk(body)) return json(400, { error: 'Choose an active specialization for the selected domain.', code: 'bad_request' })
       Object.assign(c, { title: body.title, slug: body.slug, status: 'published', updatedAt: now(), body })
       return json(200, { course: { ...c, body: undefined } })
+    }
+    const archive = route.match(/^\/courses\/([^/]+)\/archive$/)
+    if (method === 'POST' && archive) {
+      const c = server.courses.find((x) => x.publicId === decodeURIComponent(archive[1]))
+      if (!c) return json(404, { error: 'Course not found', code: 'not_found' })
+      Object.assign(c, { status: 'archived', updatedAt: now() })
+      return json(200, { course: { ...c, body: undefined } })
+    }
+
+    // Specialisations (shape of learning's mapTrack: courseIds in track order).
+    if (method === 'GET' && route === '/specialisations') { const r = paged(server.specialisations); return json(200, { specialisations: r.rows, pagination: r.pagination }) }
+    const known = (ids) => ids.every((id) => server.courses.some((c) => c.publicId === id))
+    const fields = (b) => ({ name: b.name, summary: b.summary, domain: b.domain, level: b.level, format: b.format, thumbnailUrl: b.thumbnailUrl, certificateLabel: b.certificateLabel, objectives: b.objectives, companies: b.companies, courseIds: b.coursePublicIds })
+    if (method === 'POST' && route === '/specialisations') {
+      if (!known(body.coursePublicIds)) return json(400, { error: 'Unknown course ids', code: 'bad_request' })
+      if (server.specialisations.some((x) => x.slug === body.slug)) return json(409, { error: 'A specialisation with this slug already exists', code: 'conflict' })
+      const sp = { id: `spec_${++server.seq}`, publicId: `spec_${server.seq}`, slug: body.slug, status: 'draft', updatedAt: now(), ...fields(body) }
+      server.specialisations.push(sp)
+      return json(201, { specialisation: sp })
+    }
+    const sm = route.match(/^\/specialisations\/([^/]+)(?:\/(publish|archive))?$/)
+    if (sm && method !== 'GET') {
+      const sp = server.specialisations.find((x) => x.publicId === decodeURIComponent(sm[1]))
+      if (!sp) return json(404, { error: 'Specialisation not found', code: 'not_found' })
+      if (method === 'PUT' && !sm[2]) {
+        if (!known(body.coursePublicIds)) return json(400, { error: 'Unknown course ids', code: 'bad_request' })
+        Object.assign(sp, fields(body), { updatedAt: now() })
+      } else if (method === 'POST' && sm[2] === 'publish') {
+        const unpublished = sp.courseIds.filter((id) => server.courses.find((c) => c.publicId === id)?.status !== 'published')
+        if (unpublished.length) return json(400, { error: `Courses must be published: ${unpublished.join(', ')}`, code: 'bad_request' })
+        Object.assign(sp, { status: 'published', updatedAt: now() })
+      } else if (method === 'POST' && sm[2] === 'archive') Object.assign(sp, { status: 'archived', updatedAt: now() })
+      else return json(404, { error: `no route ${method} ${route}` })
+      return json(200, { specialisation: sp })
     }
     return json(404, { error: `no route ${method} ${route}` })
   }

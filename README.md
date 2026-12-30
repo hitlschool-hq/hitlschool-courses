@@ -12,16 +12,42 @@ next import (the importer warns first; see "Edited in the Manager?" below).
 courses/<slug>/course.json   the exact body of POST /admin-api/learning/courses/content (no rating)
 courses/<slug>/assets/       the course's images (original SVG covers and diagrams)
 courses/<slug>/CREDITS.md    what each image is, the learning materials, and background sources for authors
+specialisations/<slug>/specialisation.json   a specialisation (a titled set of courses), see "Specialisations"
+specialisations/<slug>/assets/              its original SVG cover
 domains.json                 ai-training and its children (rlhf, sft, rl-environments, physical-ai, audio-ai)
 schema/course.schema.json    the shape of course.json
 scripts/check.mjs            offline checks (run before every import)
-scripts/sync-art.mjs         copies assets/ into ../hitl-web/public/course-art/<slug>/
-scripts/import.mjs           create-or-update each course by slug, then publish
+scripts/sync-art.mjs         copies assets/ into ../hitl-web/public/course-art/<slug>/ (specialisations:
+                             course-art/specialisations/<slug>/)
+scripts/import.mjs           create-or-update each course and specialisation by slug, then publish
 ```
 
-Courses: `hitl-basics-rlhf`, `hitl-basics-sft`, `hitl-basics-rl-environments`, `hitl-basics-physical-ai`,
-`hitl-basics-audio-ai` (each 15 minutes or less), and `rlhf-fundamentals` (exported from the dev seed;
-it does not mention the Practice section).
+Published courses: `hitl-basics-rlhf`, `hitl-basics-sft`, `hitl-basics-rl-environments`, `hitl-basics-physical-ai`,
+`hitl-basics-audio-ai` (each 15 minutes or less). Together they make the **AI Trainer** specialisation
+(`specialisations/ai-trainer`); each course also stays published and open on its own.
+
+Archived: `rlhf-fundamentals` (exported from the dev seed). Its `course.json` says `"status": "archived"`: the
+importer keeps it archived everywhere and never publishes it, not even with `--force` (owner, 2026-12-30: only the
+five basics courses and the AI Trainer specialisation are visible). To bring a course back, set its status to
+`"published"` in a reviewed change.
+
+"Archived" means hidden from the catalogue, search, recommendations and new enrolments. Learners who already took
+an archived course can still open and finish it, and keep their certificate (hitl-learning's rule).
+
+## Specialisations
+
+A specialisation is a titled set of courses with its own page, progress and (when certificates are switched on) its
+own certificate, which counts for more than a single course's. `specialisation.json` is the body of
+`POST /admin-api/learning/specialisations` (`slug`, `name`, `summary`, `domain`, `level`, `format`, `thumbnailUrl`,
+`certificateLabel`, `objectives`, `companies`, `coursePublicIds`) with two differences:
+
+- `coursePublicIds` are written as `"hitl-course:<course slug>"`, in the order learners take them; the importer
+  turns them into that environment's ids. Each must be a course in `courses/` that is not archived.
+- No `status`: the importer publishes it.
+
+The cover is an original SVG at `https://hitlschool.ai/course-art/specialisations/<slug>/<file>`, stored in
+`specialisations/<slug>/assets/<file>` (same safety checks as course diagrams). `npm run check` validates the file
+with learning's own validator when `../hitl-learning` is next to this repo.
 
 Needs Node 22 or newer. No `npm install`: the scripts have no dependencies.
 
@@ -95,11 +121,18 @@ pass) and the reading time
    ```
 
    Defaults for `--env local`: API `http://127.0.0.1:4100/admin-api/learning`, images from
-   `http://127.0.0.1:4150`. Use `--only hitl-basics-rlhf,hitl-basics-sft` to import some courses only.
+   `http://127.0.0.1:4150`. Use `--only hitl-basics-rlhf,hitl-basics-sft` to import some courses only
+   (specialisations are always imported).
 
-   Locally, learning's dev seed refreshes `rlhf-fundamentals` every time learning restarts (same wording as
-   here). The next import then reports it as "changed on the server": re-run with `--force`, or leave it out
-   with `--only`.
+4. To hide everything else (the dev seed's demo courses and specialisations, DeepSWE, …), archive it:
+
+   ```sh
+   node scripts/import.mjs --env local --archive-others --dry-run   # lists what would be archived
+   node scripts/import.mjs --env local --archive-others
+   ```
+
+   Learning's dev seed never re-publishes an archived course or specialisation, and never overwrites a course this
+   repository manages, so the archive survives restarts.
 
 ## Importing in production
 
@@ -118,6 +151,13 @@ import otherwise).
    ```sh
    node scripts/import.mjs --env prod --dry-run
    node scripts/import.mjs --env prod      # API defaults to http://127.0.0.1:37140/admin-api/learning (the gateway)
+   ```
+
+   Then, once, to leave only this repository's courses and specialisations visible (read the dry run's list first):
+
+   ```sh
+   node scripts/import.mjs --env prod --archive-others --dry-run
+   node scripts/import.mjs --env prod --archive-others
    ```
 
    Running it from a laptop instead goes through `admin.hitlschool.ai`, which sits behind Cloudflare Access:
@@ -144,9 +184,18 @@ import otherwise).
    pages are matched by slug.
 4. Resolves `hitl-course:` links, in a second pass for links to courses created in the same run, and checks no
    `hitl-course:` link is left before sending.
-5. Prints created / updated / unchanged for each course, unresolved links, and the course ids, and records
-   what it imported in `.import-state/<env>.json` (git-ignored). Exit code 1 if anything failed, with the API's
-   own error messages and a hint.
+5. Courses whose `course.json` says `"status": "archived"`: if the server copy is live it is archived
+   (`POST /courses/:id/archive`); it is never created or published. Links to an archived course are removed (text
+   kept).
+6. Specialisations: matched by slug; created, or updated (`PUT`) when a field differs, then published
+   (`POST /specialisations/:id/publish`). Unchanged ones are left alone. A specialisation edited in the Manager
+   since the last import stops with a message, like courses (`--force` overwrites).
+7. With `--archive-others`: archives (never deletes) every **published** course and specialisation on the server
+   that this repository does not publish. Drafts are left alone (learners cannot see them). Nothing is archived if
+   the import had errors. `--only` does not shrink what is kept.
+8. Prints created / updated / unchanged / archived for each course and specialisation, unresolved links, and the
+   ids, and records what it imported in `.import-state/<env>.json` (git-ignored). Exit code 1 if anything failed,
+   with the API's own error messages and a hint.
 
 ### Edited in the Manager?
 
@@ -155,4 +204,5 @@ it. Copy the change into `course.json` if you want to keep it, or re-run with `-
 
 ## Credits
 
-Every cover and diagram in the basics courses is original work for HITL School; see each course's `CREDITS.md`.
+Every cover and diagram in the basics courses, and the AI Trainer cover, is original work for HITL School; see each
+`CREDITS.md`.
